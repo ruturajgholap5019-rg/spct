@@ -9,7 +9,7 @@ const credentials = [
   },
   {
     icon: BookOpenCheck,
-    title: "Free & Subsidized Skilling",
+    title: "Skills & Livelihood Learning",
     description: "Vocational and practical learning areas recorded in the Trust’s course portfolio.",
   },
   {
