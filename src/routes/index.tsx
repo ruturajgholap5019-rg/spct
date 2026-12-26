@@ -1,23 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { CommunityStories, GivingSupport } from "@/components/spct-home/community-and-giving";
+import { SiteFooter, SiteHeader } from "@/components/spct-home/site-chrome";
+import { HeroSection, LegacyStrip } from "@/components/spct-home/hero-legacy";
+import { CourseFinder, ProgramExplorer } from "@/components/spct-home/programs-and-courses";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Shankarrao Patil Charitable Trust | Indapur" },
+      {
+        name: "description",
+        content:
+          "Education, vocational training, student support and community health for families in Indapur, Maharashtra.",
+      },
+      { property: "og:title", content: "Shankarrao Patil Charitable Trust | Indapur" },
+      {
+        property: "og:description",
+        content: "Education, skills and care for every family in Indapur, Maharashtra.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main-content">
+        <HeroSection />
+        <LegacyStrip />
+        <ProgramExplorer />
+        <CourseFinder />
+        <CommunityStories />
+        <GivingSupport />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
