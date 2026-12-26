@@ -74,7 +74,7 @@ export const trustees: Trustee[] = [
     role: "Treasurer",
     image: "/spct-media/trustees/tushar-ranjankar.webp",
     profileUrl: "https://tusharranjankar.com",
-    bio: "Founder of Alfa Byte Computers (est. 1993, Indapur’s first computer institute — 30,000+ students trained). YCMOU coordinator and Trustee at Vidyarthi Sahayyak Samiti, Pune.",
+    bio: "Founder of Alfa Byte Computers (est. 1993, Indapur’s first computer institute — 30,000+ students trained). YCMOU coordinator.",
   },
   {
     name: "Shri Arvind Garatkar",
