@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin, Menu, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Mail, Menu, Phone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   Sheet,
@@ -11,61 +11,111 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { programsList } from "@/data/programs";
+import { trustInfo } from "@/data/trust";
 
-const navigation = [
-  { label: "Home", href: "#top" },
-  { label: "About Us", href: "#about" },
-  { label: "Courses", href: "#courses" },
-  { label: "Programs", href: "#programs" },
-  { label: "CSR & Donate", href: "#giving" },
-  { label: "Contact", href: "#contact" },
+const currentYear = new Date().getFullYear();
+
+type NavRoute = "/about" | "/programs" | "/csr" | "/media" | "/contact";
+
+const primaryLinks: { label: string; to: NavRoute }[] = [
+  { label: "About Us", to: "/about" },
+  { label: "CSR", to: "/csr" },
+  { label: "Video & Media", to: "/media" },
+  { label: "Contact", to: "/contact" },
 ];
 
 function TrustMark() {
-  const [logoAvailable, setLogoAvailable] = useState(false);
-
   return (
     <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="SPCT home">
-      <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl bg-brand-navy text-primary-foreground shadow-sm">
-        {!logoAvailable && (
-          <svg aria-hidden="true" viewBox="0 0 36 36" className="h-7 w-7">
-            <path d="M8 26V10h3l12 11V10h4v16h-3L12 15v11z" fill="currentColor" />
-            <circle cx="28" cy="8" r="3" fill="var(--brand-crimson)" />
-          </svg>
-        )}
+      <span className="grid h-12 w-28 shrink-0 place-items-center overflow-hidden">
         <img
           src="/spct-logo.png"
-          alt=""
-          className={`absolute inset-0 h-full w-full object-contain p-1 ${logoAvailable ? "opacity-100" : "opacity-0"}`}
-          onLoad={() => setLogoAvailable(true)}
-          onError={() => setLogoAvailable(false)}
+          alt="SPCT — Shankarrao Patil Charitable Trust"
+          className="h-full w-full object-contain"
         />
-      </span>
-      <span className="min-w-0 leading-tight">
-        <span className="block font-serif text-lg font-bold tracking-[0.04em] text-brand-navy">SPCT</span>
-        <span className="mt-0.5 block max-w-48 text-[11px] leading-4 text-muted-foreground sm:text-xs">
-          Shankarrao Patil Charitable Trust
-        </span>
       </span>
     </Link>
   );
 }
 
-function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
+function ProgramsDropdown() {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (
+        containerRef.current &&
+        event.target instanceof Node &&
+        !containerRef.current.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   return (
-    <>
-      {navigation.map((item) => (
-        <a
-          key={item.href}
-          href={item.href}
-          onClick={onNavigate}
-          className="group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        onClick={() => setOpen((prev) => !prev)}
+        className="group relative inline-flex items-center gap-1 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        Programs
+        <ChevronDown
+          aria-hidden="true"
+          className={`h-4 w-4 transition-transform duration-150 ${open ? "rotate-180 text-brand-crimson" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          aria-label="Programs menu"
+          className="absolute left-0 top-full z-50 mt-2 w-72 rounded-2xl border border-border bg-surface py-2 shadow-xl"
         >
-          {item.label}
-          <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-brand-crimson transition-transform duration-200 group-hover:scale-x-100" />
-        </a>
-      ))}
-    </>
+          <Link
+            to="/programs"
+            onClick={() => setOpen(false)}
+            role="menuitem"
+            className="flex items-center justify-between px-4 py-2.5 text-sm font-bold text-brand-navy transition-colors hover:bg-secondary"
+          >
+            <span>All Programs &amp; Courses</span>
+            <ChevronRight aria-hidden="true" className="h-4 w-4 text-brand-crimson" />
+          </Link>
+          <div className="my-1 border-t border-border" />
+          {programsList.map((program) => (
+            <Link
+              key={program.id}
+              to="/programs"
+              hash={program.id}
+              onClick={() => setOpen(false)}
+              role="menuitem"
+              className="flex items-center justify-between px-4 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-secondary hover:text-brand-navy"
+            >
+              <span>{program.navLabel}</span>
+              <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -75,24 +125,48 @@ export function SiteHeader() {
       <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-5 px-4 sm:px-6 lg:px-8">
         <TrustMark />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-5 xl:flex">
-          <NavigationLinks />
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">
+          <Link
+            to="/"
+            activeProps={{ className: "text-brand-navy" }}
+            className="group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Home
+          </Link>
+          <Link
+            to="/about"
+            activeProps={{ className: "text-brand-navy" }}
+            className="group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            About Us
+          </Link>
+          <ProgramsDropdown />
+          {primaryLinks.slice(1).map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              activeProps={{ className: "text-brand-navy" }}
+              className="group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="hidden shrink-0 items-center gap-4 lg:flex">
           <a
-            href="tel:7057633555"
+            href={`tel:${trustInfo.phone}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-crimson"
           >
             <Phone aria-hidden="true" className="h-4 w-4" />
-            7057633555
+            {trustInfo.phone}
           </a>
-          <a
-            href="#giving"
+          <Link
+            to="/donate"
             className="inline-flex items-center gap-2 rounded-full bg-brand-crimson px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-crimson focus-visible:ring-offset-2"
           >
             Donate / CSR <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
 
         <Sheet>
@@ -105,37 +179,74 @@ export function SiteHeader() {
               <Menu aria-hidden="true" className="h-5 w-5" />
             </button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[min(22rem,90vw)] bg-surface px-6">
-            <SheetHeader className="mb-7 text-left">
+          <SheetContent side="right" className="w-[min(22rem,90vw)] overflow-y-auto bg-surface px-6">
+            <SheetHeader className="mb-6 text-left">
               <SheetTitle className="font-serif text-2xl text-brand-navy">SPCT</SheetTitle>
-              <SheetDescription>Find a program, course or way to support Indapur families.</SheetDescription>
+              <SheetDescription>Explore our programs, courses, media, and ways to support Indapur families.</SheetDescription>
             </SheetHeader>
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-              {navigation.map((item) => (
-                <SheetClose asChild key={item.href}>
-                  <a
-                    href={item.href}
-                    className="rounded-xl px-3 py-3 font-semibold text-foreground transition-colors hover:bg-secondary hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              <SheetClose asChild>
+                <Link
+                  to="/"
+                  className="rounded-xl px-3 py-2.5 font-semibold text-foreground transition-colors hover:bg-secondary hover:text-brand-navy"
+                >
+                  Home
+                </Link>
+              </SheetClose>
+              <SheetClose asChild>
+                <Link
+                  to="/about"
+                  className="rounded-xl px-3 py-2.5 font-semibold text-foreground transition-colors hover:bg-secondary hover:text-brand-navy"
+                >
+                  About Us
+                </Link>
+              </SheetClose>
+              <SheetClose asChild>
+                <Link
+                  to="/programs"
+                  className="rounded-xl px-3 py-2.5 font-semibold text-foreground transition-colors hover:bg-secondary hover:text-brand-navy"
+                >
+                  Programs &amp; Courses
+                </Link>
+              </SheetClose>
+              <div className="ml-3 flex flex-col border-l border-border pl-3">
+                {programsList.map((program) => (
+                  <SheetClose asChild key={program.id}>
+                    <Link
+                      to="/programs"
+                      hash={program.id}
+                      className="rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-brand-navy"
+                    >
+                      {program.navLabel}
+                    </Link>
+                  </SheetClose>
+                ))}
+              </div>
+              {primaryLinks.slice(1).map((item) => (
+                <SheetClose asChild key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="rounded-xl px-3 py-2.5 font-semibold text-foreground transition-colors hover:bg-secondary hover:text-brand-navy"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </SheetClose>
               ))}
             </nav>
             <a
-              href="tel:7057633555"
+              href={`tel:${trustInfo.phone}`}
               className="mt-6 flex items-center gap-3 rounded-xl bg-secondary px-4 py-3 font-semibold text-brand-navy"
             >
               <Phone aria-hidden="true" className="h-4 w-4" />
-              7057633555
+              {trustInfo.phone}
             </a>
             <SheetClose asChild>
-              <a
-                href="#giving"
+              <Link
+                to="/donate"
                 className="mt-4 flex items-center justify-center gap-2 rounded-full bg-brand-crimson px-5 py-3 font-bold text-primary-foreground"
               >
                 Donate / CSR <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
+              </Link>
             </SheetClose>
           </SheetContent>
         </Sheet>
@@ -146,7 +257,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer id="contact" className="bg-brand-navy text-primary-foreground">
+    <footer className="bg-brand-navy text-primary-foreground">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-14 sm:px-6 lg:px-8 lg:pt-16">
         <div className="grid gap-10 border-b border-primary-foreground/20 pb-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.2fr_1fr] lg:gap-9">
           <div>
@@ -154,22 +265,38 @@ export function SiteFooter() {
               <span className="grid h-11 w-11 place-items-center rounded-2xl border border-primary-foreground/25 bg-primary-foreground/10 font-serif text-lg font-bold">
                 SP
               </span>
-              <span className="font-serif text-xl font-semibold">Shankarrao Patil Charitable Trust</span>
+              <span className="font-serif text-xl font-semibold">{trustInfo.name}</span>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-7 text-primary-foreground/75">
-              Education, skills and care for families across Indapur. Carrying a cooperative legacy forward through practical community support.
+              Education, skills, women empowerment, and care for families across Indapur. Carrying a cooperative legacy forward through practical community support.
             </p>
-            <p className="mt-4 font-serif text-lg text-primary-foreground">कर्मास्माभिस्थिनोति</p>
+            <p className="mt-4 font-serif text-lg text-primary-foreground">{trustInfo.sanskritMotto}</p>
           </div>
 
           <div>
-            <h2 className="font-serif text-lg font-semibold">Quick navigation</h2>
+            <h2 className="font-serif text-lg font-semibold">Explore</h2>
             <nav aria-label="Footer navigation" className="mt-4 grid gap-2.5 text-sm text-primary-foreground/75">
-              {navigation.map((item) => (
-                <a key={item.href} href={item.href} className="w-fit transition-colors hover:text-primary-foreground">
-                  {item.label}
-                </a>
-              ))}
+              <Link to="/" className="w-fit transition-colors hover:text-primary-foreground">
+                Home
+              </Link>
+              <Link to="/about" className="w-fit transition-colors hover:text-primary-foreground">
+                About Us
+              </Link>
+              <Link to="/programs" className="w-fit transition-colors hover:text-primary-foreground">
+                Programs &amp; Courses
+              </Link>
+              <Link to="/csr" className="w-fit transition-colors hover:text-primary-foreground">
+                CSR Partnerships
+              </Link>
+              <Link to="/media" className="w-fit transition-colors hover:text-primary-foreground">
+                Video &amp; Media Gallery
+              </Link>
+              <Link to="/contact" className="w-fit transition-colors hover:text-primary-foreground">
+                Contact Us
+              </Link>
+              <Link to="/donate" className="w-fit transition-colors hover:text-primary-foreground">
+                Donate
+              </Link>
             </nav>
           </div>
 
@@ -177,36 +304,51 @@ export function SiteFooter() {
             <h2 className="font-serif text-lg font-semibold">Our offices</h2>
             <div className="mt-4 space-y-4 text-sm leading-6 text-primary-foreground/75">
               <p>
-                <span className="block font-semibold text-primary-foreground">Indapur Operational Office</span>
-                Pune–Solapur Old Highway, Near SBI Bank, Indapur 413106
+                <span className="block font-semibold text-primary-foreground">{trustInfo.offices.indapur.title}</span>
+                {trustInfo.offices.indapur.address}
               </p>
               <p>
-                <span className="block font-semibold text-primary-foreground">Pune Registered Office</span>
-                Bhosalenagar, Pune 411007
+                <span className="block font-semibold text-primary-foreground">{trustInfo.offices.pune.title}</span>
+                {trustInfo.offices.pune.address}
               </p>
             </div>
           </div>
 
           <div>
             <h2 className="font-serif text-lg font-semibold">Direct contact</h2>
-            <p className="mt-4 text-sm text-primary-foreground/75">Mr. Tushar Ranjankar</p>
-            <a href="tel:7057633555" className="mt-2 flex w-fit items-center gap-2 text-sm font-semibold hover:text-primary-foreground">
-              <Phone aria-hidden="true" className="h-4 w-4" /> 7057633555
-            </a>
-            <a href="mailto:secretaryspct@gmail.com" className="mt-2 flex w-fit items-center gap-2 text-sm font-semibold hover:text-primary-foreground">
-              <MapPin aria-hidden="true" className="h-4 w-4" /> secretaryspct@gmail.com
+            <p className="mt-4 text-sm text-primary-foreground/75">{trustInfo.contactPerson}</p>
+            <a
+              href={`tel:${trustInfo.phone}`}
+              className="mt-2 flex w-fit items-center gap-2 text-sm font-semibold hover:text-primary-foreground"
+            >
+              <Phone aria-hidden="true" className="h-4 w-4" /> {trustInfo.phone}
             </a>
             <a
-              href="#top"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground/75 transition-colors hover:text-primary-foreground"
+              href={`mailto:${trustInfo.email}`}
+              className="mt-2 flex w-fit items-center gap-2 text-sm font-semibold hover:text-primary-foreground"
             >
-              Back to top <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              <Mail aria-hidden="true" className="h-4 w-4" /> {trustInfo.email}
+            </a>
+            <a
+              href={trustInfo.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+            >
+              WhatsApp Enquiry <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
-        <div className="flex flex-col gap-2 pt-6 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Shankarrao Patil Charitable Trust</p>
-          <p>Indapur, Maharashtra</p>
+        <div className="flex flex-col gap-3 pt-6 text-xs text-primary-foreground/65 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {currentYear} {trustInfo.name} · Indapur, Maharashtra</p>
+          <div className="flex flex-wrap gap-5">
+            <Link to="/privacy-policy" className="transition-colors hover:text-primary-foreground">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="transition-colors hover:text-primary-foreground">
+              Terms &amp; Conditions
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
