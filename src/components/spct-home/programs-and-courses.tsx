@@ -176,7 +176,7 @@ export function ProgramExplorer() {
 
 export function CourseFinder() {
   const [category, setCategory] = useState<CourseCategory>("all");
-  const visibleCourses = filterCourses(category);
+  const visibleCourses = filterCourses(category).slice(0, 6);
 
   return (
     <section id="courses" className="border-y border-border bg-mist" aria-labelledby="courses-title">
@@ -220,11 +220,11 @@ export function CourseFinder() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {visibleCourses.map((course) => (
             <article
               key={course.id}
-              className="flex min-h-[250px] flex-col justify-between rounded-2xl border border-border bg-background p-6 transition-[border-color,box-shadow] duration-200 hover:border-brand-navy/25 hover:shadow-md"
+              className="flex min-h-[270px] flex-col justify-between rounded-[1.35rem] border border-brand-navy/10 bg-background p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-brand-navy/25 hover:shadow-lg"
             >
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-crimson">
@@ -262,7 +262,7 @@ export function CourseFinder() {
             hash="course-directory"
             className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            See all {courseList.length} course areas{" "}
+            Explore all {courseList.length} course areas{" "}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
