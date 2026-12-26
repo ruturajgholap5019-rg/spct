@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronDown, ChevronRight, Mail, Menu, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Facebook, Globe, Instagram, Mail, Menu, Phone, Youtube } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -275,6 +275,12 @@ export function SiteFooter() {
               Supporting education, skills, healthcare and community initiatives across Indapur through programmes and activities documented by the Trust.
             </p>
             <p className="mt-4 font-serif text-lg text-primary-foreground">{trustInfo.sanskritMotto}</p>
+            <nav aria-label="SPCT social media" className="mt-6 flex flex-wrap items-center gap-3">
+              <a href="https://www.facebook.com/spctorg/" target="_blank" rel="noopener noreferrer" aria-label="SPCT on Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/25 text-primary-foreground transition-colors hover:bg-primary-foreground/10"><Facebook aria-hidden="true" className="h-4 w-4" /></a>
+              <a href="https://www.instagram.com/shankarraopatilcharitabletrust/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="SPCT on Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/25 text-primary-foreground transition-colors hover:bg-primary-foreground/10"><Instagram aria-hidden="true" className="h-4 w-4" /></a>
+              <a href="https://www.youtube.com/@spctngo" target="_blank" rel="noopener noreferrer" aria-label="SPCT on YouTube" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/25 text-primary-foreground transition-colors hover:bg-primary-foreground/10"><Youtube aria-hidden="true" className="h-4 w-4" /></a>
+              <a href="https://www.spctngo.org" target="_blank" rel="noopener noreferrer" aria-label="SPCT website" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/25 text-primary-foreground transition-colors hover:bg-primary-foreground/10"><Globe aria-hidden="true" className="h-4 w-4" /></a>
+            </nav>
           </div>
 
           <div>
