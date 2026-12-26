@@ -33,7 +33,7 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] border-l border-brand-navy/5 bg-mist lg:block"
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-11 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.68fr)] lg:gap-10 lg:px-8 lg:py-14">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.75fr)] lg:gap-14 lg:px-8 lg:py-20">
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-brand-navy/10 bg-background px-4 py-1.5 text-sm font-semibold text-brand-navy">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-crimson" />
@@ -75,7 +75,7 @@ export function HeroSection() {
 
         <aside
           aria-label="SPCT areas of work"
-          className="relative rounded-[1.5rem] border border-brand-navy/10 bg-background p-5 shadow-[0_20px_60px_-42px_rgba(15,61,104,0.55)] sm:p-6"
+          className="relative rounded-[1.75rem] border border-brand-navy/10 bg-background p-6 shadow-[0_20px_60px_-42px_rgba(15,61,104,0.55)] sm:p-8"
         >
           <p className="text-xs font-bold uppercase tracking-[0.17em] text-brand-crimson">
             Explore SPCT
