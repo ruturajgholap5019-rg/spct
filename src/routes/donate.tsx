@@ -5,23 +5,26 @@ import { GivingSupport } from "@/components/spct-home/community-and-giving";
 
 export const Route = createFileRoute("/donate")({
   head: () => ({
-    meta: [{ title: "Donate | Shankarrao Patil Charitable Trust" }],
+    meta: [{ title: "Support SPCT | Shankarrao Patil Charitable Trust" }],
   }),
   component: DonatePage,
 });
 
-const impactAreas = [
+const supportAreas = [
   {
-    title: "Education & Akshay Shikshan Yojana",
-    detail: "Subsidized computer and vocational course fees for financially vulnerable students.",
+    title: "Education & Child Development",
+    detail:
+      "Discuss support for learning continuity, student assistance and educational opportunities described in SPCT's programme records.",
   },
   {
-    title: "Women Empowerment & Fashion Courses",
-    detail: "Tailoring, fashion design, and beauty culture training enabling women’s self-reliance.",
+    title: "Skills & Livelihood Development",
+    detail:
+      "Discuss vocational learning and practical skills in digital literacy, accounting, fashion, garment-related and personal-care areas.",
   },
   {
-    title: "Kopivarchi Shala & Arogya Kendra",
-    detail: "Rural study centers for sugarcane workers’ children and medical aid for needy patients.",
+    title: "Healthcare & Community Initiatives",
+    detail:
+      "Discuss documented healthcare outreach and rural community activities, subject to current programme scope.",
   },
 ];
 
@@ -30,19 +33,31 @@ function DonatePage() {
     <PageLayout>
       <PageHero
         eyebrow="Support SPCT"
-        title="Your contribution builds skills, dignity, and care"
-        description="Donations to Shankarrao Patil Charitable Trust are eligible for tax exemption under Section 80G of the Income Tax Act, 1961."
+        title="Explore ways to support community initiatives"
+        description="Contact Shankarrao Patil Charitable Trust directly to confirm current donation methods, beneficiary details and applicable tax documentation before making a contribution."
       />
 
       <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl font-semibold text-brand-navy">Where your support goes</h2>
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-2xl font-semibold text-brand-navy">
+              Areas to discuss with the Trust
+            </h2>
+            <p className="mt-2 text-sm leading-7 text-muted-foreground">
+              These are programme areas described in SPCT's records, not a statement that a
+              particular donation amount is allocated to a specific service. Any proposed use of
+              funds should be agreed directly with the Trust.
+            </p>
+          </div>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {impactAreas.map((area) => (
-              <div key={area.title} className="rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm">
+            {supportAreas.map((area) => (
+              <article
+                key={area.title}
+                className="rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm"
+              >
                 <h3 className="font-serif text-lg font-semibold text-brand-navy">{area.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{area.detail}</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
