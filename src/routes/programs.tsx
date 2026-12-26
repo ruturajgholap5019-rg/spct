@@ -9,7 +9,7 @@ import {
 import { useState } from "react";
 
 import { PageHero, PageLayout } from "@/components/spct/PageLayout";
-import { courseList, filterCourses, type CourseCategory } from "@/data/courses";
+import { filterCourses, type CourseCategory } from "@/data/courses";
 import { programmeGroups } from "@/data/programme-content";
 import { trustInfo } from "@/data/trust";
 
