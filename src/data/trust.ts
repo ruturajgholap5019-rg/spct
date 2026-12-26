@@ -12,7 +12,12 @@ export type Testimonial = {
   story: string;
   initials: string;
   image: string;
+  approvedForPublication: boolean;
 };
+
+export function getPublishedTestimonials(items: Testimonial[]): Testimonial[] {
+  return items.filter((item) => item.approvedForPublication);
+}
 
 export const trustInfo = {
   name: "Shankarrao Patil Charitable Trust",
@@ -113,6 +118,7 @@ export const testimonials: Testimonial[] = [
     story: "Tally course fees sponsored by SPCT, helping her build independent accounting skills.",
     initials: "PJ",
     image: "/spct-media/testimonials/pratibha-jain.webp",
+    approvedForPublication: false,
   },
   {
     name: "Priyanka Rajkumar Bansode",
@@ -120,6 +126,7 @@ export const testimonials: Testimonial[] = [
     story: "Studying Computer Hardware & Networking with SPCT Trust support.",
     initials: "PB",
     image: "/spct-media/testimonials/priyanka-bansode.webp",
+    approvedForPublication: false,
   },
   {
     name: "Pruthviraj Navanath Waghmode",
@@ -127,6 +134,7 @@ export const testimonials: Testimonial[] = [
     story: "Supported with hostel stay, cricket, badminton, carrom & chess facilities.",
     initials: "PW",
     image: "/spct-media/testimonials/pruthviraj-waghmode.webp",
+    approvedForPublication: false,
   },
   {
     name: "Atul Maruti Aadlinge",
@@ -134,5 +142,6 @@ export const testimonials: Testimonial[] = [
     story: "Benefited from safe, purified drinking water and residential study support.",
     initials: "AA",
     image: "/spct-media/testimonials/atul-aadlinge.webp",
+    approvedForPublication: false,
   },
 ];
