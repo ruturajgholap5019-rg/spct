@@ -54,20 +54,24 @@ export function ProgramExplorer() {
               Four areas of work, one community focus
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-              Explore the programme areas described in SPCT's records. Current activities and
-              service availability are identified on the individual programme pages.
+              Explore the programme areas described in SPCT’s records. Each area links to more
+              detailed information, including the status of individual activities.
             </p>
           </div>
           <Link
             to="/programs"
-            className="inline-flex w-fit items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson"
+            className="inline-flex w-fit items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             View Our Work <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
 
         <div className="mt-9 grid gap-5 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-8">
-          <div role="tablist" aria-label="SPCT programme areas" className="flex flex-col gap-2">
+          <div
+            role="tablist"
+            aria-label="SPCT programme areas"
+            className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:flex lg:flex-col"
+          >
             {programmeGroups.map((group, index) => {
               const Icon = groupIcons[group.id];
               const selected = group.id === activeId;
@@ -80,10 +84,10 @@ export function ProgramExplorer() {
                   aria-selected={selected}
                   aria-controls="programme-panel"
                   onClick={() => setActiveId(group.id)}
-                  className={`group relative flex min-h-[68px] items-center gap-3.5 overflow-hidden rounded-2xl border px-4 py-3 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`group relative flex min-h-[72px] items-center gap-3.5 overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     selected
                       ? "border-brand-navy/20 bg-surface shadow-sm"
-                      : "border-transparent bg-transparent hover:-translate-y-0.5 hover:border-border hover:bg-surface"
+                      : "border-border bg-background hover:bg-surface"
                   }`}
                 >
                   <span
@@ -95,14 +99,14 @@ export function ProgramExplorer() {
                     className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-colors ${
                       selected
                         ? "bg-brand-navy text-primary-foreground"
-                        : "bg-secondary text-brand-navy group-hover:bg-brand-navy group-hover:text-primary-foreground"
+                        : "bg-secondary text-brand-navy"
                     }`}
                   >
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                      0{index + 1}
+                      Area 0{index + 1}
                     </span>
                     <span
                       className={`mt-0.5 block font-semibold leading-5 ${
@@ -116,8 +120,8 @@ export function ProgramExplorer() {
                     aria-hidden="true"
                     className={`h-4 w-4 shrink-0 transition-transform ${
                       selected
-                        ? "translate-x-0 text-brand-crimson"
-                        : "-translate-x-1 text-muted-foreground group-hover:translate-x-0"
+                        ? "text-brand-crimson"
+                        : "text-muted-foreground group-hover:translate-x-0.5"
                     }`}
                   />
                 </button>
@@ -130,7 +134,7 @@ export function ProgramExplorer() {
             role="tabpanel"
             aria-labelledby={`programme-tab-${activeId}`}
             tabIndex={0}
-            className="min-w-0 rounded-[1.7rem] border border-border bg-surface p-6 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-7"
+            className="min-w-0 rounded-[1.7rem] border border-border bg-surface p-6 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-8 lg:p-9"
           >
             <div key={activeGroup.id} className="animate-panel-in">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
@@ -139,24 +143,24 @@ export function ProgramExplorer() {
               <h3 className="mt-3 font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl">
                 {activeGroup.title}
               </h3>
-              <p className="mt-4 text-base leading-7 text-muted-foreground">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
                 {activeGroup.summary}
               </p>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {activeGroup.focus.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm leading-6 text-foreground/80">
+                  <li key={item} className="flex items-start gap-3 rounded-xl bg-background px-4 py-3 text-sm leading-6 text-foreground/80">
                     <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-crimson" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 flex flex-wrap gap-3 border-t border-border pt-5">
+              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-5">
                 {activeGroup.links.map((item) => (
                   <Link
                     key={item.slug}
                     to="/programs/$slug"
                     params={{ slug: item.slug }}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {item.label} <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
@@ -176,20 +180,21 @@ export function CourseFinder() {
 
   return (
     <section id="courses" className="border-y border-border bg-mist" aria-labelledby="courses-title">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-22">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
-              Course quick-finder
+              Learning opportunities
             </p>
             <h2
               id="courses-title"
               className="mt-2 font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl"
             >
-              Course areas in SPCT's records
+              Explore course areas
             </h2>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              Current batches, eligibility, duration and fees should be confirmed with the Trust.
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
+              Browse the course information recorded by SPCT. Availability, eligibility, duration
+              and fees should be confirmed with the Trust before applying.
             </p>
           </div>
           <div
@@ -203,10 +208,10 @@ export function CourseFinder() {
                 type="button"
                 aria-pressed={category === item.id}
                 onClick={() => setCategory(item.id)}
-                className={`rounded-full border px-4 py-2 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                className={`min-h-10 rounded-full border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                   category === item.id
-                    ? "border-brand-navy bg-brand-navy text-primary-foreground shadow-sm"
-                    : "border-brand-navy/15 bg-surface text-brand-navy hover:border-brand-navy/40"
+                    ? "border-brand-navy bg-brand-navy text-primary-foreground"
+                    : "border-brand-navy/15 bg-background text-brand-navy hover:border-brand-navy/40"
                 }`}
               >
                 {item.label}
@@ -215,45 +220,47 @@ export function CourseFinder() {
           </div>
         </div>
 
-        <div className="mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {visibleCourses.map((course) => (
             <article
               key={course.id}
-              className="flex w-[275px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-border bg-surface p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:w-[295px]"
+              className="flex min-h-[250px] flex-col justify-between rounded-2xl border border-border bg-background p-6 transition-[border-color,box-shadow] duration-200 hover:border-brand-navy/25 hover:shadow-md"
             >
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-brand-crimson">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-crimson">
                   {categoryLabels[course.category]}
                 </p>
-                <h3 className="mt-2 line-clamp-2 font-serif text-base font-semibold leading-snug text-brand-navy">
+                <h3 className="mt-3 font-serif text-lg font-semibold leading-snug text-brand-navy">
                   {course.title}
                 </h3>
-                <p className="mt-3 line-clamp-3 text-xs leading-5 text-muted-foreground">
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   {course.note}
                 </p>
               </div>
-              <div className="mt-4 border-t border-border pt-3">
-                <p className="text-xs text-muted-foreground">Confirm current batch details with SPCT</p>
+              <div className="mt-6 border-t border-border pt-4">
+                <p className="text-xs leading-5 text-muted-foreground">
+                  Confirm current batch details with SPCT.
+                </p>
                 <Link
                   to="/courses/$courseId"
                   params={{ courseId: course.id }}
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-crimson px-4 py-2 text-xs font-bold text-primary-foreground transition duration-200 hover:opacity-95"
+                  className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Course information <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  Course information <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            Course availability and terms vary by batch. Confirm details before applying.
+        <div className="mt-7 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+            Course availability and terms vary by batch. Please confirm the latest details before applying.
           </p>
           <Link
             to="/programs"
             hash="course-directory"
-            className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 hover:text-brand-crimson"
+            className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             See all {courseList.length} course areas{" "}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />

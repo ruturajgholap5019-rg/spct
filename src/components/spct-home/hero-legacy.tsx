@@ -19,72 +19,90 @@ const credentials = [
   },
 ];
 
+const focusAreas = [
+  "Education & child development",
+  "Skills & livelihood learning",
+  "Healthcare & medical support",
+  "Rural & community development",
+];
+
 export function HeroSection() {
   return (
-    <section className="overflow-hidden bg-background" aria-labelledby="hero-title">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:pb-20 lg:pt-16">
-        <div className="relative z-10 max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand-navy/10 bg-surface px-4 py-1.5 text-sm font-semibold text-brand-navy shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-brand-crimson" />
-            Indapur, Maharashtra
+    <section className="relative isolate overflow-hidden border-b border-border bg-surface" aria-labelledby="hero-title">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] border-l border-brand-navy/5 bg-mist lg:block"
+      />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.75fr)] lg:gap-14 lg:px-8 lg:py-20">
+        <div className="max-w-3xl">
+          <p className="inline-flex items-center gap-2 rounded-full border border-brand-navy/10 bg-background px-4 py-1.5 text-sm font-semibold text-brand-navy">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-crimson" />
+            Shankarrao Patil Charitable Trust <span className="text-muted-foreground">·</span> Indapur, Maharashtra
           </p>
           <h1
             id="hero-title"
-            className="mt-5 font-serif text-4xl font-semibold leading-[1.12] tracking-[-0.035em] text-brand-navy sm:text-5xl lg:text-[3.4rem]"
+            className="mt-6 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-[-0.035em] text-brand-navy sm:text-5xl lg:text-[3.65rem]"
           >
             Education, skills and care for every family in Indapur
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-foreground/80 sm:text-lg sm:leading-8">
-            SPCT’s programme records describe initiatives in vocational skills, education support, rural outreach and community healthcare.
+          <p className="mt-6 max-w-2xl text-base leading-8 text-foreground/80 sm:text-lg">
+            Explore SPCT’s work across education, vocational learning, healthcare and rural
+            community initiatives — and find the programme or course information you need.
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               to="/programs"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-navy px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-navy px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
             >
               Explore Our Work <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <Link
               to="/csr"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-crimson px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-crimson focus-visible:ring-offset-2"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-brand-navy/20 bg-background px-6 py-3 text-sm font-bold text-brand-navy transition-colors hover:border-brand-crimson/50 hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-crimson focus-visible:ring-offset-2"
             >
               Partner via CSR <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-muted-foreground">
-            <span className="inline-flex items-center gap-2">
-              <GraduationCap aria-hidden="true" className="h-4 w-4 text-brand-navy" /> Fashion, Tailoring &amp; Skill Courses
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <BookOpenCheck aria-hidden="true" className="h-4 w-4 text-brand-navy" /> Kopivarchi Shala &amp; Arogya Kendra
-            </span>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-brand-navy/10 pt-6 text-sm font-semibold text-muted-foreground">
+            <a href="#programs" className="inline-flex items-center gap-2 transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <GraduationCap aria-hidden="true" className="h-4 w-4 text-brand-navy" /> Education & programmes
+            </a>
+            <a href="#courses" className="inline-flex items-center gap-2 transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <BookOpenCheck aria-hidden="true" className="h-4 w-4 text-brand-navy" /> Course information
+            </a>
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[590px] lg:ml-auto">
-          <div className="absolute -right-4 -top-5 h-28 w-28 rounded-full border border-brand-navy/10 sm:-right-7 sm:-top-7 sm:h-40 sm:w-40" />
-          <figure className="relative overflow-hidden rounded-[2rem] border border-border bg-surface p-2.5 shadow-[0_24px_70px_-35px_rgba(15,61,104,0.42)] sm:rounded-[2.4rem] sm:p-3">
-            <img
-              src="/spct-media/home/pic1.webp"
-              alt="Group photograph at an SPCT gathering in Indapur"
-              className="aspect-[4/3] w-full rounded-[1.5rem] object-cover sm:rounded-[1.9rem]"
-              fetchPriority="high"
-            />
-          </figure>
-          <div className="absolute -bottom-6 left-4 right-4 flex items-center gap-4 rounded-2xl border border-border bg-surface/95 p-4 shadow-lg backdrop-blur-md sm:-bottom-7 sm:left-8 sm:right-auto sm:min-w-[330px]">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-secondary text-brand-navy">
-              <BookOpenCheck aria-hidden="true" className="h-5 w-5" />
-            </span>
-            <span>
-              <span className="block font-serif text-base font-semibold text-brand-navy sm:text-lg">
-                Skill Training &amp; Rural Care
-              </span>
-              <span className="mt-0.5 block text-xs text-muted-foreground sm:text-sm">
-                Empowering youth, women &amp; families in Indapur
-              </span>
-            </span>
-          </div>
-        </div>
+        <aside
+          aria-label="SPCT areas of work"
+          className="relative rounded-[1.75rem] border border-brand-navy/10 bg-background p-6 shadow-[0_20px_60px_-42px_rgba(15,61,104,0.55)] sm:p-8"
+        >
+          <p className="text-xs font-bold uppercase tracking-[0.17em] text-brand-crimson">
+            Explore SPCT
+          </p>
+          <h2 className="mt-3 font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl">
+            Work shaped around community needs
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            Browse the four broad areas used to organise the Trust’s programme information.
+          </p>
+          <ol className="mt-6 divide-y divide-border">
+            {focusAreas.map((area, index) => (
+              <li key={area} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
+                <span className="font-serif text-lg font-semibold tabular-nums text-brand-crimson">
+                  0{index + 1}
+                </span>
+                <span className="text-sm font-semibold leading-6 text-brand-navy">{area}</span>
+              </li>
+            ))}
+          </ol>
+          <Link
+            to="/programs"
+            className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            See all programme areas <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+        </aside>
       </div>
     </section>
   );
@@ -92,7 +110,7 @@ export function HeroSection() {
 
 export function LegacyStrip() {
   return (
-    <section id="about" className="border-y border-border bg-surface" aria-labelledby="legacy-title">
+    <section id="about" className="border-b border-border bg-background" aria-labelledby="legacy-title">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-12 lg:px-8 lg:py-16">
         <div className="relative overflow-hidden rounded-[1.6rem] border border-brand-navy/15 bg-mist p-6">
           <div aria-hidden="true" className="absolute -right-10 -top-10 h-36 w-36 rounded-full border border-brand-navy/10" />

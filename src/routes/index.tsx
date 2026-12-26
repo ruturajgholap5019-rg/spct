@@ -5,6 +5,7 @@ import { GalleryPreview } from "@/components/spct/GalleryPreview";
 import { CommunityStories, GivingSupport } from "@/components/spct-home/community-and-giving";
 import { HeroSection, LegacyStrip } from "@/components/spct-home/hero-legacy";
 import { CourseFinder, ProgramExplorer } from "@/components/spct-home/programs-and-courses";
+import { TestimonialsSection } from "@/components/spct-home/testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Education, fashion & skill training, Kopivarchi Shala, women empowerment, and community health in Indapur, Maharashtra.",
+          "Explore SPCT's work across education, skill development, healthcare and rural community initiatives in Indapur, Maharashtra.",
       },
     ],
   }),
@@ -30,6 +31,7 @@ function Index() {
       <GalleryPreview />
       <CommunityStories />
       <GivingSupport />
+      <TestimonialsSection />
     </PageLayout>
   );
 }
