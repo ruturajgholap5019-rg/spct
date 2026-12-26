@@ -1,48 +1,35 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, HeartHandshake, Quote } from "lucide-react";
+import { ArrowRight, HeartHandshake } from "lucide-react";
 
-import { testimonials, trustInfo } from "@/data/trust";
+import { trustInfo } from "@/data/trust";
 
 export function CommunityStories() {
   return (
     <section className="bg-background" aria-labelledby="stories-title">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="grid gap-8 rounded-[1.75rem] border border-border bg-surface p-7 shadow-sm sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">Testimonials</p>
-            <h2 id="stories-title" className="mt-2 font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl">
-              Voices from our community
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-6 text-muted-foreground">
-            Stories of learners and hostel residents supported by SPCT in Indapur.
-          </p>
-        </div>
-
-        <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
-          {testimonials.map((story) => (
-            <article
-              key={story.name}
-              className="flex w-[275px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-border bg-surface p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md lg:w-auto"
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
+              Stories &amp; Media
+            </p>
+            <h2
+              id="stories-title"
+              className="mt-2 font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl"
             >
-              <div className="flex gap-2.5">
-                <Quote aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-crimson" />
-                <p className="text-sm leading-6 text-foreground/85">{story.story}</p>
-              </div>
-              <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
-                <img
-                  src={story.image}
-                  alt={story.name}
-                  className="h-11 w-11 shrink-0 rounded-xl border border-border object-cover object-top"
-                  loading="lazy"
-                />
-                <div className="min-w-0">
-                  <p className="truncate font-serif text-sm font-semibold text-brand-navy">{story.name}</p>
-                  <p className="truncate text-xs text-muted-foreground">{story.detail}</p>
-                </div>
-              </div>
-            </article>
-          ))}
+              Activities and stories from the community
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">
+              Explore dated activities, photographs and published media coverage. Individual
+              beneficiary stories and photographs are shared only after their details and consent
+              have been confirmed.
+            </p>
+          </div>
+          <Link
+            to="/media"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground"
+          >
+            Explore Stories &amp; Media <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>
