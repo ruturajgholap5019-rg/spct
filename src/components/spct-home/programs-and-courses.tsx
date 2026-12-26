@@ -220,11 +220,11 @@ export function CourseFinder() {
           </div>
         </div>
 
-        <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
+        <div className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5">
           {visibleCourses.map((course) => (
             <article
               key={course.id}
-              className="flex min-h-[220px] w-[min(82vw,260px)] shrink-0 snap-start flex-col justify-between rounded-2xl border border-brand-navy/10 bg-background p-5 shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-brand-navy/25 hover:shadow-md"
+              className="flex min-h-[280px] w-[min(86vw,340px)] shrink-0 snap-start flex-col justify-between rounded-[1.35rem] border border-brand-navy/10 bg-background p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-brand-navy/25 hover:shadow-lg sm:w-[320px] lg:w-[calc((100%-2.5rem)/3)]"
             >
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-crimson">
