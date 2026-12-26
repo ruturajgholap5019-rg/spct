@@ -11,7 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { programmeDetails, programmeGroups } from "@/data/programme-content";
+import { programmeDetails } from "@/data/programme-content";
 import { trustInfo } from "@/data/trust";
 
 const currentYear = new Date().getFullYear();
