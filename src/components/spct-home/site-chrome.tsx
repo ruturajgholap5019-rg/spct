@@ -11,7 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { programsList } from "@/data/programs";
+import { programmeDetails, programmeGroups } from "@/data/programme-content";
 import { trustInfo } from "@/data/trust";
 
 const currentYear = new Date().getFullYear();
@@ -19,9 +19,9 @@ const currentYear = new Date().getFullYear();
 type NavRoute = "/about" | "/programs" | "/csr" | "/media" | "/contact";
 
 const primaryLinks: { label: string; to: NavRoute }[] = [
-  { label: "About Us", to: "/about" },
-  { label: "CSR", to: "/csr" },
-  { label: "Video & Media", to: "/media" },
+  { label: "About SPCT", to: "/about" },
+  { label: "CSR & Partnerships", to: "/csr" },
+  { label: "Stories & Media", to: "/media" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -77,7 +77,7 @@ function ProgramsDropdown() {
         onClick={() => setOpen((prev) => !prev)}
         className="group relative inline-flex items-center gap-1 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        Programs
+        Our Work
         <ChevronDown
           aria-hidden="true"
           className={`h-4 w-4 transition-transform duration-150 ${open ? "rotate-180 text-brand-crimson" : ""}`}
@@ -96,20 +96,20 @@ function ProgramsDropdown() {
             role="menuitem"
             className="flex items-center justify-between px-4 py-2.5 text-sm font-bold text-brand-navy transition-colors hover:bg-secondary"
           >
-            <span>All Programs &amp; Courses</span>
+            <span>All Programme Areas &amp; Courses</span>
             <ChevronRight aria-hidden="true" className="h-4 w-4 text-brand-crimson" />
           </Link>
           <div className="my-1 border-t border-border" />
-          {programsList.map((program) => (
+          {programmeDetails.map((program) => (
             <Link
-              key={program.id}
-              to="/programs"
-              hash={program.id}
+              key={program.slug}
+              to="/programs/$slug"
+              params={{ slug: program.slug }}
               onClick={() => setOpen(false)}
               role="menuitem"
               className="flex items-center justify-between px-4 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-secondary hover:text-brand-navy"
             >
-              <span>{program.navLabel}</span>
+              <span>{program.title}</span>
               <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
           ))}
@@ -165,7 +165,7 @@ export function SiteHeader() {
             to="/donate"
             className="inline-flex items-center gap-2 rounded-full bg-brand-crimson px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-crimson focus-visible:ring-offset-2"
           >
-            Donate / CSR <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            Donate / Get Involved <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
 
@@ -198,7 +198,7 @@ export function SiteHeader() {
                   to="/about"
                   className="rounded-xl px-3 py-2.5 font-semibold text-foreground transition-colors hover:bg-secondary hover:text-brand-navy"
                 >
-                  About Us
+                  About SPCT
                 </Link>
               </SheetClose>
               <SheetClose asChild>
@@ -206,18 +206,18 @@ export function SiteHeader() {
                   to="/programs"
                   className="rounded-xl px-3 py-2.5 font-semibold text-foreground transition-colors hover:bg-secondary hover:text-brand-navy"
                 >
-                  Programs &amp; Courses
+                  Our Work
                 </Link>
               </SheetClose>
               <div className="ml-3 flex flex-col border-l border-border pl-3">
-                {programsList.map((program) => (
-                  <SheetClose asChild key={program.id}>
+                {programmeDetails.map((program) => (
+                  <SheetClose asChild key={program.slug}>
                     <Link
-                      to="/programs"
-                      hash={program.id}
+                      to="/programs/$slug"
+                      params={{ slug: program.slug }}
                       className="rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-brand-navy"
                     >
-                      {program.navLabel}
+                      {program.title}
                     </Link>
                   </SheetClose>
                 ))}
@@ -245,7 +245,7 @@ export function SiteHeader() {
                 to="/donate"
                 className="mt-4 flex items-center justify-center gap-2 rounded-full bg-brand-crimson px-5 py-3 font-bold text-primary-foreground"
               >
-                Donate / CSR <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                Donate / Get Involved <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </SheetClose>
           </SheetContent>
@@ -262,13 +262,17 @@ export function SiteFooter() {
         <div className="grid gap-10 border-b border-primary-foreground/20 pb-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.2fr_1fr] lg:gap-9">
           <div>
             <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl border border-primary-foreground/25 bg-primary-foreground/10 font-serif text-lg font-bold">
-                SP
+              <span className="grid h-12 w-36 shrink-0 place-items-center overflow-hidden rounded-lg bg-primary-foreground p-1">
+                <img
+                  src="/spct-logo.png"
+                  alt="SPCT — Shankarrao Patil Charitable Trust"
+                  className="h-full w-full object-contain"
+                />
               </span>
               <span className="font-serif text-xl font-semibold">{trustInfo.name}</span>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-7 text-primary-foreground/75">
-              Education, skills, women empowerment, and care for families across Indapur. Carrying a cooperative legacy forward through practical community support.
+              Supporting education, skills, healthcare and community initiatives across Indapur through programmes and activities documented by the Trust.
             </p>
             <p className="mt-4 font-serif text-lg text-primary-foreground">{trustInfo.sanskritMotto}</p>
           </div>
@@ -280,22 +284,22 @@ export function SiteFooter() {
                 Home
               </Link>
               <Link to="/about" className="w-fit transition-colors hover:text-primary-foreground">
-                About Us
+                About SPCT
               </Link>
               <Link to="/programs" className="w-fit transition-colors hover:text-primary-foreground">
-                Programs &amp; Courses
+                Our Work
               </Link>
               <Link to="/csr" className="w-fit transition-colors hover:text-primary-foreground">
-                CSR Partnerships
+                CSR &amp; Partnerships
               </Link>
               <Link to="/media" className="w-fit transition-colors hover:text-primary-foreground">
-                Video &amp; Media Gallery
+                Stories &amp; Media
               </Link>
               <Link to="/contact" className="w-fit transition-colors hover:text-primary-foreground">
-                Contact Us
+                Contact
               </Link>
               <Link to="/donate" className="w-fit transition-colors hover:text-primary-foreground">
-                Donate
+                Donate / Get Involved
               </Link>
             </nav>
           </div>
