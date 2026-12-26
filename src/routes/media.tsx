@@ -21,10 +21,9 @@ export const Route = createFileRoute("/media")({
 
 const mediaFilters: { id: GalleryCategory; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "skills", label: "Education & Skills" },
-  { id: "kopivarchi", label: "Kopivarchi Shala" },
-  { id: "women", label: "Women Empowerment" },
-  { id: "health", label: "Health" },
+  { id: "education", label: "Education" },
+  { id: "skills", label: "Skills & Training" },
+  { id: "health", label: "Healthcare" },
 ];
 
 function MediaPage() {
