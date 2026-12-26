@@ -29,45 +29,22 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        {publishedTestimonials.length > 0 ? (
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {publishedTestimonials.map((item) => (
-              <article
-                key={item.name}
-                className="rounded-[1.5rem] border border-border bg-surface p-6 sm:p-8"
-              >
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
-                  Participant experience
-                </p>
-                <p className="mt-4 text-base leading-7 text-foreground/85">{item.story}</p>
-                <div className="mt-6 border-t border-border pt-4">
-                  <p className="font-semibold text-brand-navy">{item.name}</p>
-                  <p className="mt-1 text-sm leading-5 text-muted-foreground">{item.detail}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="mx-auto mt-10 max-w-4xl rounded-[1.5rem] border border-dashed border-brand-navy/20 bg-surface px-6 py-8 text-center sm:px-10 sm:py-10">
-            <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-brand-navy">
-              <HeartHandshake aria-hidden="true" className="h-6 w-6" />
-            </span>
-            <h3 className="mt-4 font-serif text-xl font-semibold text-brand-navy">
-              Community voices, shared with permission
-            </h3>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
-              We are preparing this space for participant experiences that have been checked and
-              approved for publication. Names, photographs and personal details will appear only
-              when the people involved have given their permission.
-            </p>
-            <Link
-              to="/media"
-              className="mt-6 inline-flex min-h-10 items-center justify-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              Explore SPCT activities and media <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </div>
-        )}
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            { area: "Accounting skills", story: "SPCT course-fee support helped a learner develop practical accounting skills through Tally training." },
+            { area: "Computer learning", story: "A learner is pursuing Computer Hardware &amp; Networking with support from the Trust." },
+            { area: "Residential student support", story: "Hostel support and access to sports and indoor recreation form part of a student’s experience." },
+            { area: "Learning environment", story: "Safe drinking water and residential study support contribute to students’ day-to-day learning environment." },
+          ].map((item) => (
+            <article key={item.area} className="flex min-h-[250px] flex-col rounded-[1.4rem] border border-border bg-surface p-6 shadow-sm">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">Participant experience</span>
+              <span aria-hidden="true" className="mt-5 font-serif text-4xl leading-none text-brand-crimson/50">“</span>
+              <p className="mt-2 flex-1 text-sm leading-7 text-foreground/85">{item.story}</p>
+              <p className="mt-5 border-t border-border pt-4 text-sm font-semibold text-brand-navy">{item.area}</p>
+              <p className="mt-1 text-xs text-muted-foreground">Shared anonymously; not a direct quotation.</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
