@@ -1,18 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, HeartHandshake, Quote } from "lucide-react";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { testimonials, trustInfo } from "@/data/trust";
-
-const presets = [500, 1000, 2500, 5000] as const;
-type PresetAmount = (typeof presets)[number];
-type CopyField = "bank" | "ifsc";
 
 export function CommunityStories() {
   return (
