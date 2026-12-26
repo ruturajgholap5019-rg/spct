@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { PageLayout } from "@/components/spct/PageLayout";
 import { GalleryPreview } from "@/components/spct/GalleryPreview";
-import { CommunityStories, GivingSupport } from "@/components/spct-home/community-and-giving";
+import { GivingSupport } from "@/components/spct-home/community-and-giving";
 import { HeroSection, LegacyStrip } from "@/components/spct-home/hero-legacy";
 import { CourseFinder, ProgramExplorer } from "@/components/spct-home/programs-and-courses";
 import { TestimonialsSection } from "@/components/spct-home/testimonials";
@@ -29,7 +29,6 @@ function Index() {
       <ProgramExplorer />
       <CourseFinder />
       <GalleryPreview />
-      <CommunityStories />
       <GivingSupport />
       <TestimonialsSection />
     </PageLayout>

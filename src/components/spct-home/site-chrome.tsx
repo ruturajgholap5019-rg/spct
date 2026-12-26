@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronDown, ChevronRight, Mail, Menu, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Facebook, Globe, Instagram, Mail, Menu, Phone, Youtube } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -32,7 +32,7 @@ function TrustMark() {
         <img
           src="/spct-logo.png"
           alt="SPCT — Shankarrao Patil Charitable Trust"
-          className="h-full w-full object-contain"
+          className="block max-h-12 w-full max-w-[9rem] object-contain"
         />
       </span>
     </Link>
@@ -262,7 +262,7 @@ export function SiteFooter() {
         <div className="grid gap-10 border-b border-primary-foreground/20 pb-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.2fr_1fr] lg:gap-9">
           <div>
             <div className="flex items-center gap-3">
-              <span className="grid h-12 w-36 shrink-0 place-items-center overflow-hidden rounded-lg bg-primary-foreground p-1">
+              <span className="flex h-16 w-40 shrink-0 items-center justify-center rounded-xl bg-white px-3 py-2">
                 <img
                   src="/spct-logo.png"
                   alt="SPCT — Shankarrao Patil Charitable Trust"
@@ -275,6 +275,12 @@ export function SiteFooter() {
               Supporting education, skills, healthcare and community initiatives across Indapur through programmes and activities documented by the Trust.
             </p>
             <p className="mt-4 font-serif text-lg text-primary-foreground">{trustInfo.sanskritMotto}</p>
+            <nav aria-label="SPCT social media" className="mt-6 flex flex-wrap items-center gap-3">
+              <a href="https://www.facebook.com/spctorg/" target="_blank" rel="noopener noreferrer" aria-label="SPCT on Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/25 text-primary-foreground transition-colors hover:bg-primary-foreground/10"><Facebook aria-hidden="true" className="h-4 w-4" /></a>
+              <a href="https://www.instagram.com/shankarraopatilcharitabletrust/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="SPCT on Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/25 text-primary-foreground transition-colors hover:bg-primary-foreground/10"><Instagram aria-hidden="true" className="h-4 w-4" /></a>
+              <a href="https://www.youtube.com/@spctngo" target="_blank" rel="noopener noreferrer" aria-label="SPCT on YouTube" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/25 text-primary-foreground transition-colors hover:bg-primary-foreground/10"><Youtube aria-hidden="true" className="h-4 w-4" /></a>
+              <a href="https://www.spctngo.org" target="_blank" rel="noopener noreferrer" aria-label="SPCT website" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/25 text-primary-foreground transition-colors hover:bg-primary-foreground/10"><Globe aria-hidden="true" className="h-4 w-4" /></a>
+            </nav>
           </div>
 
           <div>

@@ -2,46 +2,39 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, HeartHandshake } from "lucide-react";
 
 import { trustInfo } from "@/data/trust";
+import { newsItems } from "@/data/media";
 
 export function CommunityStories() {
+  const featuredNews = newsItems[0];
+
   return (
     <section className="bg-background" aria-labelledby="stories-title">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <div className="max-w-xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
-              Stories &amp; Media
-            </p>
-            <h2
-              id="stories-title"
-              className="mt-3 font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl"
-            >
-              Follow the work as it happens
-            </h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
-              Explore dated activities, photographs and published media coverage from SPCT.
-              Personal stories and photographs are shared only after their details and consent
-              have been confirmed.
-            </p>
-          </div>
-          <div className="rounded-[1.75rem] border border-brand-navy/10 bg-mist p-6 sm:p-8 lg:p-9">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
-              From the field
-            </p>
-            <h3 className="mt-3 max-w-lg font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl">
-              A clearer view of SPCT’s activities and community work
-            </h3>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
-              Visit Stories &amp; Media for the available photo gallery, videos and press
-              coverage, with dates and context where records are available.
-            </p>
-            <Link
-              to="/media"
-              className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
-            >
-              Explore Stories &amp; Media <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">Stories &amp; Media</p>
+            <h2 id="stories-title" className="mt-3 font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl">News &amp; updates from SPCT</h2>
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">Published coverage and dated activities, with a link to the original source wherever available.</p>
+            <Link to="/media" className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 hover:text-brand-crimson">
+              All Stories &amp; Media <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
+          {featuredNews ? (
+            <article className="rounded-2xl border border-brand-navy/10 bg-mist p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-crimson">
+                <span>{featuredNews.outlet}</span><span aria-hidden="true">·</span><span>Published {featuredNews.publicationDate}</span>
+              </div>
+              <h3 className="mt-4 font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl">{featuredNews.title}</h3>
+              <p className="mt-2 text-xs font-semibold text-muted-foreground">Event date: {featuredNews.eventDate}</p>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">{featuredNews.summary}</p>
+              <p className="mt-4 border-l-2 border-brand-crimson/50 pl-3 text-xs leading-5 text-muted-foreground">{featuredNews.contextNote}</p>
+              <a href={featuredNews.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 hover:text-brand-crimson">
+                Read original {featuredNews.outlet} report <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </article>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-border p-6 text-sm text-muted-foreground">New verified updates will be published here when source details are available.</div>
+          )}
         </div>
       </div>
     </section>
