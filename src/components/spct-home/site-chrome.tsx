@@ -138,7 +138,7 @@ export function SiteHeader() {
             activeProps={{ className: "text-brand-navy" }}
             className="group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            About Us
+            About SPCT
           </Link>
           <ProgramsDropdown />
           {primaryLinks.slice(1).map((item) => (
