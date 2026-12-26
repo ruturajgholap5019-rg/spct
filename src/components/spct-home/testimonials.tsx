@@ -32,7 +32,7 @@ export function TestimonialsSection() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {[
             { area: "Accounting skills", story: "SPCT course-fee support helped a learner develop practical accounting skills through Tally training." },
-            { area: "Computer learning", story: "A learner is pursuing Computer Hardware &amp; Networking with support from the Trust." },
+            { area: "Computer learning", story: "A learner is pursuing Computer Hardware & Networking with support from the Trust." },
             { area: "Residential student support", story: "Hostel support and access to sports and indoor recreation form part of a student’s experience." },
             { area: "Learning environment", story: "Safe drinking water and residential study support contribute to students’ day-to-day learning environment." },
           ].map((item) => (
