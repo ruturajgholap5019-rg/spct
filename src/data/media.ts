@@ -21,7 +21,11 @@ export type NewsItem = {
   title: string;
   outlet: string;
   summary: string;
-  status: string;
+  eventDate: string;
+  publicationDate: string;
+  sourceTitle: string;
+  sourceUrl: string;
+  contextNote: string;
 };
 
 export const galleryItems: GalleryItem[] = [
@@ -106,24 +110,17 @@ export const videoItems: VideoItem[] = [
 
 export const newsItems: NewsItem[] = [
   {
-    id: "news-sakal",
-    title: "Baramati & Indapur Student Workshops",
+    id: "parenting-technology-workshop-2026",
+    title: "Successful Parenting and Tomorrow’s Technology Workshop",
     outlet: "Sakal",
-    summary: "Regional coverage of SPCT’s educational workshops and student guidance programs.",
-    status: "Featured on spctngo.org",
-  },
-  {
-    id: "news-pudhari",
-    title: "Community & Rural Outreach Recognition",
-    outlet: "Pudhari",
-    summary: "Coverage of SPCT’s grassroots initiatives and community welfare drives.",
-    status: "Featured on spctngo.org",
-  },
-  {
-    id: "news-shabdavedh",
-    title: "Kopivarchi Shala & Mobile Health Clinics",
-    outlet: "Shabdavedh News",
-    summary: "Report on free medical camps at farm bunds and study centers for sugarcane workers’ children.",
-    status: "Published in Marathi regional press",
+    summary:
+      "A guidance workshop for parents, jointly organised by Shankarrao Patil Charitable Trust, Indapur, and Vidyarthi Sahayyak Samiti, Pune. Psychologists Dr. Snehal Maheshkar and Dr. Smita Joshi spoke about adolescent psychology, exam stress, mobile and gadget overuse, and building better communication between parents and children.",
+    eventDate: "15 February 2026 · Mahashivratri",
+    publicationDate: "16 February 2026",
+    sourceTitle: "इंदापुरात ‘यशस्वी पालकत्व’ कार्यशाळा",
+    sourceUrl:
+      "https://www.esakal.com/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
+    contextNote:
+      "A one-time joint programme for this event; it does not indicate an ongoing organisational affiliation.",
   },
 ];
