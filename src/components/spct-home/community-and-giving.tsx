@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, HeartHandshake } from "lucide-react";
 
 import { trustInfo } from "@/data/trust";
+import { newsItems } from "@/data/media";
 
 export function CommunityStories() {
   return (
@@ -24,23 +25,30 @@ export function CommunityStories() {
               have been confirmed.
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-brand-navy/10 bg-mist p-6 sm:p-8 lg:p-9">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
-              From the field
-            </p>
-            <h3 className="mt-3 max-w-lg font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl">
-              A clearer view of SPCT’s activities and community work
-            </h3>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
-              Visit Stories &amp; Media for the available photo gallery, videos and press
-              coverage, with dates and context where records are available.
-            </p>
-            <Link
-              to="/media"
-              className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
-            >
-              Explore Stories &amp; Media <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
+          <div className="min-w-0">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">News &amp; updates</p>
+              <span className="text-xs text-muted-foreground">Scroll to explore</span>
+            </div>
+            <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4" aria-label="Scrollable news and updates">
+              {newsItems.map((item) => (
+                <article key={item.id} className="w-[min(100%,36rem)] shrink-0 snap-start rounded-[1.75rem] border border-brand-navy/10 bg-mist p-6 sm:p-8 lg:p-9">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-crimson">
+                    <span>{item.outlet}</span><span aria-hidden="true">·</span><span>{item.publicationDate}</span>
+                  </div>
+                  <h3 className="mt-4 font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl">{item.title}</h3>
+                  <p className="mt-2 text-xs font-semibold text-muted-foreground">Event: {item.eventDate}</p>
+                  <p className="mt-4 text-sm leading-7 text-muted-foreground">{item.summary}</p>
+                  <p className="mt-4 border-l-2 border-brand-crimson/50 pl-3 text-xs leading-5 text-muted-foreground">{item.contextNote}</p>
+                  <div className="mt-6 flex flex-wrap gap-4">
+                    <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 hover:text-brand-crimson">
+                      Read original coverage <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </a>
+                    <Link to="/media" className="inline-flex min-h-10 items-center text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 hover:text-brand-crimson">All Stories &amp; Media</Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>
