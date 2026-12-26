@@ -10,12 +10,12 @@ const credentials = [
   {
     icon: BookOpenCheck,
     title: "Free & Subsidized Skilling",
-    description: "Practical courses in tailoring, fashion, computers, and govt. batches.",
+    description: "Vocational and practical learning areas recorded in the Trust’s course portfolio.",
   },
   {
     icon: HeartPulse,
     title: "Rural & Health Outreach",
-    description: "Kopivarchi Shala study centers and SPCT Arogya Kendra care.",
+    description: "Education and healthcare initiatives described in SPCT’s programme records.",
   },
 ];
 
@@ -35,14 +35,14 @@ export function HeroSection() {
             Education, skills and care for every family in Indapur
           </h1>
           <p className="mt-5 max-w-xl text-base leading-7 text-foreground/80 sm:text-lg sm:leading-8">
-            Carrying forward Late Shri Shankarrao Patil’s legacy through skill development, women empowerment, Kopivarchi Shala, and community healthcare.
+            SPCT’s programme records describe initiatives in vocational skills, education support, rural outreach and community healthcare.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
               to="/programs"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-navy px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
             >
-              Explore Programs &amp; Courses <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              Explore Our Work <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <Link
               to="/csr"
@@ -66,7 +66,7 @@ export function HeroSection() {
           <figure className="relative overflow-hidden rounded-[2rem] border border-border bg-surface p-2.5 shadow-[0_24px_70px_-35px_rgba(15,61,104,0.42)] sm:rounded-[2.4rem] sm:p-3">
             <img
               src="/spct-media/home/pic1.webp"
-              alt="Shankarrao Patil Charitable Trust activities in Indapur"
+              alt="Group photograph at an SPCT gathering in Indapur"
               className="aspect-[4/3] w-full rounded-[1.5rem] object-cover sm:rounded-[1.9rem]"
               fetchPriority="high"
             />
@@ -108,12 +108,12 @@ export function LegacyStrip() {
                 Late Shri Shankarrao Patil
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Former Maharashtra Cabinet Minister · Two-time MP
+                Remembered in the Trust’s name
               </p>
             </div>
           </div>
           <p className="relative mt-5 border-t border-brand-navy/10 pt-4 text-sm leading-6 text-foreground/80">
-            His Indapur residence bungalow was donated by his daughter to begin the Trust — a lasting foundation for education, dignity, and rural care.
+            SPCT’s name honours Late Shri Shankarrao Patil. The Trust’s programme records describe a focus on education, vocational skills, healthcare and rural community initiatives.
           </p>
         </div>
 
