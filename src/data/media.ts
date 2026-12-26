@@ -119,7 +119,7 @@ export const newsItems: NewsItem[] = [
     publicationDate: "16 February 2026",
     sourceTitle: "इंदापुरात ‘यशस्वी पालकत्व’ कार्यशाळा",
     sourceUrl:
-      "https://www.esakal.com/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
+      "https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
     contextNote:
       "A one-time joint programme for this event; it does not indicate an ongoing organisational affiliation.",
   },
