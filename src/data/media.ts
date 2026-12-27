@@ -136,6 +136,24 @@ export const newsItems: NewsItem[] = [
       "https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
   },
   {
+    id: "health-awareness-workshop-2025",
+    title: "Health-awareness workshop with Arogya Sandesh Pratishthan",
+    source: "Times45 News",
+    date: "June 2025",
+    summary:
+      "A joint health-awareness workshop held at the SPCT hall with Arogya Sandesh Pratishthan. The report says more than 150 volunteers took part in the health-awareness initiative.",
+    sourceUrl: "https://www.times45news.in/2025/06/blog-post_42.html",
+  },
+  {
+    id: "teacher-recognition-sjs-college-2025",
+    title: "State-level teacher honour at SPCT-operated SJS Science and Commerce College",
+    source: "Dainik Maharashtra Jeet",
+    date: "9 February 2025",
+    summary:
+      "A newspaper report records a state-level meritorious teacher award presented through SJS Science and Commerce College, Baramati, operated by SPCT, in association with Latur Science Academy.",
+    sourceUrl: "https://www.dainikmaharastrajeet.in/media/2025-02/9-feb_maharashtra-jit_.pdf#page=2",
+  },
+  {
     id: "blood-donation-camp-2025",
     title: "Blood donation camp held in memory of Karmayogi Shankarrao Patil",
     source: "Shivsrushti News",
