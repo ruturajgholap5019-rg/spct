@@ -85,83 +85,72 @@ function ProgramsPage() {
         className="relative flex min-h-[calc(100svh-76px)] flex-col overflow-hidden border-b border-border bg-surface"
         aria-labelledby="work-title"
       >
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-9 sm:px-6 sm:py-11 lg:px-8 lg:py-12">
-          <div className="grid items-center gap-9 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
-            <div className="max-w-2xl">
-              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.17em] text-brand-crimson">
-                <span className="h-px w-8 bg-brand-crimson" />
+        <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+          <div className="grid w-full items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
+            <div className="max-w-xl lg:pb-5">
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-crimson">
+                <span className="h-px w-9 bg-brand-crimson" />
                 Our Work
               </p>
               <h1
                 id="work-title"
-                className="mt-5 max-w-xl font-serif text-[2.15rem] font-semibold leading-[1.13] text-brand-navy sm:text-4xl lg:text-[2.8rem]"
+                className="mt-6 max-w-lg font-serif text-[2rem] font-semibold leading-[1.18] text-brand-navy sm:text-4xl lg:text-[2.65rem]"
               >
                 Opportunity grows when people are supported.
               </h1>
-              <p className="mt-5 max-w-lg text-base leading-7 text-foreground sm:text-[1.05rem] sm:leading-8">
+              <p className="mt-5 max-w-md text-base leading-7 text-foreground sm:text-[1.05rem] sm:leading-8">
                 SPCT brings together learning, practical skills, healthcare support and community
                 initiatives. Each area responds to a different part of everyday rural life.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href="#our-programmes"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-brand-navy/90"
-                >
-                  Explore our work <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </a>
-                <Link
-                  to="/contact"
-                  className="inline-flex min-h-11 items-center rounded-full border border-brand-navy/20 px-5 py-2.5 text-sm font-bold text-brand-navy transition-colors hover:border-brand-navy/50"
-                >
-                  Connect with SPCT
-                </Link>
+              <div className="mt-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.15em] text-foreground/70">
+                <span className="h-px w-8 bg-brand-crimson/70" />
+                Four connected areas of work
               </div>
             </div>
 
-            <div className="relative">
-              <div className="absolute -left-4 top-0 hidden h-full w-px bg-brand-crimson/40 lg:block" />
-              <div className="border-y border-border">
-                {programmeGroups.map((group, index) => {
-                  const Icon = areaIcons[group.id];
-                  return (
-                    <a
-                      key={group.id}
-                      href={`#${group.id}`}
-                      className="group flex min-h-[76px] items-center gap-4 border-b border-border py-4 last:border-b-0 sm:min-h-[82px]"
-                    >
-                      <span className="w-7 shrink-0 font-serif text-sm text-brand-crimson">
-                        0{index + 1}
-                      </span>
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist text-brand-navy transition-colors group-hover:bg-brand-navy group-hover:text-primary-foreground">
-                        <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-serif text-lg font-semibold leading-snug text-brand-navy sm:text-xl">
-                          {group.title}
-                        </span>
-                        <span className="mt-1 block text-xs leading-5 text-foreground sm:text-sm">
-                          {group.focus[0]}
-                        </span>
-                      </span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="h-4 w-4 shrink-0 text-brand-crimson transition-transform group-hover:translate-x-1"
-                      />
-                    </a>
-                  );
-                })}
+            <div className="lg:pl-5">
+              <div className="mb-3 flex items-center justify-between">
+                <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-foreground/65">
+                  Explore our focus
+                </p>
+                <span className="text-[11px] font-semibold tracking-[0.12em] text-foreground/55">
+                  01 — 04
+                </span>
               </div>
-              <p className="mt-4 text-xs leading-5 text-foreground">
-                Four connected areas. A range of initiatives, learning and community support.
+              <div className="border-t border-brand-navy/20">
+                {programmeGroups.map((group, index) => (
+                  <a
+                    key={group.id}
+                    href={`#${group.id}`}
+                    className="group grid min-h-[82px] grid-cols-[36px_1fr_24px] items-center gap-3 border-b border-brand-navy/15 py-4 transition-colors duration-200 hover:bg-brand-crimson/[0.045] sm:min-h-[91px] sm:grid-cols-[48px_1fr_28px] sm:gap-4 sm:px-3"
+                  >
+                    <span className="self-start pt-1 font-serif text-sm tabular-nums text-brand-crimson/80">
+                      0{index + 1}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-serif text-lg font-semibold leading-snug text-brand-navy transition-colors group-hover:text-brand-crimson sm:text-[1.3rem]">
+                        {group.title}
+                      </span>
+                      <span className="mt-1 block text-xs leading-5 text-foreground/75 sm:text-sm">
+                        {group.focus[0]}
+                      </span>
+                    </span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-[18px] w-[18px] text-brand-navy/45 transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand-crimson"
+                    />
+                  </a>
+                ))}
+              </div>
+              <p className="mt-4 text-xs leading-5 text-foreground/65">
+                Select an area to discover the initiatives and activities within it.
               </p>
             </div>
           </div>
         </div>
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between border-t border-border px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.13em] text-foreground/75 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between border-t border-border px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/60 sm:px-6 lg:px-8">
           <span>Education · Skills · Healthcare · Community</span>
-          <a href="#our-programmes" className="inline-flex items-center gap-2 text-brand-crimson">
-            Discover the work <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-          </a>
+          <span>Shankarrao Patil Charitable Trust</span>
         </div>
       </section>
 
