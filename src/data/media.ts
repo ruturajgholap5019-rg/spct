@@ -8,6 +8,13 @@ export type GalleryItem = {
   image: string;
 };
 
+export type VideoItem = {
+  id: string;
+  title: string;
+  description: string;
+  embedUrl: string;
+};
+
 export type NewsItem = {
   id: string;
   title: string;
@@ -15,6 +22,9 @@ export type NewsItem = {
   date: string;
   summary: string;
   sourceUrl: string;
+  image?: string;
+  imageAlt?: string;
+  imageCredit?: string;
 };
 
 export const featuredPhotos = [
@@ -76,18 +86,18 @@ export const galleryItems: GalleryItem[] = [
     image: "/spct-media/csr/women/pic2.webp",
   },
   {
-    id: "programme-and-press-collage",
-    title: "Programme moments and press archive",
-    category: "community",
-    caption: "A multi-image archive collage bringing together health outreach, newspaper coverage and student-related moments.",
-    image: "/spct-media/csr/women/pic3.webp",
-  },
-  {
     id: "community-support-children",
     title: "Community support for children",
     category: "community",
     caption: "A newspaper clipping dated August 2020 reporting mask and haircut support for children.",
     image: "/spct-media/csr/women/pic4-rural.webp",
+  },
+  {
+    id: "programme-and-press-collage",
+    title: "Programme moments and press archive",
+    category: "community",
+    caption: "A multi-image archive collage bringing together health outreach, newspaper coverage and student-related moments.",
+    image: "/spct-media/csr/women/pic3.webp",
   },
   {
     id: "spct-group-photograph",
@@ -105,10 +115,11 @@ export const galleryItems: GalleryItem[] = [
   },
 ];
 
-export const videoItems = [
+export const videoItems: VideoItem[] = [
   {
     id: "spct-video-archive",
-    title: "SPCT video",
+    title: "SPCT video archive",
+    description: "A video from the Trust’s existing YouTube archive. More videos can be added as their direct links are confirmed.",
     embedUrl: "https://www.youtube-nocookie.com/embed/2qTGvaalesY",
   },
 ];
@@ -130,7 +141,7 @@ export const newsItems: NewsItem[] = [
     source: "Shivsrushti News",
     date: "14 September 2025",
     summary:
-      "The report covers a blood donation camp organised by SPCT in memory of Karmayogi Shankarrao Patil, with students and community members taking part.",
+      "The report covers a blood donation camp organised by SPCT in memory of Karmayogi Shankarrao Patil.",
     sourceUrl: "https://shivsrusthi.blogspot.com/2025/09/",
   },
   {
@@ -139,7 +150,7 @@ export const newsItems: NewsItem[] = [
     source: "Shivsrushti News",
     date: "28 August 2025",
     summary:
-      "SPCT students created a Ganesh idol and decorations using reused paper materials. The festival carried a message about environmental awareness and excessive mobile-phone use.",
+      "SPCT's 2025 Ganesh festival carried messages about environmental awareness and excessive mobile-phone use.",
     sourceUrl: "https://shivsrusthi.blogspot.com/2025/08/blog-post_28.html",
   },
   {
@@ -148,7 +159,7 @@ export const newsItems: NewsItem[] = [
     source: "Shivsrushti News",
     date: "29 January 2025",
     summary:
-      "SPCT announced a rural Marathi children's literature gathering planned for 1–2 February 2025, with literary guests and activities for students.",
+      "SPCT announced a rural Marathi children's literature gathering planned for 1–2 February 2025.",
     sourceUrl: "https://shivsrusthi.blogspot.com/2025/01/blog-post_47.html",
   },
   {
@@ -157,7 +168,7 @@ export const newsItems: NewsItem[] = [
     source: "LinkedIn · Tushar Ranjankar",
     date: "9 December 2024",
     summary:
-      "A post by SPCT treasurer Tushar Ranjankar describes a volunteer meet focused on opportunities to contribute to education, healthcare and skill development initiatives.",
+      "A post by SPCT treasurer Tushar Ranjankar describes a volunteer meet focused on education, healthcare and skill development initiatives.",
     sourceUrl:
       "https://www.linkedin.com/posts/tushar-ranjankar-9582872a8_communityservice-volunteermeet-socialimpact-activity-7275946567071653888-gJrG",
   },
@@ -167,36 +178,69 @@ export const newsItems: NewsItem[] = [
     source: "iMirror",
     date: "8 January 2024",
     summary:
-      "iMirror reported that SPCT's primary health centre conducted health examinations for 101 sugarcane workers in Bawada.",
+      "iMirror reported that the SPCT-operated primary health centre examined 101 sugarcane workers in Bawada.",
     sourceUrl: "https://imirror.digital/Shankarao-Patil-Primary-Health-Centre",
+    image: "https://imirror.digital/uploads/images/202401/image_870x_659bcd2bf3bea.jpg",
+    imageAlt: "A group of healthcare workers and community members gathered beside a mobile health vehicle in a field.",
+    imageCredit: "Photo published by iMirror",
   },
   {
-    id: "wari-health-support-2022",
+    id: "ashadhi-wari-health-camp-2022",
     title: "Medical support for Warkaris during the Ashadhi Wari",
     source: "Navarashtra",
     date: "3 July 2022",
     summary:
-      "A report from Indapur describes a free medical check-up camp for Warkaris organised through the SPCT-operated primary health centre during the 2022 Ashadhi Wari.",
+      "A report describes free health examinations for Warkaris through the SPCT-operated primary health centre during the 2022 Ashadhi Wari.",
     sourceUrl:
       "https://www.navarashtra.com/maharashtra/sant-tukaram-maharaj-palkhi-ceremony-reached-in-indapur-nrka-300192.html",
+    image: "https://media.assettype.com/navarashtra/import/media.navarashtra.com/wp-content/uploads/2022/07/VARKARI.jpg?auto=format%2Ccompress&fit=max&w=900",
+    imageAlt: "Photograph accompanying Navarashtra's report on the Ashadhi Wari in Indapur.",
+    imageCredit: "Photo published by Navarashtra",
   },
   {
-    id: "sugarcane-worker-health-outreach-2022",
-    title: "A series of health outreach reports from March 2022",
-    source: "Shivsrushti News",
-    date: "4–17 March 2022",
+    id: "health-outreach-press-2022",
+    title: "Health outreach and support for sugarcane-worker families",
+    source: "Pudhari · archived press clipping",
+    date: "26 February 2022",
     summary:
-      "Local reports from several dates in March document free health examinations for sugarcane workers in settlements served by the SPCT-operated primary health centre.",
+      "A newspaper clipping in SPCT’s archived media shows reporting on health examinations and clothing support for sugarcane-worker families.",
+    sourceUrl: "/spct-media/csr/arogya/pic4.webp",
+    image: "/spct-media/csr/arogya/pic4.webp",
+    imageAlt: "Archived Pudhari newspaper coverage of SPCT health and community activities.",
+    imageCredit: "SPCT archived press clipping",
+  },
+  {
+    id: "sugarcane-worker-health-checks-2022",
+    title: "Health examinations for sugarcane workers near Shahajinagar",
+    source: "Shivsrushti News",
+    date: "March 2022",
+    summary:
+      "A series of local reports describes free health examinations for sugarcane workers in settlements served by the SPCT-operated primary health centre.",
     sourceUrl: "https://shivsrusthi.blogspot.com/2022/03/",
   },
   {
     id: "women-skills-profile-2021",
-    title: "A profile of SPCT's women’s skills and community programmes",
+    title: "A Sakal profile of SPCT’s women’s skills and community programmes",
     source: "Sakal",
     date: "13 September 2021",
     summary:
       "Sakal published a profile featuring the Trust chairperson's account of SPCT's work in women's vocational training, healthcare and student skill development.",
     sourceUrl:
       "https://www.esakal.com/pune/former-mp-inspired-shankrrao-patil-5000-women-became-selt-reliant-ass97",
+    image: "https://cf-images.assettype.com/esakal/2021-09/73e0c482-6ad2-43ac-b743-2adecc254e12/209b8b8b_84f3_4b92_9dcc_19e4954b5d49.jpg?auto=format%2Ccompress&fit=max&w=900",
+    imageAlt: "Photograph published with Sakal's profile of Shankarrao Patil Charitable Trust.",
+    imageCredit: "Photo published by Sakal",
+  },
+  {
+    id: "lockdown-support-children-2020",
+    title: "Support for children at Maduli Balak Ashram during lockdown",
+    source: "Lokmat · archived press clipping",
+    date: "3 August 2020",
+    summary:
+      "An archived Lokmat clipping reports that children at Maduli Balak Ashram received free haircuts and masks during the lockdown period.",
+    sourceUrl: "/spct-media/csr/women/pic4-rural.webp",
+    image: "/spct-media/csr/women/pic4-rural.webp",
+    imageAlt: "Archived Lokmat newspaper clipping about haircut and mask support for children.",
+    imageCredit: "SPCT archived press clipping",
   },
 ];
