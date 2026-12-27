@@ -31,23 +31,101 @@ const groupIcons = {
   community: Sprout,
 };
 
-const programmeMedia = {
-  education: {
-    image: "/spct-media/csr/shikshan/pic3.webp",
-    alt: "SPCT education archive collage showing a learning activity and student recognition",
-    caption: "Education and student-support archive",
+type ProgrammeMedia = {
+  photo?: {
+    image: string;
+    alt: string;
+    caption: string;
+  };
+  videos?: {
+    title: string;
+    description: string;
+    embedUrl: string;
+  }[];
+};
+
+const programmeMedia: Partial<Record<string, ProgrammeMedia>> = {
+  "kopivarchi-shala": {
+    photo: {
+      image: "/spct-media/csr/shikshan/pic3.webp",
+      alt: "Children gathered around a teaching board during an outdoor learning activity.",
+      caption: "Learning activity from SPCT's education archive.",
+    },
+    videos: [
+      {
+        title: "Kopivarchi Shala study class · 2024",
+        description:
+          "A recording of a Kopivarchi Shala study class published on 22 November 2024.",
+        embedUrl: "https://www.youtube-nocookie.com/embed/_1JeYLjE4Pw",
+      },
+    ],
   },
-  skills: {
-    image: "/spct-media/csr/women/pic2.webp",
-    alt: "SPCT skills and training archive collage showing a group activity and recognition",
-    caption: "Skills and training archive; specific course and date require confirmation",
+  "ojas-bal-sanskar-kendra": {
+    photo: {
+      image: "/spct-media/csr/shikshan/pic1.webp",
+      alt: "SPCT education archive showing classroom teaching and a student receiving recognition.",
+      caption:
+        "An education-archive photograph. The available public report names Ojas Bal Sanskar Kendra but does not identify this as a dated centre visit.",
+    },
+  },
+  "student-support": {
+    photo: {
+      image: "/spct-media/csr/women/pic2.webp",
+      alt: "Archived photographs of a student receiving learning material and a course certificate.",
+      caption: "Student-support and learner-recognition images from SPCT's archive.",
+    },
+  },
+  "exed-junior-college": {
+    photo: {
+      image: "/spct-media/csr/shikshan/pic4.webp",
+      alt: "Student workshop and Marathi press coverage in SPCT's education archive.",
+      caption:
+        "Education and student activity archive. Historical EXED announcements and recognition records are listed below.",
+    },
+  },
+  "women-skills": {
+    photo: {
+      image: "/spct-media/csr/women/pic1.webp",
+      alt: "Display of student-created work at an SPCT archive exhibition.",
+      caption: "Learner work preserved in SPCT's skills and training archive.",
+    },
+  },
+  "jawed-habib-training": {
+    photo: {
+      image: "/spct-media/home/img2.webp",
+      alt: "A group photographed outside the Jawed Habib Academy premises.",
+      caption: "Group photograph outside the academy, preserved in SPCT's archive.",
+    },
+  },
+  "robotics-stem": {
+    photo: {
+      image: "/spct-media/home/stem-robotics.webp",
+      alt: "Robotics and STEM education material from SPCT's archive.",
+      caption: "Robotics and STEM material preserved in SPCT's archive.",
+    },
   },
   healthcare: {
-    image: "/spct-media/csr/arogya/pic3.webp",
-    alt: "SPCT healthcare outreach collage showing a field health check and medical outreach setting",
-    caption: "Healthcare activity archive",
+    photo: {
+      image: "/spct-media/csr/arogya/pic5.webp",
+      alt: "Healthcare consultations at a setting displaying the SPCT banner.",
+      caption: "Healthcare consultation images from SPCT's archive.",
+    },
   },
-  community: undefined,
+  community: {
+    photo: {
+      image: "/spct-media/home/pic1.webp",
+      alt: "A group photograph preserved in SPCT's media archive.",
+      caption: "A community gathering photograph from the Trust's archive.",
+    },
+    videos: [
+      {
+        title: "Mobile-phone awareness street play",
+        description:
+          "A street play about mobile-phone addiction presented at Indapur Municipal Council for Maharashtra Day. The available video metadata does not confirm the event year.",
+        embedUrl: "https://www.youtube-nocookie.com/embed/Fa8Awokjq58",
+      },
+    ],
+  },
 };
 
 function ProgrammeDetailPage() {
@@ -85,7 +163,8 @@ function ProgrammeDetailPage() {
   }
 
   const Icon = groupIcons[group.id];
-  const media = programmeMedia[group.id];
+  const media = programmeMedia[programme.slug];
+  const photo = media?.photo;
   const relatedProgrammes = group.links.filter((item) => item.slug !== programme.slug);
 
   return (
@@ -114,10 +193,10 @@ function ProgrammeDetailPage() {
             </div>
 
             <figure className="overflow-hidden rounded-2xl border border-border bg-surface p-2">
-              {media ? (
+              {photo ? (
                 <img
-                  src={media.image}
-                  alt={media.alt}
+                  src={photo.image}
+                  alt={photo.alt}
                   className="max-h-[300px] w-full rounded-xl bg-mist object-contain"
                   fetchPriority="high"
                 />
@@ -132,9 +211,9 @@ function ProgrammeDetailPage() {
                   </p>
                 </div>
               )}
-              {media ? (
+              {photo ? (
                 <figcaption className="px-2 pb-1 pt-3 text-xs leading-5 text-foreground">
-                  {media.caption}
+                  {photo.caption}
                 </figcaption>
               ) : null}
             </figure>
@@ -220,6 +299,45 @@ function ProgrammeDetailPage() {
           </aside>
         </div>
       </section>
+
+      {media?.videos && media.videos.length > 0 ? (
+        <section className="border-t border-border bg-surface" aria-labelledby="programme-video-title">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+            <div className="max-w-3xl">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
+                Video archive
+              </p>
+              <h2
+                id="programme-video-title"
+                className="mt-2 font-serif text-2xl font-semibold text-brand-navy sm:text-3xl"
+              >
+                Watch this activity.
+              </h2>
+            </div>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              {media.videos.map((video) => (
+                <article key={video.embedUrl} className="overflow-hidden rounded-2xl border border-border bg-background">
+                  <div className="aspect-video bg-brand-navy">
+                    <iframe
+                      src={video.embedUrl}
+                      title={video.title}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                      className="h-full w-full"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-serif text-lg font-semibold text-brand-navy">{video.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-foreground">{video.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {programme.sources && programme.sources.length > 0 ? (
         <section className="border-t border-border bg-mist" aria-labelledby="programme-sources-title">
