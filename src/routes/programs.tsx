@@ -327,8 +327,6 @@ function ProgramsPage() {
           <div className="mt-7 grid gap-3 md:grid-cols-2">
             {programmeGroups.flatMap((group) =>
               group.links.map((item) => {
-                const detail = programmeDetails.find((programme) => programme.slug === item.slug);
-
                 return (
                   <Link
                     key={item.slug}
