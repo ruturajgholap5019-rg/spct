@@ -69,18 +69,18 @@ const areaMedia: Record<
     imagePosition: "object-center",
   },
   skills: {
-    image: "/spct-media/csr/women/pic1.webp",
+    image: "/spct-media/csr/women/pic2.webp",
     alt: "SPCT photograph from its vocational and skills-development archive",
     imagePosition: "object-center",
   },
   healthcare: {
-    image: "/spct-media/csr/arogya/pic4.webp",
+    image: "/spct-media/csr/arogya/pic3.webp",
     alt: "SPCT photograph from its healthcare and medical-support archive",
     imagePosition: "object-center",
   },
   community: {
-    image: "/spct-media/home/pic1.webp",
-    alt: "SPCT photograph from its community activity archive",
+    image: "/spct-media/home/img2.webp",
+    alt: "Group photograph from an SPCT activity archive",
     imagePosition: "object-center",
   },
 };
@@ -151,9 +151,9 @@ function AboutPage() {
 
           <div className="relative">
             <img
-              src="/spct-media/home/img2.webp"
-              alt="A photograph from the Shankarrao Patil Charitable Trust activity archive"
-              className="aspect-[5/4] w-full rounded-2xl border border-border bg-mist object-cover object-center shadow-sm"
+              src="/spct-media/home/pic1.webp"
+              alt="Group photograph from the Shankarrao Patil Charitable Trust activity archive"
+              className="aspect-[2/1] w-full rounded-2xl border border-border bg-mist object-cover object-center shadow-sm"
               fetchPriority="high"
             />
             <div className="mt-3 flex items-center justify-between gap-4 text-sm">
@@ -187,7 +187,7 @@ function AboutPage() {
             <img
               src="/shankarrao-patil.png"
               alt="Portrait of Late Shri Shankarrao Patil"
-              className="aspect-[4/5] w-full rounded-2xl border border-border bg-surface object-cover object-top shadow-sm"
+              className="aspect-square w-full max-w-[14rem] rounded-2xl border border-border bg-surface object-cover object-top shadow-sm"
               loading="lazy"
             />
             <figcaption className="mt-3 text-sm font-semibold text-brand-navy">
@@ -365,7 +365,7 @@ function AboutPage() {
                     <img
                       src={media.image}
                       alt={media.alt}
-                      className={`aspect-[16/9] w-full object-cover ${media.imagePosition}`}
+                      className={`aspect-[2/1] w-full object-cover ${media.imagePosition}`}
                       loading="lazy"
                     />
                   </div>
