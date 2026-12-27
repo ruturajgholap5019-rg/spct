@@ -173,7 +173,7 @@ export const programmeDetails: ProgrammeDetail[] = [
   },
   {
     slug: "student-support",
-    title: "Student Support",
+    title: "Akshay Shikshan Yojana & Student Support",
     group: "education",
     introduction:
       "SPCT's programme records describe educational assistance for students facing financial hardship, including Akshay Shikshan Yojana and an Earn-and-Learn residential initiative.",
@@ -332,7 +332,35 @@ export const programmeDetails: ProgrammeDetail[] = [
         url: "https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
       },
     ],
-  },
+  },,
+  {
+    slug: "rural-village-projects",
+    title: "Rural Village Projects",
+    group: "community",
+    introduction:
+      "SPCT's earlier CSR page describes village-level work involving women's empowerment, environmental awareness and the introduction of agricultural technologies for farmers in the Indapur area.",
+    sections: [
+      {
+        heading: "Work across rural communities",
+        body:
+          "The former website describes initiatives involving students, young people, farmers and women across the Indapur block. It presents this work as part of a wider effort to support rural and semi-rural communities through education, skills, medical aid, agriculture, sports and cultural activities.",
+      },
+      {
+        heading: "Skills and women's empowerment",
+        body:
+          "The earlier programme description refers to vocational learning for college students, homemakers and young people, including garment-related and personal-care skills. It describes these courses as a way to build capabilities for employment or small enterprise. Current courses, eligibility and delivery arrangements need to be established separately before a new project is proposed.",
+      },
+      {
+        heading: "Agriculture and environmental awareness",
+        body:
+          "The former CSR material also names environmental awareness and the introduction of agricultural technologies to farmers. The material supplied does not specify current village locations, project dates, beneficiary numbers or measured results for these activities.",
+      },
+    ],
+    audience:
+      "Women, farmers, young people and families in rural and semi-rural communities around Indapur.",
+    verificationNote:
+      "This page reflects the historical description from SPCT's former website. Current activities, village coverage and outcomes should be confirmed before they are included in a new CSR proposal.",
+  }
 ];
 
 export function getProgrammeDetail(slug: string): ProgrammeDetail | undefined {
