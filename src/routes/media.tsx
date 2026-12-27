@@ -46,13 +46,21 @@ function MediaPage() {
         <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-[2fr_1fr]">
             <figure className="group relative overflow-hidden rounded-[1.5rem] bg-brand-navy">
-              <img
-                src={featuredPhotos[0].image}
-                alt={featuredPhotos[0].alt}
-                className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/10 to-transparent" />
-              <figcaption className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7 lg:p-8">
+              <a
+                href={featuredPhotos[0].image}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open featured SPCT archive photograph"
+                className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-crimson"
+              >
+                <img
+                  src={featuredPhotos[0].image}
+                  alt={featuredPhotos[0].alt}
+                  className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.01]"
+                />
+              </a>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/10 to-transparent" />
+              <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-white sm:p-7 lg:p-8">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/80">
                   Shankarrao Patil Charitable Trust
                 </p>
@@ -68,11 +76,19 @@ function MediaPage() {
                   key={photo.image}
                   className="overflow-hidden rounded-[1.25rem] bg-mist"
                 >
-                  <img
-                    src={photo.image}
-                    alt={photo.alt}
-                    className="block h-full w-full object-cover"
-                  />
+                  <a
+                    href={photo.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open featured archive photograph: ${photo.alt}`}
+                    className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-crimson"
+                  >
+                    <img
+                      src={photo.image}
+                      alt={photo.alt}
+                      className="block h-auto w-full"
+                    />
+                  </a>
                 </figure>
               ))}
             </div>
