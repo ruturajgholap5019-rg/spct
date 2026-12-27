@@ -155,27 +155,9 @@ export const newsItems: NewsItem[] = [
     source: "Sakal",
     date: "16 February 2026",
     summary:
-      "A workshop organised jointly by SPCT and Vidyarthi Sahayyak Samiti, Pune, explored adolescent psychology, examination stress, mobile and gadget use, and communication between parents and children.",
+      "A one-time workshop jointly organised by SPCT and Vidyarthi Sahayyak Samiti, Pune, explored adolescent psychology, examination stress, mobile and gadget use, and communication between parents and children.",
     sourceUrl:
       "https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
-  },
-  {
-    id: "health-awareness-workshop-2025",
-    title: "Health-awareness workshop with Arogya Sandesh Pratishthan",
-    source: "Times45 News",
-    date: "June 2025",
-    summary:
-      "A joint health-awareness workshop held at the SPCT hall with Arogya Sandesh Pratishthan. The report says more than 150 volunteers took part in the health-awareness initiative.",
-    sourceUrl: "https://www.times45news.in/2025/06/blog-post_42.html",
-  },
-  {
-    id: "teacher-recognition-sjs-college-2025",
-    title: "State-level teacher honour at SPCT-operated SJS Science and Commerce College",
-    source: "Dainik Maharashtra Jeet",
-    date: "9 February 2025",
-    summary:
-      "A newspaper report records a state-level meritorious teacher award presented through SJS Science and Commerce College, Baramati, operated by SPCT, in association with Latur Science Academy.",
-    sourceUrl: "https://www.dainikmaharastrajeet.in/media/2025-02/9-feb_maharashtra-jit_.pdf#page=2",
   },
   {
     id: "blood-donation-camp-2025",
@@ -192,40 +174,35 @@ export const newsItems: NewsItem[] = [
     source: "Shivsrushti News",
     date: "28 August 2025",
     summary:
-      "SPCT's 2025 Ganesh festival carried messages about environmental awareness and excessive mobile-phone use.",
+      "Students from SPCT's Jawed Habib and fashion-design departments created the idol, clothing and decorations using paper materials. The event carried a message about environmental awareness and excessive mobile-phone use.",
     sourceUrl: "https://shivsrusthi.blogspot.com/2025/08/blog-post_28.html",
   },
   {
+    id: "health-awareness-workshop-2025",
+    title: "Health-awareness workshop brings together more than 150 volunteers",
+    source: "Times45 News",
+    date: "13 June 2025",
+    summary:
+      "A workshop at SPCT's hall, organised with Arogya Sandesh Pratishthan, involved more than 150 volunteers in the Aarogyadoot / Aarogyatai health-awareness initiative.",
+    sourceUrl: "https://www.times45news.in/2025/06/blog-post_42.html",
+  },
+  {
+    id: "teacher-recognition-sjs-college-2025",
+    title: "State-level teacher honour at SJS Science and Commerce College",
+    source: "Dainik Maharashtra Jeet",
+    date: "9 February 2025",
+    summary:
+      "A report records a state-level meritorious teacher award presented through SJS Science and Commerce College, Baramati, in association with Latur Science Academy. The institution's current status should be confirmed separately.",
+    sourceUrl: "https://www.dainikmaharastrajeet.in/media/2025-02/9-feb_maharashtra-jit_.pdf#page=2",
+  },
+  {
     id: "children-literature-gathering-announcement-2025",
-    title: "Announcement of a Marathi children's literature gathering",
+    title: "Rural Marathi children's literature gathering announced",
     source: "Shivsrushti News",
     date: "29 January 2025",
     summary:
-      "SPCT announced a rural Marathi children's literature gathering planned for 1–2 February 2025.",
+      "SPCT announced a rural Marathi children's literature gathering planned for 1–2 February 2025. This is an event announcement, not independent confirmation that the event took place.",
     sourceUrl: "https://shivsrusthi.blogspot.com/2025/01/blog-post_47.html",
-  },
-  {
-    id: "volunteer-meet-2024",
-    title: "SPCT hosts a volunteer meet in Indapur",
-    source: "LinkedIn · Tushar Ranjankar",
-    date: "9 December 2024",
-    summary:
-      "A post by SPCT treasurer Tushar Ranjankar describes a volunteer meet focused on education, healthcare and skill development initiatives.",
-    sourceUrl:
-      "https://www.linkedin.com/posts/tushar-ranjankar-9582872a8_communityservice-volunteermeet-socialimpact-activity-7275946567071653888-gJrG",
-  },
-  {
-    id: "mobile-health-outreach-5100-2022",
-    title: "Mobile health checks for sugarcane workers in the fields",
-    source: "TV9 Marathi",
-    date: "14 February 2022",
-    summary:
-      "TV9 reported that approximately 5,100 sugarcane workers received health examinations and free medicines through SPCT's mobile health initiative during the 2021–22 season, across the Karmayogi and Nira-Bhima factory areas.",
-    sourceUrl:
-      "https://www.tv9marathi.com/agriculture/health-check-up-of-sugarcane-labourers-5000-labourers-benefited-638090.html/amp",
-    image: "https://images.tv9marathi.com/wp-content/uploads/2022/02/14174959/Sugarcane-Labour-01-compressed.jpg?q=75&w=600",
-    imageAlt: "Sugarcane workers and medical staff gathered at a field-based mobile health camp.",
-    imageCredit: "Photo published by TV9 Marathi",
   },
   {
     id: "mobile-health-outreach-3545-2025",
@@ -233,26 +210,17 @@ export const newsItems: NewsItem[] = [
     source: "Dainik Prabhat",
     date: "23 December 2024 – 23 January 2025",
     summary:
-      "Dainik Prabhat reported that 3,545 sugarcane workers received free health examinations and treatment during a 32-day mobile-clinic initiative in the Karmayogi factory area.",
+      "The report documents 3,545 sugarcane workers receiving free health examinations and treatment during a 32-day mobile-clinic initiative in 51 villages in the Karmayogi factory area.",
     sourceUrl:
       "https://archive.dainikprabhat.com/pune-district-free-health-checkup-of-3545-sugarcane-labourers/",
   },
   {
-    id: "health-awareness-volunteers-2025",
-    title: "Health-awareness workshop involves more than 150 volunteers",
-    source: "Times45 News",
-    date: "13 June 2025",
+    id: "volunteer-meet-2024",
+    title: "SPCT hosts a volunteer meet in Indapur",
+    source: "Hindhvi Swarajya News · LinkedIn",
+    date: "9 December 2024",
     summary:
-      "A workshop organised by SPCT and Arogya Sandesh Pratishthan at the Trust hall brought more than 150 volunteers into the Aarogyadoot / Aarogyatai health-awareness initiative.",
-    sourceUrl: "https://www.times45news.in/2025/06/blog-post_42.html",
-  },
-  {
-    id: "volunteer-meet-local-press-2024",
-    title: "Local volunteers express interest in SPCT's community work",
-    source: "Hindhvi Swarajya News",
-    date: "11 December 2024",
-    summary:
-      "A local report describes the 9 December 2024 volunteer meet, including discussion of Kopivarchi Shala, the Primary Health Centre and the Trust's education, health, women’s empowerment and skills work.",
+      "Reports and a public post by SPCT Treasurer Tushar Ranjankar describe a volunteer meet discussing education, healthcare, skill development, Kopivarchi Shala and Primary Health Centres, with local volunteers and Rotary Club of Indapur Central represented.",
     sourceUrl: "https://hindhviswarajay.blogspot.com/2024/12/blog-post.html",
   },
   {
@@ -268,6 +236,15 @@ export const newsItems: NewsItem[] = [
     imageCredit: "Photo published by iMirror",
   },
   {
+    id: "mobile-clinic-kopivarchi-announcement-2022",
+    title: "Mobile clinic and Kopivarchi Shala activities announced",
+    source: "Shivsrushti News",
+    date: "22 December 2022",
+    summary:
+      "A local announcement described plans to begin a free mobile clinic and study classes for children in sugarcane-worker settlements. It records the planned initiative, not proof of its subsequent schedule or reach.",
+    sourceUrl: "https://shivsrusthi.blogspot.com/2022/12/",
+  },
+  {
     id: "ashadhi-wari-health-camp-2022",
     title: "Medical support for Warkaris during the Ashadhi Wari",
     source: "Navarashtra",
@@ -281,33 +258,46 @@ export const newsItems: NewsItem[] = [
     imageCredit: "Photo published by Navarashtra",
   },
   {
+    id: "sugarcane-worker-health-checks-march-2022",
+    title: "A series of field-health checks for sugarcane workers",
+    source: "Shivsrushti News",
+    date: "4–17 March 2022",
+    summary:
+      "The March 2022 archive contains separate dated reports of free examinations in worker settlements around Reda, Redni, Kalathen, Hagarwadi, Nimsakhar, Surwad and Malwadi. The individual reports record separate local groups; their figures are not combined here.",
+    sourceUrl: "https://shivsrusthi.blogspot.com/2022/03/",
+  },
+  {
+    id: "mobile-health-outreach-5100-2022",
+    title: "Mobile health checks for sugarcane workers in the fields",
+    source: "TV9 Marathi",
+    date: "14 February 2022",
+    summary:
+      "TV9 reported that approximately 5,100 sugarcane workers received health examinations and free medicines through SPCT's mobile health initiative during the 2021–22 season, across the Karmayogi and Nira-Bhima factory areas.",
+    sourceUrl:
+      "https://www.tv9marathi.com/agriculture/health-check-up-of-sugarcane-labourers-5000-labourers-benefited-638090.html/amp",
+    image: "https://images.tv9marathi.com/wp-content/uploads/2022/02/14174959/Sugarcane-Labour-01-compressed.jpg?q=75&w=600",
+    imageAlt: "Photograph accompanying TV9's report on mobile health checks for sugarcane workers.",
+    imageCredit: "Photo published by TV9 Marathi",
+  },
+  {
     id: "health-outreach-press-2022",
     title: "Health outreach and support for sugarcane-worker families",
     source: "Pudhari · archived press clipping",
     date: "26 February 2022",
     summary:
-      "A newspaper clipping in SPCT’s archived media shows reporting on health examinations and clothing support for sugarcane-worker families.",
+      "A newspaper clipping preserved in SPCT's media archive shows reporting on health examinations and clothing support for sugarcane-worker families.",
     sourceUrl: "/spct-media/csr/arogya/pic4.webp",
     image: "/spct-media/csr/arogya/pic4.webp",
     imageAlt: "Archived Pudhari newspaper coverage of SPCT health and community activities.",
     imageCredit: "SPCT archived press clipping",
   },
   {
-    id: "sugarcane-worker-health-checks-2022",
-    title: "Health examinations for sugarcane workers near Shahajinagar",
-    source: "Shivsrushti News",
-    date: "March 2022",
-    summary:
-      "A series of local reports describes free health examinations for sugarcane workers in settlements served by the SPCT-operated primary health centre.",
-    sourceUrl: "https://shivsrusthi.blogspot.com/2022/03/",
-  },
-  {
     id: "women-skills-profile-2021",
-    title: "A Sakal profile of SPCT’s women’s skills and community programmes",
+    title: "A Sakal profile of SPCT's women’s skills and community programmes",
     source: "Sakal",
     date: "13 September 2021",
     summary:
-      "Sakal published a profile featuring the Trust chairperson's account of SPCT's work in women's vocational training, healthcare and student skill development.",
+      "Sakal published a profile featuring the Trust chairperson's account of SPCT's work in women's vocational training, healthcare and student skill development. The figures in that interview are historical statements attributed to the chairperson.",
     sourceUrl:
       "https://www.esakal.com/pune/former-mp-inspired-shankrrao-patil-5000-women-became-selt-reliant-ass97",
     image: "https://cf-images.assettype.com/esakal/2021-09/73e0c482-6ad2-43ac-b743-2adecc254e12/209b8b8b_84f3_4b92_9dcc_19e4954b5d49.jpg?auto=format%2Ccompress&fit=max&w=900",
