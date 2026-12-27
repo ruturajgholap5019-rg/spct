@@ -16,6 +16,88 @@ import { trustInfo } from "@/data/trust";
 
 const currentYear = new Date().getFullYear();
 
+let transparentLogoTask: Promise<string> | null = null;
+
+function getTransparentLogo(): Promise<string> {
+  if (!transparentLogoTask) {
+    transparentLogoTask = new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+
+        if (!context) {
+          reject(new Error("Logo canvas is unavailable"));
+          return;
+        }
+
+        context.drawImage(image, 0, 0);
+        const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+        const pixels = imageData.data;
+
+        for (let index = 0; index < pixels.length; index += 4) {
+          const red = pixels[index];
+          const green = pixels[index + 1];
+          const blue = pixels[index + 2];
+          const whiteMatte = Math.min(red, green, blue);
+          const matteAlpha = 255 - whiteMatte;
+          const originalAlpha = pixels[index + 3];
+          const alpha = Math.min(originalAlpha, matteAlpha);
+
+          if (alpha < 6 || matteAlpha === 0) {
+            pixels[index + 3] = 0;
+            continue;
+          }
+
+          pixels[index] = Math.min(
+            255,
+            Math.round(((red - whiteMatte) * 255) / matteAlpha),
+          );
+          pixels[index + 1] = Math.min(
+            255,
+            Math.round(((green - whiteMatte) * 255) / matteAlpha),
+          );
+          pixels[index + 2] = Math.min(
+            255,
+            Math.round(((blue - whiteMatte) * 255) / matteAlpha),
+          );
+          pixels[index + 3] = alpha;
+        }
+
+        context.putImageData(imageData, 0, 0);
+        resolve(canvas.toDataURL("image/png"));
+      };
+      image.onerror = () => reject(new Error("SPCT logo could not be loaded"));
+      image.src = "/spct-logo.png";
+    });
+  }
+
+  return transparentLogoTask;
+}
+
+function useTransparentLogo() {
+  const [logoSrc, setLogoSrc] = useState("/spct-logo.png");
+
+  useEffect(() => {
+    let active = true;
+    void getTransparentLogo()
+      .then((source) => {
+        if (active) setLogoSrc(source);
+      })
+      .catch(() => {
+        // Keep the original logo visible if the browser cannot process the image.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return logoSrc;
+}
+
 type NavRoute = "/about" | "/programs" | "/csr" | "/media" | "/contact";
 
 const primaryLinks: { label: string; to: NavRoute }[] = [
@@ -26,13 +108,15 @@ const primaryLinks: { label: string; to: NavRoute }[] = [
 ];
 
 function TrustMark() {
+  const logoSrc = useTransparentLogo();
+
   return (
     <Link to="/" className="flex min-w-0 items-center" aria-label="SPCT home">
       <span className="grid h-[68px] w-[152px] shrink-0 place-items-center overflow-hidden">
         <img
-          src="/spct-logo.png"
+          src={logoSrc}
           alt="SPCT — Shankarrao Patil Charitable Trust"
-          className="block h-full w-full object-contain mix-blend-multiply"
+          className="block h-full w-full object-contain"
         />
       </span>
     </Link>
@@ -256,6 +340,8 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const logoSrc = useTransparentLogo();
+
   return (
     <footer className="border-t-[3px] border-brand-crimson bg-brand-navy text-primary-foreground">
       <div className="mx-auto max-w-7xl px-4 pb-7 pt-11 sm:px-6 lg:px-8 lg:pt-14">
@@ -263,7 +349,7 @@ export function SiteFooter() {
           <div>
             <div className="inline-flex aspect-[2.25] w-[220px] max-w-full overflow-hidden rounded-xl bg-white p-2 shadow-sm ring-1 ring-primary-foreground/15">
               <img
-                src="/spct-logo.png"
+                src={logoSrc}
                 alt="Shankarrao Patil Charitable Trust"
                 className="h-full w-full object-cover object-top"
               />
