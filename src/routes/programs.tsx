@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
 import {
   ArrowRight,
   BookOpen,
@@ -93,6 +93,12 @@ const fieldStories = [
 ];
 
 function ProgramsPage() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+
+  if (pathname !== "/programs") {
+    return <Outlet />;
+  }
+
   const featuredCourses = courseList.slice(0, 6);
 
   return (
@@ -142,24 +148,37 @@ function ProgramsPage() {
                 01 — 04
               </span>
             </div>
-            <div className="border-t border-brand-navy/20">
+            <div
+              className="max-h-[32rem] space-y-4 overflow-y-auto border-y border-brand-navy/20 py-3 pr-2"
+              aria-label="Individual programme links"
+              role="region"
+              tabIndex={0}
+            >
               {programmeGroups.map((group, index) => (
-                <a
+                <section
                   key={group.id}
-                  href={`#${group.id}`}
-                  className="group grid min-h-[78px] grid-cols-[42px_1fr_22px] items-center gap-3 border-b border-brand-navy/15 py-4 transition-colors duration-200 sm:min-h-[86px] sm:grid-cols-[50px_1fr_24px] sm:gap-4"
+                  className={index > 0 ? "border-t border-brand-navy/10 pt-4" : "pt-1"}
                 >
-                  <span className="font-serif text-2xl tabular-nums text-brand-crimson/80 transition-colors duration-200 group-hover:text-brand-crimson sm:text-[1.7rem]">
-                    0{index + 1}
-                  </span>
-                  <span className="font-serif text-lg font-semibold leading-snug text-brand-navy transition-colors duration-200 group-hover:text-brand-crimson sm:text-xl">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.13em] text-foreground/60">
                     {group.title}
-                  </span>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="h-[19px] w-[19px] text-brand-navy/45 transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand-crimson"
-                  />
-                </a>
+                  </h3>
+                  <div className="mt-2 grid gap-x-5 gap-y-1 sm:grid-cols-2">
+                    {group.links.map((item) => (
+                      <Link
+                        key={item.slug}
+                        to="/programs/$slug"
+                        params={{ slug: item.slug }}
+                        className="group flex min-h-10 items-center justify-between gap-2 border-b border-brand-navy/10 py-2 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
+                      >
+                        <span>{item.label}</span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-brand-crimson/70 transition-transform group-hover:translate-x-1"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
           </div>
@@ -220,7 +239,7 @@ function ProgramsPage() {
                     >
                       Explore this area <ArrowRight aria-hidden="true" className="h-4 w-4" />
                     </Link>
-                    {group.links.slice(0, 3).map((item) => (
+                    {group.links.map((item) => (
                       <Link
                         key={item.slug}
                         to="/programs/$slug"
@@ -265,8 +284,13 @@ function ProgramsPage() {
               </Link>
             </div>
 
-            <div className="divide-y divide-border border-y border-border">
-              {fieldStories.map((story, index) => (
+            <div
+              className="max-h-[36rem] divide-y divide-border overflow-y-auto overscroll-contain border-y border-border pr-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-navy lg:max-h-[38rem]"
+              aria-label="Scrollable notes and coverage"
+              role="region"
+              tabIndex={0}
+            >
+              {fieldStories.map((story) => (
                 <article key={story.url} className="grid gap-3 py-5 sm:grid-cols-[100px_1fr] sm:gap-6 sm:py-6">
                   <p className="pt-1 text-[11px] font-bold tracking-[0.13em] text-brand-crimson">
                     {story.date}
