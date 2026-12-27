@@ -31,7 +31,7 @@ function CourseDetailPage() {
           description="The requested course could not be found in the current course directory."
         >
           <Link
-            to="/courses"
+            to="/courses/"
             className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to course directory
@@ -49,7 +49,7 @@ function CourseDetailPage() {
         description={course.note}
       >
         <Link
-          to="/courses"
+          to="/courses/"
           hash="course-directory"
           className="inline-flex items-center gap-2 rounded-full border border-brand-navy/20 bg-surface px-5 py-2.5 text-sm font-bold text-brand-navy"
         >
