@@ -257,73 +257,70 @@ function CsrPage() {
       </section>
 
       <section className="border-b border-border bg-mist" aria-labelledby="partnership-title">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-9 sm:px-6 sm:py-11 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12 lg:px-8 lg:py-12">
-          <div className="border-b border-brand-navy/15 pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
-              A documented activity
-            </p>
-            <div className="mt-3 flex items-end gap-3">
-              <span className="font-serif text-5xl font-semibold leading-none text-brand-crimson sm:text-6xl">
-                101
-              </span>
-              <span className="max-w-[180px] pb-1 text-sm font-semibold leading-5 text-brand-navy">
-                sugarcane workers received health examinations
-              </span>
-            </div>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-foreground">
-              The activity was reported in Bawada village on 8 January 2024 through SPCT's
-              primary health centre.
-            </p>
-            <a
-              href="https://imirror.digital/Shankarao-Patil-Primary-Health-Centre"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 hover:text-brand-crimson"
-            >
-              Read the published report <ExternalLink aria-hidden="true" className="h-3 w-3" />
-            </a>
-          </div>
-
-          <div>
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-9 sm:px-6 sm:py-11 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 lg:px-8 lg:py-12">
+          <div className="flex flex-col justify-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
               Accountability &amp; partnership approach
             </p>
             <h2
               id="partnership-title"
-              className="mt-2 max-w-2xl font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl"
+              className="mt-2 max-w-xl font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl"
             >
-              Build partnerships on evidence, not assumptions.
+              Start with a real need. Build a project that can be measured.
             </h2>
-            <p className="mt-3 max-w-3xl text-sm leading-7 text-foreground sm:text-base">
-              The examples on this page are records of specific past activities — not ready-made
-              funding proposals or proof of current project capacity. A new CSR project should
-              begin by confirming a present-day community need with SPCT, then agreeing what can
-              realistically be delivered and documented.
+            <p className="mt-4 max-w-xl text-sm leading-7 text-foreground sm:text-base">
+              A meaningful CSR partnership should be rooted in the needs of a specific community,
+              not a pre-set promise. SPCT's published activity records offer a starting point for
+              discussion; the present need, delivery plan and expected results must be established
+              before a new proposal is made.
             </p>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-foreground">
+              Past activities are evidence of work that was reported at the time. They should not
+              be treated as proof of current programme capacity, beneficiary numbers or available
+              services.
+            </p>
+          </div>
 
-            <div className="mt-5 grid gap-5 sm:grid-cols-3 sm:gap-6">
-              <div>
-                <h3 className="font-semibold text-brand-navy">Confirm the need</h3>
-                <p className="mt-2 text-sm leading-6 text-foreground">
-                  Who is the project for, where will it take place, and what need is being addressed?
+          <div className="border border-border bg-surface p-5 sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
+              Before a CSR proposal takes shape
+            </p>
+            <h3 className="mt-2 font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl">
+              The details need to be clear.
+            </h3>
+            <div className="mt-5 divide-y divide-border border-y border-border">
+              <div className="grid gap-1 py-4 sm:grid-cols-[minmax(130px,0.7fr)_1.3fr] sm:gap-5">
+                <h4 className="font-semibold text-brand-navy">Community need</h4>
+                <p className="text-sm leading-6 text-foreground">
+                  Which community, village or group is the project intended to serve — and what
+                  need has been identified there?
                 </p>
               </div>
-              <div>
-                <h3 className="font-semibold text-brand-navy">Define the project</h3>
-                <p className="mt-2 text-sm leading-6 text-foreground">
-                  What activities, duration, resources and responsibilities are realistic?
+              <div className="grid gap-1 py-4 sm:grid-cols-[minmax(130px,0.7fr)_1.3fr] sm:gap-5">
+                <h4 className="font-semibold text-brand-navy">Project scope</h4>
+                <p className="text-sm leading-6 text-foreground">
+                  What activities are proposed, who would be responsible, and what is realistic
+                  within the available time and resources?
                 </p>
               </div>
-              <div>
-                <h3 className="font-semibold text-brand-navy">Agree on evidence</h3>
-                <p className="mt-2 text-sm leading-6 text-foreground">
-                  What records will show progress, outcomes and the use of funds?
+              <div className="grid gap-1 py-4 sm:grid-cols-[minmax(130px,0.7fr)_1.3fr] sm:gap-5">
+                <h4 className="font-semibold text-brand-navy">Budget &amp; duration</h4>
+                <p className="text-sm leading-6 text-foreground">
+                  What will the project cost, how long will it run, and what assumptions support
+                  those estimates?
+                </p>
+              </div>
+              <div className="grid gap-1 py-4 sm:grid-cols-[minmax(130px,0.7fr)_1.3fr] sm:gap-5">
+                <h4 className="font-semibold text-brand-navy">Evidence of progress</h4>
+                <p className="text-sm leading-6 text-foreground">
+                  Which records will show the activities completed, people reached and outcomes
+                  actually achieved?
                 </p>
               </div>
             </div>
-            <p className="mt-4 border-l-2 border-brand-crimson pl-4 text-sm font-medium leading-6 text-brand-navy">
-              Budgets, beneficiary targets and outcomes should follow verified project information —
-              not be guessed in advance.
+            <p className="mt-4 text-xs leading-5 text-foreground">
+              These details should be confirmed for each proposed project before targets,
+              commitments or outcomes are published.
             </p>
           </div>
         </div>
