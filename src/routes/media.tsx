@@ -1,18 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Newspaper, PlayCircle } from "lucide-react";
+import { ArrowUpRight, Facebook, PlayCircle, Youtube } from "lucide-react";
 import { useState } from "react";
 
-import { PageHero, PageLayout } from "@/components/spct/PageLayout";
-import { galleryItems, newsItems, videoItems, type GalleryCategory } from "@/data/media";
+import { PageLayout } from "@/components/spct/PageLayout";
+import {
+  featuredPhotos,
+  galleryItems,
+  newsItems,
+  videoItems,
+  type GalleryCategory,
+} from "@/data/media";
 
 export const Route = createFileRoute("/media")({
   head: () => ({
     meta: [
-      { title: "Stories & Media | Shankarrao Patil Charitable Trust" },
+      { title: "Media | Shankarrao Patil Charitable Trust" },
       {
         name: "description",
         content:
-          "Photos, video, and dated media coverage of Shankarrao Patil Charitable Trust activities in and around Indapur.",
+          "Photographs, videos and media coverage from Shankarrao Patil Charitable Trust activities in Indapur.",
       },
     ],
   }),
@@ -20,10 +26,11 @@ export const Route = createFileRoute("/media")({
 });
 
 const mediaFilters: { id: GalleryCategory; label: string }[] = [
-  { id: "all", label: "All" },
+  { id: "all", label: "All photographs" },
   { id: "education", label: "Education" },
-  { id: "skills", label: "Skills & Training" },
+  { id: "skills", label: "Skills" },
   { id: "health", label: "Healthcare" },
+  { id: "community", label: "Community" },
 ];
 
 function MediaPage() {
@@ -32,79 +39,76 @@ function MediaPage() {
     filter === "all"
       ? galleryItems
       : galleryItems.filter((item) => item.category === filter);
-  const linkedVideos = videoItems.filter((video) => video.embedUrl);
 
   return (
     <PageLayout>
-      <PageHero
-        eyebrow="Stories & Media"
-        title="Activities, photographs, and press coverage"
-        description="A window into SPCT’s work and the stories reported about its activities in Indapur."
-      />
-
-      {linkedVideos.length > 0 && (
-        <section className="border-b border-border bg-background">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-2 text-brand-crimson">
-              <PlayCircle aria-hidden="true" className="h-5 w-5" />
-              <p className="text-sm font-bold uppercase tracking-[0.16em]">Videos</p>
-            </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-navy">
-              Featured Video
-            </h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
-              {linkedVideos.map((video) => (
-                <article
-                  key={video.id}
-                  className="overflow-hidden rounded-[1.5rem] border border-border bg-surface p-5 shadow-sm"
+      <section className="bg-surface">
+        <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-[2fr_1fr]">
+            <figure className="group relative overflow-hidden rounded-[1.5rem] bg-brand-navy">
+              <img
+                src={featuredPhotos[0].image}
+                alt={featuredPhotos[0].alt}
+                className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/10 to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7 lg:p-8">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/80">
+                  Shankarrao Patil Charitable Trust
+                </p>
+                <h1 className="mt-2 font-serif text-4xl font-semibold sm:text-5xl">Media</h1>
+                <p className="mt-2 max-w-xl text-sm leading-6 text-white/90 sm:text-base">
+                  Photographs, videos and news from SPCT’s work in and around Indapur.
+                </p>
+              </figcaption>
+            </figure>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-1 md:grid-rows-2">
+              {featuredPhotos.slice(1).map((photo) => (
+                <figure
+                  key={photo.image}
+                  className="overflow-hidden rounded-[1.25rem] bg-mist"
                 >
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-crimson">
-                    {video.category}
-                  </span>
-                  <h3 className="mt-2 font-serif text-lg font-semibold text-brand-navy">
-                    {video.title}
-                  </h3>
-                  {video.embedUrl && (
-                    <div className="mt-4 overflow-hidden rounded-xl border border-border">
-                      <iframe
-                        src={video.embedUrl}
-                        title={video.title}
-                        className="aspect-video w-full"
-                        sandbox="allow-scripts allow-presentation allow-popups"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
-                    </div>
-                  )}
-                </article>
+                  <img
+                    src={photo.image}
+                    alt={photo.alt}
+                    className="block h-full w-full object-cover"
+                  />
+                </figure>
               ))}
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      <section className="border-b border-border bg-mist">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="border-y border-border bg-mist" aria-labelledby="photo-archive-title">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
-                Photo Gallery
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
+                From the archive
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-navy">
-                Across Indapur &amp; Villages
+              <h2
+                id="photo-archive-title"
+                className="mt-2 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl"
+              >
+                Photographs
               </h2>
             </div>
-            <div role="group" aria-label="Filter photos" className="flex flex-wrap gap-2">
+            <div
+              role="group"
+              aria-label="Filter photographs"
+              className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"
+            >
               {mediaFilters.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   aria-pressed={filter === tab.id}
                   onClick={() => setFilter(tab.id)}
-                  className={`rounded-full border px-4 py-2 text-sm font-bold transition-colors ${
+                  className={`border-b-2 pb-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     filter === tab.id
-                      ? "border-brand-navy bg-brand-navy text-primary-foreground"
-                      : "border-brand-navy/15 bg-surface text-brand-navy"
+                      ? "border-brand-crimson text-brand-navy"
+                      : "border-transparent text-muted-foreground hover:text-brand-navy"
                   }`}
                 >
                   {tab.label}
@@ -113,68 +117,148 @@ function MediaPage() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visiblePhotos.map((item) => (
               <figure
                 key={item.id}
-                className="overflow-hidden rounded-[1.5rem] border border-border bg-surface shadow-sm"
+                className="overflow-hidden rounded-[1.25rem] border border-border bg-surface"
               >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="aspect-[4/3] w-full object-cover"
-                  loading="lazy"
-                />
-                <figcaption className="p-5">
-                  <p className="font-serif text-lg font-semibold text-brand-navy">{item.title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.caption}</p>
+                <a
+                  href={item.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open photograph: ${item.title}`}
+                  className="block bg-[#eeeae3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-crimson"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="block h-auto w-full"
+                    loading="lazy"
+                  />
+                </a>
+                <figcaption className="px-4 py-4 sm:px-5">
+                  <h3 className="font-serif text-lg font-semibold text-brand-navy">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                    {item.caption}
+                  </p>
                 </figcaption>
               </figure>
             ))}
           </div>
+          {visiblePhotos.length === 0 && (
+            <p className="mt-8 text-sm text-muted-foreground">
+              No photographs are listed in this category yet.
+            </p>
+          )}
         </div>
       </section>
 
-      <section className="bg-background">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-brand-crimson">
-            <Newspaper aria-hidden="true" className="h-5 w-5" />
-            <p className="text-sm font-bold uppercase tracking-[0.16em]">Media Coverage</p>
+      <section className="bg-background" aria-labelledby="video-archive-title">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <div className="grid items-center gap-7 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
+            <div>
+              <div className="flex items-center gap-2 text-brand-crimson">
+                <PlayCircle aria-hidden="true" className="h-5 w-5" />
+                <p className="text-xs font-bold uppercase tracking-[0.16em]">Watch</p>
+              </div>
+              <h2
+                id="video-archive-title"
+                className="mt-3 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl"
+              >
+                Videos
+              </h2>
+              <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">
+                Watch a video from SPCT’s existing archive, or visit the Trust’s social channels for more updates.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+                <a
+                  href="https://www.youtube.com/@spctngo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-brand-navy transition-colors hover:text-brand-crimson"
+                >
+                  <Youtube aria-hidden="true" className="h-4 w-4" />
+                  YouTube channel <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href="https://www.facebook.com/spctorg/videos/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-brand-navy transition-colors hover:text-brand-crimson"
+                >
+                  <Facebook aria-hidden="true" className="h-4 w-4" />
+                  Facebook videos <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-[1.5rem] border border-border bg-black shadow-sm">
+              {videoItems.map((video) => (
+                <iframe
+                  key={video.id}
+                  src={video.embedUrl}
+                  title={video.title}
+                  className="aspect-video w-full"
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              ))}
+            </div>
           </div>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-navy">
-            In the News
-          </h2>
-          <div className="mt-8 max-w-3xl">
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-surface" aria-labelledby="news-archive-title">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
+                Press &amp; updates
+              </p>
+              <h2
+                id="news-archive-title"
+                className="mt-2 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl"
+              >
+                News about SPCT
+              </h2>
+            </div>
+            <span className="hidden text-sm text-muted-foreground sm:inline">
+              {newsItems.length} published references
+            </span>
+          </div>
+
+          <div className="mt-7 grid gap-4 md:grid-cols-2">
             {newsItems.map((news) => (
               <article
                 key={news.id}
-                className="rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm sm:p-8"
+                className="flex h-full flex-col rounded-[1.25rem] border border-border bg-background p-5 sm:p-6"
               >
-                <p className="text-xs font-bold uppercase tracking-wider text-brand-crimson">
-                  {news.outlet}
-                </p>
-                <h3 className="mt-2 font-serif text-xl font-semibold text-brand-navy sm:text-2xl">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-brand-crimson">
+                    {news.source}
+                  </p>
+                  <time className="text-xs font-semibold text-muted-foreground">
+                    {news.date}
+                  </time>
+                </div>
+                <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-brand-navy">
                   {news.title}
                 </h3>
-                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs font-semibold text-muted-foreground">
-                  <p>Event: {news.eventDate}</p>
-                  <p>Published: {news.publicationDate}</p>
-                </div>
-                <p className="mt-4 text-sm leading-7 text-muted-foreground">{news.summary}</p>
-                <p className="mt-4 rounded-xl bg-mist px-4 py-3 text-xs leading-5 text-muted-foreground">
-                  {news.contextNote}
+                <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">
+                  {news.summary}
                 </p>
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm font-semibold text-brand-navy">{news.sourceTitle}</p>
-                  <a
-                    href={news.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-full bg-brand-navy px-4 py-2 text-sm font-bold text-primary-foreground transition hover:bg-brand-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    Read original report
-                  </a>
-                </div>
+                <a
+                  href={news.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-bold text-brand-navy transition-colors hover:text-brand-crimson"
+                >
+                  Read source <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </a>
               </article>
             ))}
           </div>
