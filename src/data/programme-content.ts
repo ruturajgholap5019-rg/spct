@@ -13,6 +13,15 @@ export type ProgrammeGroup = {
   links: ProgrammeDetailLink[];
 };
 
+export type ProgrammeSource = {
+  title: string;
+  publisher: string;
+  eventDate?: string;
+  publishedDate: string;
+  summary: string;
+  url: string;
+};
+
 export type ProgrammeDetail = {
   slug: string;
   title: string;
@@ -21,6 +30,7 @@ export type ProgrammeDetail = {
   sections: { heading: string; body: string }[];
   audience: string;
   verificationNote: string;
+  sources?: ProgrammeSource[];
 };
 
 export const programmeGroups: ProgrammeGroup[] = [
@@ -28,14 +38,16 @@ export const programmeGroups: ProgrammeGroup[] = [
     id: "education",
     title: "Education & Child Development",
     summary:
-      "Learning support for children from migrant sugarcane-worker families and educational assistance for students facing financial hardship.",
+      "SPCT's education records focus on learning continuity for children from seasonal sugarcane-worker families, and educational support for students facing financial hardship.",
     focus: [
-      "Kopivarchi Shala and learning support near seasonal worker settlements",
+      "Learning support for children in seasonal-worker settlements",
+      "Kopivarchi Shala and Ojas Bal Sanskar Kendra",
       "Akshay Shikshan Yojana and student assistance",
-      "Earn-and-Learn residential support, where available",
+      "Earn-and-Learn residential support, subject to current status",
     ],
     links: [
       { label: "Kopivarchi Shala", slug: "kopivarchi-shala" },
+      { label: "Ojas Bal Sanskar Kendra", slug: "ojas-bal-sanskar-kendra" },
       { label: "Student Support", slug: "student-support" },
     ],
   },
@@ -43,11 +55,12 @@ export const programmeGroups: ProgrammeGroup[] = [
     id: "skills",
     title: "Skills & Livelihood Development",
     summary:
-      "Vocational and practical learning recorded in SPCT's programme portfolio, including digital, accounting, fashion, garment and personal-care skills.",
+      "SPCT's course and training records include vocational, digital and workplace learning intended to strengthen practical skills and livelihood opportunities.",
     focus: [
+      "Tailoring, sewing and garment-related training",
       "Computer literacy, accounting and hardware",
-      "Fashion, tailoring and garment-related skills",
-      "Beauty, hair and workplace-readiness learning",
+      "Fashion, beauty and personal-care learning",
+      "Government-linked skill batches documented in public records",
     ],
     links: [{ label: "Women & Skill Development", slug: "women-skills" }],
   },
@@ -55,10 +68,11 @@ export const programmeGroups: ProgrammeGroup[] = [
     id: "healthcare",
     title: "Healthcare & Medical Support",
     summary:
-      "Primary healthcare and rural outreach described in SPCT's programme records, including health support for sugarcane workers and rural families.",
+      "SPCT's healthcare records describe a primary health centre and outreach activities for sugarcane workers and rural families.",
     focus: [
       "Shankarrao Patil Prathamik Arogya Kendra",
-      "Rural and sugarcane-worker health outreach",
+      "Health examinations for sugarcane workers",
+      "Rural and community health outreach",
       "Patient assistance and treatment guidance, subject to current criteria",
     ],
     links: [{ label: "Healthcare Initiatives", slug: "healthcare" }],
@@ -67,11 +81,12 @@ export const programmeGroups: ProgrammeGroup[] = [
     id: "community",
     title: "Rural & Community Development",
     summary:
-      "Community awareness, farmer outreach and special initiatives recorded in the Trust's programme materials and activity archive.",
+      "SPCT's public activity record includes volunteer engagement, educational and parenting workshops, and community-focused initiatives.",
     focus: [
-      "Farmer and agricultural awareness",
-      "Environmental and community activities",
-      "Dated workshops, blood-donation and special initiatives",
+      "Volunteer participation and community engagement",
+      "Parent and student guidance workshops",
+      "Cultural and educational activities",
+      "Farmer and agricultural awareness described in programme records",
     ],
     links: [{ label: "Community Initiatives", slug: "community" }],
   },
@@ -83,145 +98,240 @@ export const programmeDetails: ProgrammeDetail[] = [
     title: "Kopivarchi Shala",
     group: "education",
     introduction:
-      "Kopivarchi Shala is described in SPCT's programme material as a learning-support initiative for children in the temporary settlements of seasonal sugarcane-harvesting families. The idea is to bring learning support closer to children when their families migrate for work.",
+      "Kopivarchi Shala is an education initiative described by SPCT for children of seasonal sugarcane-harvesting workers. Its central idea is to bring learning support closer to children when their families move temporarily for work.",
     sections: [
       {
-        heading: "Why this work matters",
+        heading: "Learning around seasonal migration",
         body:
-          "Seasonal migration can interrupt a child's routine and access to education. Learning support near temporary settlements is intended to help children stay connected with study while their families are away for work.",
+          "When families move with the sugarcane harvest, children can face interruptions to school and everyday learning. Kopivarchi Shala is described as a way of taking study support to the temporary settlements where these families stay, rather than expecting children to travel back to their usual school each day.",
       },
       {
-        heading: "What SPCT's records describe",
+        heading: "A named initiative in SPCT's public record",
         body:
-          "The Trust's programme records refer to study centres at sugarcane-worker settlements and rural outreach. Dates, locations, teaching schedules, age groups and the latest delivery status need to be confirmed before these are presented as current services.",
+          "A local report published in January 2025 described Kopivarchi Shala as one of the initiatives SPCT had been running for children of sugarcane workers. A February 2026 Sakal report also identified the initiative in its coverage of an SPCT event and named its project lead among those present. These reports provide dated public context; they do not establish the programme's current timetable or locations.",
       },
       {
-        heading: "Related education support",
+        heading: "What families should confirm",
         body:
-          "SPCT's education portfolio also records Akshay Shikshan Yojana and Earn-and-Learn student support. These are described separately so that the purpose and eligibility of each initiative can be explained clearly.",
+          "Current operating locations, age groups, teaching schedule, enrolment process and the latest activity date should be confirmed directly with SPCT before families rely on this page for service availability.",
       },
     ],
-    audience: "Children of seasonal sugarcane workers and rural families.",
+    audience: "Children in seasonal sugarcane-worker families and rural communities.",
     verificationNote:
-      "The current operating status, latest activity date, locations and age groups for Kopivarchi Shala should be confirmed with SPCT before families rely on this page for service availability.",
+      "The public sources below establish historical activity, not the current status of every study centre. Please contact SPCT to confirm current locations, age groups and schedules.",
+    sources: [
+      {
+        title: "SPCT's rural initiatives and children's literature gathering",
+        publisher: "Shivsrushti News",
+        publishedDate: "29 January 2025",
+        summary:
+          "The report refers to Kopivarchi Shala and Ojas Bal Sanskar Kendra as initiatives being carried out for children of sugarcane workers.",
+        url: "https://shivsrusthi.blogspot.com/2025/01/blog-post_47.html",
+      },
+      {
+        title: "Successful Parenting and Tomorrow's Technology Workshop",
+        publisher: "Sakal",
+        eventDate: "15 February 2026",
+        publishedDate: "16 February 2026",
+        summary:
+          "The event report names Bharat Borate in connection with Kopivarchi Shala and identifies him among the people present.",
+        url: "https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
+      },
+    ],
+  },
+  {
+    slug: "ojas-bal-sanskar-kendra",
+    title: "Ojas Bal Sanskar Kendra",
+    group: "education",
+    introduction:
+      "Ojas Bal Sanskar Kendra is named in local reporting as part of SPCT's child-focused initiatives in the Indapur area.",
+    sections: [
+      {
+        heading: "A child-focused initiative",
+        body:
+          "A January 2025 local report describes Ojas Bal Sanskar Kendra alongside Kopivarchi Shala and health-related activities for communities connected with sugarcane work. The published report provides a public reference to the initiative, but does not give a full programme description, age range or current operating details.",
+      },
+      {
+        heading: "Information still to be confirmed",
+        body:
+          "SPCT should confirm the centre's purpose, age groups, location, activity schedule, latest operating date and whether enrolment is currently available before the website presents it as an active service.",
+      },
+    ],
+    audience: "Children and families, subject to SPCT's confirmed programme scope.",
+    verificationNote:
+      "The available public report names the initiative but does not establish current availability or detailed services. Contact SPCT for confirmed information.",
+    sources: [
+      {
+        title: "SPCT's rural initiatives and children's literature gathering",
+        publisher: "Shivsrushti News",
+        publishedDate: "29 January 2025",
+        summary:
+          "The article names Ojas Bal Sanskar Kendra among SPCT's child-focused initiatives.",
+        url: "https://shivsrusthi.blogspot.com/2025/01/blog-post_47.html",
+      },
+    ],
   },
   {
     slug: "student-support",
     title: "Student Support",
     group: "education",
     introduction:
-      "SPCT's programme material describes educational assistance for students facing financial hardship, including fee support and an Earn-and-Learn residential initiative.",
+      "SPCT's programme records describe educational assistance for students facing financial hardship, including Akshay Shikshan Yojana and an Earn-and-Learn residential initiative.",
     sections: [
       {
         heading: "Akshay Shikshan Yojana",
         body:
-          "The Trust's records describe Akshay Shikshan Yojana as educational assistance for students in difficult financial circumstances. The eligibility criteria, application process, support amounts and current availability must be confirmed before applications are invited.",
+          "The Trust's records describe Akshay Shikshan Yojana as educational assistance for students experiencing financial difficulty. The current eligibility criteria, application process, support amounts and availability need confirmation before the website invites applications.",
       },
       {
         heading: "Earn-and-Learn support",
         body:
-          "The existing programme description refers to hostel accommodation, meals, drinking water and sports facilities as part of Earn-and-Learn support. Current operating status, location, capacity, eligibility and facilities require confirmation.",
+          "The existing programme description refers to residential support, meals, drinking water and sports facilities. The current operating status, location, capacity, eligibility and exact facilities should be confirmed before any of these are presented as services available today.",
       },
       {
-        heading: "Historical context",
+        heading: "A careful approach to student enquiries",
         body:
-          "A Sakal report published on 13 September 2021 attributed to SPCT Chairperson Padmatai Bhosale reported that 500+ students received Akshay Shikshan-related training during the pandemic. This is a historical figure reported in 2021, not a current annual or cumulative total.",
+          "Families and students should contact SPCT for the current support criteria and application process. The website should not imply that a scholarship, hostel place or financial assistance is guaranteed.",
       },
     ],
-    audience: "Students from Indapur and nearby areas who need educational or residential support.",
+    audience: "Students from Indapur and nearby areas who may need educational or residential support.",
     verificationNote:
-      "Please confirm the current scheme status, eligibility, application process and hostel availability directly with SPCT. This page does not announce an open application cycle.",
+      "Confirm current scheme status, eligibility, application process and residential support availability directly with SPCT. This page does not announce an open application cycle.",
   },
   {
     slug: "women-skills",
     title: "Women & Skill Development",
     group: "skills",
     introduction:
-      "SPCT's programme and course records describe vocational learning intended to support women and young people in building practical skills for employment and self-employment.",
+      "SPCT's programme and course records describe vocational learning for women and young people, alongside digital and workplace training intended to build practical capabilities.",
     sections: [
       {
-        heading: "Vocational learning areas",
+        heading: "Vocational and livelihood skills",
         body:
-          "The records list tailoring, basic sewing, fashion design, garment making, fabric printing, beauty culture, makeup and hair-related training. Course names and availability may change by batch.",
+          "The course records list tailoring, basic sewing, fashion design, garment making, fabric printing, beauty culture, makeup and hair-related training. These areas reflect the Trust's recorded course portfolio; they do not confirm that every course is currently running or open for admission.",
       },
       {
-        heading: "Digital and workplace skills",
+        heading: "Digital and workplace learning",
         body:
-          "The wider course portfolio also lists computer literacy, accounting and Tally Prime, computer hardware and networking, spoken English and soft skills. These entries are part of the records reviewed and should not be read as confirmation that admissions are currently open.",
+          "The wider course catalogue includes computer literacy, accounting and Tally Prime, computer hardware and networking, spoken English and soft skills. Visitors can explore the separate course directory and contact SPCT to verify current batch information.",
       },
       {
-        heading: "Livelihood pathways",
+        heading: "What historical records show",
         body:
-          "The programme description connects vocational learning with self-employment and micro-enterprise guidance. Any current enterprise support, placement services or government-scheme assistance should be described only where SPCT can confirm the activity and its scope.",
+          "An NSDC-published batch record dated October 2019 lists Sewing Machine Operator training at the Shankarrao Patil Charitable Trust location in Indapur. This is evidence of a past training batch, not a current admission notice.",
       },
       {
-        heading: "Historical context",
+        heading: "DDU-GKY public record",
         body:
-          "A Sakal report published on 13 September 2021 attributed to SPCT Chairperson Padmatai Bhosale reported 900+ women receiving free vocational training. The same report referred to 5,000 women becoming self-reliant and 1,500 receiving employment opportunities. These are historical, Trust-reported figures from that report, not current totals.",
+          "The Kaushal Bharat training-centre report dated 27 December 2026 lists three batches under a 2019–20 Maharashtra sanction order: 105 candidates enrolled, 103 trained and 51 certified. The same record shows zero appointments and placements. The portal warns that legacy-data migration may cause discrepancies and states that the data is owned by the respective State SRLM.",
       },
     ],
-    audience: "Women, young people and learners interested in vocational and practical skills.",
+    audience: "Women, young people and learners interested in vocational, digital and workplace skills.",
     verificationNote:
-      "Current course batches, eligibility, duration, fees or subsidy, certification and admission status need confirmation. Contact SPCT for current information before applying.",
+      "Current batches, eligibility, duration, fees or subsidy, delivery mode, certification and placement support must be confirmed with SPCT. The historical government records linked below are not current admission information.",
+    sources: [
+      {
+        title: "Sewing Machine Operator batch record",
+        publisher: "National Skill Development Corporation",
+        publishedDate: "October 2019",
+        summary:
+          "An NSDC batch detail file lists SPCT's Indapur location for Sewing Machine Operator training.",
+        url: "https://www.nsdcindia.org/RP_Batch_Detail/07-10-2019/index.html",
+      },
+      {
+        title: "Training Centre Wise Details — SPCT",
+        publisher: "Kaushal Bharat / DDU-GKY",
+        publishedDate: "27 December 2026",
+        summary:
+          "The portal's SPCT row lists three batches, 105 enrolled, 103 trained, 51 certified and zero appointments or placements, with a legacy-data migration disclaimer.",
+        url: "https://kaushalbharat.gov.in/public-report/gettrainingcenter?so_id=MTAwMzY2OQ%3D%3D",
+      },
+    ],
   },
   {
     slug: "healthcare",
     title: "Healthcare & Medical Support",
     group: "healthcare",
     introduction:
-      "SPCT's programme material describes primary healthcare and outreach intended to reach sugarcane workers and rural families through the Shankarrao Patil Prathamik Arogya Kendra and mobile health activities.",
+      "SPCT's public record describes the Shankarrao Patil Prathamik Arogya Kendra and health outreach for sugarcane workers and rural families.",
     sections: [
       {
-        heading: "Primary Health Centre",
+        heading: "Primary healthcare and outreach",
         body:
-          "The existing programme data identifies a primary health centre under the name Shankarrao Patil Prathamik Arogya Kendra. Its current operating status, address, timings, clinical services and staffing should be confirmed before visitors rely on this website for care information.",
+          "Local reporting documents health examinations carried out by the Trust-operated primary health centre for sugarcane workers. The reports show how the centre's work has included outreach beyond a fixed facility and into workers' settlements and fields.",
       },
       {
-        heading: "Rural health outreach",
+        heading: "A documented health examination in Bawada",
         body:
-          "Historical programme descriptions refer to health check-ups and medicines for sugarcane workers and rural families, including outreach near work locations. Current outreach schedules, locations, clinical partners and service availability need confirmation.",
+          "On 8 January 2024, iMirror reported that 101 sugarcane workers in Bawada village received health examinations through the Shankarrao Patil Primary Health Centre. The article names the centre's lead and members of its medical and support team. This is a dated activity report, not a statement of current clinic hours or available services.",
       },
       {
-        heading: "Historical context",
+        heading: "Before visiting the centre",
         body:
-          "A Sakal report published on 13 September 2021 attributed 7,830 sugarcane-worker health examinations to SPCT. This figure belongs to the 2021 report and is not a current service total.",
+          "The current operating status, address, hours, clinical team, services and patient eligibility should be confirmed directly with SPCT. The website should not be used as an emergency-care directory or a substitute for confirming availability before travel.",
       },
     ],
     audience: "Sugarcane workers and rural families, subject to the centre's confirmed service scope.",
     verificationNote:
-      "The current operating status, address, hours, clinical team and available services have not been confirmed in this website draft. Please contact SPCT before travelling for care.",
+      "The dated public report documents a 2024 outreach activity. Current operating status, hours and available medical services have not been confirmed in this website draft.",
+    sources: [
+      {
+        title: "101 sugarcane workers receive health examinations in Bawada",
+        publisher: "iMirror",
+        eventDate: "8 January 2024",
+        publishedDate: "8 January 2024",
+        summary:
+          "The report states that 101 sugarcane workers in Bawada received examinations through the Trust-operated primary health centre.",
+        url: "https://imirror.digital/Shankarao-Patil-Primary-Health-Centre",
+      },
+    ],
   },
   {
     slug: "community",
     title: "Rural & Community Initiatives",
     group: "community",
     introduction:
-      "SPCT's existing programme material includes farmer outreach, agricultural awareness and community activities. The Trust's media records also refer to dated events and special initiatives that can be documented individually.",
+      "SPCT's public activity record includes volunteer engagement, educational and parenting workshops, and activities that bring local people together around community needs.",
     sections: [
       {
-        heading: "Farmer and agricultural awareness",
+        heading: "Volunteers and local participation",
         body:
-          "The programme descriptions include agricultural technology and zero-chemical farming awareness. Specific activities, villages, dates, technical partners and outcomes should be confirmed before this is presented as an ongoing service.",
+          "A public post by SPCT Treasurer Tushar Ranjankar describes a volunteer meet hosted by the Trust in Indapur on 9 December 2024. It refers to discussion around education, healthcare, skills and initiatives such as Kopivarchi Shala and primary health centres, with local volunteers and community representatives in attendance.",
       },
       {
-        heading: "Community activities",
+        heading: "Learning beyond the classroom",
         body:
-          "Environmental awareness, community workshops and blood-donation activities should be published as individual dated stories when the event date, organiser, location and supporting evidence are available.",
+          "On 15 February 2026, SPCT and Vidyarthi Sahayyak Samiti, Pune, jointly organised a one-time workshop on successful parenting and tomorrow's technology. Sakal's report describes discussions on adolescent psychology, exam stress, mobile and gadget overuse, and communication between parents and children. This was a specific joint event and does not establish an ongoing institutional partnership.",
       },
       {
-        heading: "Robotics and STEM initiatives",
+        heading: "Other rural and community work",
         body:
-          "The repository contains a promotional Robotics/STEM poster naming SPCT and LSCL Robotics. The poster is evidence of a named promotional initiative, but does not by itself confirm current delivery or the precise role and impact of each organisation. Further details should be verified before presenting this as an active programme.",
-      },
-      {
-        heading: "Future proposals",
-        body:
-          "Student counselling centres, agriculture R&D and a short-stay facility for patient relatives appear in the existing programme data as roadmap ideas. They are not described here as operating services.",
+          "SPCT's programme material also refers to farmer awareness, agricultural technology and community activities. Specific villages, dates, organisers and outcomes should be documented individually before they are described as continuing programmes. Future proposals should remain separate from completed or operating activities.",
       },
     ],
-    audience: "Rural communities, farmers, students and families involved in documented community activities.",
+    audience: "Local families, volunteers, farmers, students and community organisations.",
     verificationNote:
-      "Individual activities should be dated and supported by an event report or other evidence. Proposed initiatives must remain labelled as planned until their implementation is confirmed.",
+      "The sources below document specific events. They do not confirm a permanent volunteer programme, ongoing institutional partnership or current schedule for the activities described.",
+    sources: [
+      {
+        title: "Volunteer Meet at Shankarrao Patil Charitable Trust, Indapur",
+        publisher: "Tushar Ranjankar (public LinkedIn post)",
+        eventDate: "9 December 2024",
+        publishedDate: "December 2024",
+        summary:
+          "The Trust's Treasurer describes a volunteer meet and discussions about education, healthcare, skills and local initiatives.",
+        url: "https://www.linkedin.com/posts/tushar-ranjankar-9582872a8_communityservice-volunteermeet-socialimpact-activity-7275946567071653888-gJrG",
+      },
+      {
+        title: "Successful Parenting and Tomorrow's Technology Workshop",
+        publisher: "Sakal",
+        eventDate: "15 February 2026",
+        publishedDate: "16 February 2026",
+        summary:
+          "A dated report on the one-time workshop jointly organised by SPCT and Vidyarthi Sahayyak Samiti, Pune.",
+        url: "https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
+      },
+    ],
   },
 ];
 
