@@ -85,7 +85,7 @@ const audienceLinks = [
     title: "Learners and job seekers",
     description:
       "Explore course areas and ask the Trust about current batches, eligibility and course details.",
-    to: "/courses" as const,
+    to: "/courses/" as const,
     label: "Explore courses",
   },
   {
@@ -383,7 +383,7 @@ function ProgramsPage() {
             </div>
           </div>
           <Link
-            to="/courses"
+            to="/courses/"
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-navy px-6 py-3 text-sm font-bold text-primary-foreground"
           >
             View course directory <ArrowRight aria-hidden="true" className="h-4 w-4" />
