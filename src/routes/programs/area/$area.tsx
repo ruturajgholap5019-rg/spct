@@ -14,7 +14,6 @@ import {
   programmeGroups,
   type ProgrammeGroupId,
 } from "@/data/programme-content";
-import { trustInfo } from "@/data/trust";
 
 export const Route = createFileRoute("/programs/area/$area")({
   head: () => ({
