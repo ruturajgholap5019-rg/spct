@@ -445,7 +445,7 @@ function ProgrammeDetailPage() {
               to="/media"
               className="inline-flex min-h-10 items-center gap-2 rounded-full border border-brand-navy/20 bg-surface px-5 py-2.5 text-sm font-bold text-brand-navy"
             >
-              Stories &amp; Media
+              Media archive
             </Link>
           </div>
         </div>
