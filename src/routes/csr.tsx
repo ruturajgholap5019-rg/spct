@@ -259,7 +259,7 @@ function CsrPage() {
       </section>
 
       <section id="csr-enquiry" className="bg-background" aria-labelledby="csr-enquiry-title">
-        <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12 lg:px-8 lg:py-10">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12 lg:px-8 lg:py-14">
           <div className="flex h-full flex-col justify-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
               Get in touch
@@ -282,6 +282,11 @@ function CsrPage() {
               Tell us what your organisation hopes to support. We would be glad to begin a
               conversation.
             </p>
+            <p className="mt-3 max-w-md text-sm leading-6 text-foreground">
+              Whether you have a project in mind or are still exploring where support could make
+              a meaningful difference, we can start by understanding your priorities and the
+              needs of communities in and around Indapur.
+            </p>
             <div className="mt-5 border-t border-border pt-4">
               <a
                 href={"mailto:" + trustInfo.email}
@@ -298,7 +303,7 @@ function CsrPage() {
             </div>
           </div>
 
-          <form onSubmit={handleCsrSubmit} className="border-y border-border py-4 sm:py-5">
+          <form onSubmit={handleCsrSubmit} className="border-y border-border py-5 sm:py-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-semibold text-brand-navy">
                 Company / organisation *
