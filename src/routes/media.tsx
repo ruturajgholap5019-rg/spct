@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Facebook, PlayCircle, Youtube } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, PlayCircle, Youtube } from "lucide-react";
 import { useState } from "react";
 
 import { PageLayout } from "@/components/spct/PageLayout";
@@ -115,6 +115,26 @@ function MediaPage() {
                 </button>
               ))}
             </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+            <a
+              href="https://www.instagram.com/shankarraopatilcharitabletrust/?hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-brand-navy transition-colors hover:text-brand-crimson"
+            >
+              <Instagram aria-hidden="true" className="h-4 w-4" />
+              More photographs on Instagram <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://www.facebook.com/spctorg/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-brand-navy transition-colors hover:text-brand-crimson"
+            >
+              <Facebook aria-hidden="true" className="h-4 w-4" />
+              SPCT on Facebook <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+            </a>
           </div>
 
           <div className="mt-7 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
