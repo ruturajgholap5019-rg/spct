@@ -26,7 +26,7 @@ const flagshipProjects = [
     image: "/spct-media/csr/shikshan/pic3.webp",
     alt: "Students taking part in an education activity from SPCT's archive",
     description:
-      "The Shankarrao Patil Akshay Shikshan Yojana was created to help students facing financial hardship continue their education. SPCT's earlier description refers to financial assistance for computer and other skill-development courses.",
+      "SPCT's earlier records describe educational assistance for students facing financial hardship, including support connected with course fees. Current criteria and availability need to be confirmed before a new project is proposed.",
     to: "/programs/$slug" as const,
     params: { slug: "student-support" },
     linkLabel: "Explore the education initiative",
@@ -37,7 +37,7 @@ const flagshipProjects = [
     image: "/spct-media/csr/arogya/pic3.webp",
     alt: "Healthcare outreach activity from SPCT's archive",
     description:
-      "The Trust's earlier CSR material describes a primary health centre and a mobile-clinic approach intended to bring healthcare closer to sugarcane workers and their families during the crushing season.",
+      "SPCT's earlier CSR material describes a primary health centre and mobile-clinic outreach intended to bring healthcare closer to sugarcane workers and their families. A dated health activity is documented below.",
     to: "/programs/$slug" as const,
     params: { slug: "healthcare" },
     linkLabel: "Explore the healthcare initiative",
@@ -48,7 +48,7 @@ const flagshipProjects = [
     image: "/spct-media/csr/women/pic4-rural.webp",
     alt: "Rural community activity from SPCT's archive",
     description:
-      "SPCT's former website describes village-level work connected with women's empowerment, environmental awareness and the introduction of agricultural technologies for farmers.",
+      "SPCT's former website refers to village-level work involving women's skills, environmental awareness and agricultural technologies for farmers. Specific village locations and outcomes still need to be documented.",
     to: "/programs/$slug" as const,
     params: { slug: "rural-village-projects" },
     linkLabel: "Explore rural village projects",
@@ -135,7 +135,7 @@ function CsrPage() {
       </section>
 
       <section className="border-b border-border bg-background" aria-labelledby="projects-title">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+        <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
@@ -145,22 +145,22 @@ function CsrPage() {
                 id="projects-title"
                 className="mt-2 font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl"
               >
-                Three projects to explore.
+                Initiatives from SPCT's work.
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-foreground sm:text-base">
-                These initiatives are drawn from SPCT's programme history and provide a starting
-                point for a conversation about community needs, project scope and possible support.
+                These examples come from SPCT's programme history. A new CSR proposal should be
+                developed with a defined community, project scope, budget, timeline and outcomes.
               </p>
             </div>
           </div>
 
-          <div className="mt-7 grid gap-5 md:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
             {flagshipProjects.map((project) => (
               <article
                 key={project.number}
                 className="flex h-full flex-col overflow-hidden border border-border bg-surface"
               >
-                <div className="flex h-[170px] items-center justify-center overflow-hidden bg-mist p-2">
+                <div className="flex h-[150px] items-center justify-center overflow-hidden bg-mist p-2">
                   <img
                     src={project.image}
                     alt={project.alt}
@@ -168,9 +168,9 @@ function CsrPage() {
                     loading="lazy"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="text-xs font-bold tabular-nums tracking-[0.12em] text-brand-crimson">
-                    PROJECT {project.number}
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-crimson">
+                    Programme history · {project.number}
                   </p>
                   <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-brand-navy">
                     {project.title}
@@ -193,68 +193,155 @@ function CsrPage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-mist" aria-labelledby="partnership-title">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-9 sm:px-6 sm:py-11 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12 lg:px-8 lg:py-12">
-          <div className="border-b border-brand-navy/15 pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
+      <section className="border-b border-border bg-mist" aria-labelledby="impact-title">
+        <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+          <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
-              A documented activity
+              Selected work &amp; impact
             </p>
-            <div className="mt-3 flex items-end gap-3">
-              <span className="font-serif text-5xl font-semibold leading-none text-brand-crimson sm:text-6xl">
-                101
-              </span>
-              <span className="max-w-[180px] pb-1 text-sm font-semibold leading-5 text-brand-navy">
-                sugarcane workers received health examinations
-              </span>
-            </div>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-foreground">
-              The activity was reported in Bawada village on 8 January 2024 through SPCT's
-              primary health centre.
-            </p>
-            <a
-              href="https://imirror.digital/Shankarao-Patil-Primary-Health-Centre"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 hover:text-brand-crimson"
+            <h2
+              id="impact-title"
+              className="mt-2 font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl"
             >
-              Read the published report <ExternalLink aria-hidden="true" className="h-3 w-3" />
-            </a>
+              Work with a public record.
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-foreground sm:text-base">
+              A few dated examples from SPCT's activity history, with links to the original reports.
+            </p>
           </div>
 
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <article className="flex flex-col border border-border bg-surface p-5">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
+                8 January 2024 · Bawada
+              </p>
+              <div className="mt-3 flex items-end gap-3">
+                <span className="font-serif text-5xl font-semibold leading-none text-brand-crimson">101</span>
+                <span className="max-w-[170px] pb-1 text-sm font-semibold leading-5 text-brand-navy">
+                  sugarcane workers received health examinations
+                </span>
+              </div>
+              <p className="mt-3 flex-1 text-sm leading-6 text-foreground">
+                iMirror reported that the examinations were carried out through SPCT's primary
+                health centre. This is a dated activity record, not confirmation of current clinic
+                hours or services.
+              </p>
+              <a
+                href="https://imirror.digital/Shankarao-Patil-Primary-Health-Centre"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson"
+              >
+                Read the iMirror report <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            </article>
+
+            <article className="flex flex-col border border-border bg-surface p-5">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
+                29 January 2025 · Local report
+              </p>
+              <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-brand-navy">
+                Kopivarchi Shala &amp; Ojas Bal Sanskar Kendra
+              </h3>
+              <p className="mt-3 flex-1 text-sm leading-6 text-foreground">
+                A local report names both initiatives in connection with children of sugarcane-worker
+                families. It does not provide current centre schedules or verified beneficiary totals.
+              </p>
+              <a
+                href="https://shivsrusthi.blogspot.com/2025/01/blog-post_47.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson"
+              >
+                Read the local report <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            </article>
+
+            <article className="flex flex-col border border-border bg-surface p-5">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
+                15 February 2026 · Indapur
+              </p>
+              <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-brand-navy">
+                Parenting &amp; tomorrow's technology workshop
+              </h3>
+              <p className="mt-3 flex-1 text-sm leading-6 text-foreground">
+                SPCT and Vidyarthi Sahayyak Samiti jointly organised this one-time workshop. It is
+                an example of a specific collaboration, not an ongoing institutional partnership.
+              </p>
+              <a
+                href="https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson"
+              >
+                Read the Sakal report <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border bg-background" aria-labelledby="partnership-title">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-9 sm:px-6 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8 lg:py-12">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
-              Working together
+              Accountability &amp; partnership approach
             </p>
             <h2
               id="partnership-title"
-              className="mt-2 font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl"
+              className="mt-2 max-w-xl font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl"
             >
-              A clear process from idea to delivery.
+              A clear plan, shared from the start.
             </h2>
-            <div className="mt-5 grid gap-5 sm:grid-cols-3 sm:gap-6">
+            <p className="mt-3 max-w-xl text-sm leading-7 text-foreground sm:text-base">
+              Each proposed collaboration can be shaped with the partner around the needs of a
+              specific community and the outcomes the project is intended to achieve.
+            </p>
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-3 sm:gap-6">
               <div>
                 <p className="font-serif text-2xl text-brand-crimson">01</p>
-                <h3 className="mt-2 font-semibold text-brand-navy">Understand the need</h3>
+                <h3 className="mt-2 font-semibold text-brand-navy">Scope together</h3>
                 <p className="mt-2 text-sm leading-6 text-foreground">
-                  Identify the community, location and issue the project should address.
+                  Identify the location, community, need and activities.
                 </p>
               </div>
               <div>
                 <p className="font-serif text-2xl text-brand-crimson">02</p>
-                <h3 className="mt-2 font-semibold text-brand-navy">Define the project</h3>
+                <h3 className="mt-2 font-semibold text-brand-navy">Agree the plan</h3>
                 <p className="mt-2 text-sm leading-6 text-foreground">
-                  Agree on activities, budget, timeline, responsibilities and expected outcomes.
+                  Define the budget, duration, responsibilities and intended outcomes.
                 </p>
               </div>
               <div>
                 <p className="font-serif text-2xl text-brand-crimson">03</p>
-                <h3 className="mt-2 font-semibold text-brand-navy">Review the work</h3>
+                <h3 className="mt-2 font-semibold text-brand-navy">Record progress</h3>
                 <p className="mt-2 text-sm leading-6 text-foreground">
-                  Set how progress, expenditure and completion will be documented with the partner.
+                  Set how activities, beneficiaries, expenditure and results will be documented.
                 </p>
               </div>
             </div>
           </div>
+
+          <aside className="border border-border bg-mist p-5 sm:p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
+              A project plan can include
+            </p>
+            <h3 className="mt-2 font-serif text-2xl font-semibold leading-tight text-brand-navy">
+              Clarity for every partner.
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm leading-6 text-foreground">
+              <li className="border-b border-border pb-3">Community, location and intended beneficiaries</li>
+              <li className="border-b border-border pb-3">Activities, deliverables and project duration</li>
+              <li className="border-b border-border pb-3">Proposed budget and responsibilities</li>
+              <li className="border-b border-border pb-3">Progress measures and supporting records</li>
+              <li>Completion review and utilisation reporting</li>
+            </ul>
+            <p className="mt-4 text-xs leading-5 text-foreground">
+              Relevant trust, statutory and financial records can be discussed as part of partner
+              due diligence.
+            </p>
+          </aside>
         </div>
       </section>
 
