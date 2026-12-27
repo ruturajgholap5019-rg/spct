@@ -174,13 +174,13 @@ export const newsItems: NewsItem[] = [
       "https://www.navarashtra.com/maharashtra/sant-tukaram-maharaj-palkhi-ceremony-reached-in-indapur-nrka-300192.html",
   },
   {
-    id: "sugarcane-worker-health-checks-2022",
-    title: "Health checks for sugarcane workers near Shahajinagar",
+    id: "sugarcane-worker-health-outreach-2022",
+    title: "A series of health outreach reports from March 2022",
     source: "Shivsrushti News",
-    date: "6 March 2022",
+    date: "4–17 March 2022",
     summary:
-      "A local report describes free health examinations for sugarcane workers near Shahajinagar, carried out by the SPCT-operated primary health centre.",
-    sourceUrl: "https://shivsrusthi.blogspot.com/2022/03/blog-post_37.html",
+      "Local reports from several dates in March document free health examinations for sugarcane workers in settlements served by the SPCT-operated primary health centre.",
+    sourceUrl: "https://shivsrusthi.blogspot.com/2022/03/",
   },
   {
     id: "women-skills-profile-2021",
