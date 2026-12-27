@@ -106,6 +106,14 @@ function ContactPage() {
           </form>
 
           <div className="space-y-5">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">Find SPCT</p>
+              <h2 className="mt-2 font-serif text-2xl font-semibold text-brand-navy">Visit our offices.</h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                The Indapur address is the Trust's working office. The Pune address is the registered office.
+                Open either map for directions before visiting.
+              </p>
+            </div>
             <div className="rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm">
               <h2 className="font-serif text-xl font-semibold text-brand-navy">Direct Contact</h2>
               <p className="mt-2 text-sm text-muted-foreground">{trustInfo.contactPerson}</p>
@@ -151,6 +159,14 @@ function ContactPage() {
               >
                 Open in Google Maps
               </a>
+              <iframe
+                title="Map to SPCT's Indapur working office"
+                src={`${trustInfo.offices.indapur.mapsQuery.replace("https://maps.google.com/?q=", "https://maps.google.com/maps?q=")}&z=14&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="mt-5 h-56 w-full rounded-xl border border-border bg-mist"
+              />
             </div>
 
             <div className="rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm">
@@ -169,6 +185,14 @@ function ContactPage() {
               >
                 Open in Google Maps
               </a>
+              <iframe
+                title="Map to SPCT's Pune registered office"
+                src={`${trustInfo.offices.pune.mapsQuery.replace("https://maps.google.com/?q=", "https://maps.google.com/maps?q=")}&z=13&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="mt-5 h-56 w-full rounded-xl border border-border bg-mist"
+              />
             </div>
           </div>
         </div>
