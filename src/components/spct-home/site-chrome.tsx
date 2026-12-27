@@ -21,7 +21,7 @@ type NavRoute = "/about" | "/programs" | "/csr" | "/media" | "/contact";
 const primaryLinks: { label: string; to: NavRoute }[] = [
   { label: "About SPCT", to: "/about" },
   { label: "CSR & Partnerships", to: "/csr" },
-  { label: "Stories & Media", to: "/media" },
+  { label: "Media", to: "/media" },
   { label: "Contact", to: "/contact" },
 ];
 
