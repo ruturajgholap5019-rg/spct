@@ -5,7 +5,7 @@ import {
   Users,
 } from "lucide-react";
 
-const sakalLegacyUrl =
+export const sakalLegacyUrl =
   "https://www.esakal.com/pune/former-mp-inspired-shankrrao-patil-5000-women-became-selt-reliant-ass97";
 const registrationUrl =
   "https://www.indiangoslist.com/ngo-address/shankarrao-patil-charitable-trust-in-maharashtra-indapur_MH-2017-0118495";
@@ -13,7 +13,7 @@ const volunteerMeetUrl =
   "https://www.linkedin.com/posts/tushar-ranjankar-9582872a8_communityservice-volunteermeet-socialimpact-activity-7275946567071653888-gJrG";
 const workshopUrl =
   "https://www.esakal.com/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218";
-const arvindCoverageUrl = "https://hindhviswarajay.blogspot.com/2024/12/blog-post.html";
+export const arvindCoverageUrl = "https://hindhviswarajay.blogspot.com/2024/12/blog-post.html";
 
 export const historyItems = [
   {
