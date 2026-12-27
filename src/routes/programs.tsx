@@ -212,7 +212,7 @@ function ProgramsPage() {
                 together around local needs. Explore selected, dated public records.
               </p>
               <Link
-                to="/stories"
+                to="/media"
                 className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4"
               >
                 Explore stories &amp; media <ArrowRight aria-hidden="true" className="h-4 w-4" />
