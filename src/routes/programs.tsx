@@ -60,19 +60,35 @@ const areaOrder: ProgrammeGroupId[] = ["education", "skills", "healthcare", "com
 const fieldStories = [
   {
     date: "15 FEB 2026",
-    title: "Successful Parenting & Tomorrow's Technology",
+    title: "Parenting, Adolescence & Tomorrow's Technology",
     description:
-      "SPCT and Vidyarthi Sahayyak Samiti, Pune, jointly held a one-time workshop on parenting, adolescent wellbeing and the role of technology in young people's lives.",
-    publisher: "Reported by Sakal · 16 February 2026",
+      "SPCT and Vidyarthi Sahayyak Samiti, Pune, jointly held a one-time workshop on adolescent psychology, exam stress, gadget use and parent-child communication.",
+    publisher: "Sakal · Published 16 February 2026",
     url: "https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
   },
   {
-    date: "09 DEC 2024",
-    title: "Volunteer Meet",
+    date: "13 JUN 2025",
+    title: "Health Awareness & Volunteer Workshop",
     description:
-      "A public account of a volunteer gathering hosted by SPCT, with discussion around education, healthcare, skills and community initiatives.",
-    publisher: "Public post by SPCT Treasurer · December 2024",
-    url: "https://www.linkedin.com/posts/tushar-ranjankar-9582872a8_communityservice-volunteermeet-socialimpact-activity-7275946567071653888-gJrG",
+      "A workshop held at SPCT with Arogya Sandesh Pratishthan brought more than 150 volunteers into the Aarogyadoot / Aarogyatai health-awareness initiative, according to the published report.",
+    publisher: "Times45 News · 13 June 2025",
+    url: "https://www.times45news.in/2025/06/blog-post_42.html",
+  },
+  {
+    date: "28 AUG 2025",
+    title: "An Eco-conscious Ganeshotsav",
+    description:
+      "Students from SPCT's Jawed Habib and fashion-design departments created a Ganesh idol, decoration and clothing using paper materials. The festival carried a message about excessive mobile-phone use.",
+    publisher: "Shivsrushti News · 28 August 2025",
+    url: "https://shivsrusthi.blogspot.com/2025/08/blog-post_28.html",
+  },
+  {
+    date: "23 DEC 2024 – 23 JAN 2025",
+    title: "Mobile Health Outreach Across 51 Villages",
+    description:
+      "Dainik Prabhat reported that 3,545 sugarcane workers received free health examinations and treatment during a 32-day mobile-clinic initiative in the Karmayogi factory area.",
+    publisher: "Dainik Prabhat · January 2025",
+    url: "https://archive.dainikprabhat.com/pune-district-free-health-checkup-of-3545-sugarcane-labourers/",
   },
 ];
 
@@ -119,7 +135,7 @@ function ProgramsPage() {
                   Explore our work
                 </p>
                 <h2 className="mt-2 font-serif text-2xl font-semibold text-brand-navy sm:text-[1.75rem]">
-                  Four areas of focus
+                  Programme pathways
                 </h2>
               </div>
               <span className="pb-1 text-xs font-semibold tabular-nums tracking-[0.12em] text-foreground/50">
@@ -204,7 +220,7 @@ function ProgramsPage() {
                     >
                       Explore this area <ArrowRight aria-hidden="true" className="h-4 w-4" />
                     </Link>
-                    {group.links.slice(0, 2).map((item) => (
+                    {group.links.slice(0, 3).map((item) => (
                       <Link
                         key={item.slug}
                         to="/programs/$slug"
@@ -245,7 +261,7 @@ function ProgramsPage() {
                 to="/media"
                 className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4"
               >
-                Visit stories &amp; media <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                Visit the Media archive <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
 
