@@ -61,7 +61,7 @@ function CourseDirectoryPage() {
         </Link>
       </PageHero>
 
-      <section className="bg-background">
+      <section id="course-directory" className="scroll-mt-24 bg-background">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
