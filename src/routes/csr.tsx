@@ -197,7 +197,7 @@ function CsrPage() {
         <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
-              Selected work &amp; impact
+              Selected activity records
             </p>
             <h2
               id="impact-title"
