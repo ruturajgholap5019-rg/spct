@@ -1,4 +1,4 @@
-import type { ProgrammeDetail, ProgrammeGroupId, ProgrammeSource } from "./programme-groups";
+import type { ProgrammeDetail } from "./programme-groups";
 
 export const programmeDetails: ProgrammeDetail[] = [
   {
@@ -395,8 +395,7 @@ export const programmeDetails: ProgrammeDetail[] = [
       "Women, farmers, young people and families in rural and semi-rural communities around Indapur.",
     verificationNote:
       "This page reflects the historical description from SPCT's former website. Current activities, village coverage and outcomes should be confirmed before they are included in a new CSR proposal.",
-  }
-
+  },
   {
     slug: "exed-junior-college",
     title: "SPCT's EXED Junior College of Science & Commerce",
