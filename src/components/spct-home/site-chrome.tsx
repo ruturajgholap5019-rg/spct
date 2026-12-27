@@ -344,20 +344,20 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t-[3px] border-brand-crimson bg-brand-navy text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-4 pb-7 pt-11 sm:px-6 lg:px-8 lg:pt-14">
-        <div className="grid gap-x-10 gap-y-11 border-b border-primary-foreground/20 pb-10 md:grid-cols-2 lg:grid-cols-[1.22fr_0.7fr_1.15fr_0.95fr] lg:gap-9 lg:pb-12">
+      <div className="mx-auto max-w-7xl px-4 pb-6 pt-8 sm:px-6 lg:px-8 lg:pt-10">
+        <div className="grid gap-x-9 gap-y-8 border-b border-primary-foreground/20 pb-8 md:grid-cols-2 lg:grid-cols-[1.22fr_0.7fr_1.15fr_0.95fr] lg:gap-8 lg:pb-9">
           <div>
-            <div className="inline-flex aspect-[2.1] w-[220px] max-w-full overflow-hidden rounded-xl bg-[#f5f0e6] p-2 shadow-sm ring-1 ring-primary-foreground/15">
+            <div className="inline-flex aspect-[2.1] w-[200px] max-w-full overflow-hidden rounded-xl bg-[#f5f0e6] p-2 shadow-sm ring-1 ring-primary-foreground/15">
               <img
                 src={logoSrc}
                 alt="Shankarrao Patil Charitable Trust"
                 className="h-full w-full object-cover object-top"
               />
             </div>
-            <p className="mt-5 max-w-sm text-sm leading-7 text-primary-foreground/75">
+            <p className="mt-3 max-w-sm text-sm leading-6 text-primary-foreground/75">
               Education, skills, healthcare and community initiatives rooted in Indapur.
             </p>
-            <nav aria-label="SPCT social media" className="mt-6 flex flex-wrap items-center gap-2.5">
+            <nav aria-label="SPCT social media" className="mt-4 flex flex-wrap items-center gap-2">
               <a
                 href="https://www.facebook.com/spctorg/"
                 target="_blank"
@@ -401,12 +401,12 @@ export function SiteFooter() {
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/55">
               Explore
             </p>
-            <h2 className="mt-2 font-serif text-xl font-semibold text-primary-foreground">
+            <h2 className="mt-1.5 font-serif text-lg font-semibold text-primary-foreground">
               Discover SPCT
             </h2>
             <nav
               aria-label="Footer navigation"
-              className="mt-5 grid gap-3 text-sm text-primary-foreground/75"
+              className="mt-4 grid gap-2.5 text-sm text-primary-foreground/75"
             >
               <Link to="/" className="w-fit transition-colors hover:text-primary-foreground">
                 Home
@@ -439,7 +439,7 @@ export function SiteFooter() {
             <h2 className="mt-2 font-serif text-xl font-semibold text-primary-foreground">
               Our offices
             </h2>
-            <div className="mt-5 space-y-5 text-sm leading-6 text-primary-foreground/75">
+            <div className="mt-4 space-y-4 text-sm leading-6 text-primary-foreground/75">
               <div>
                 <p className="font-semibold text-primary-foreground">
                   {trustInfo.offices.indapur.title}
@@ -482,7 +482,7 @@ export function SiteFooter() {
             <h2 className="mt-2 font-serif text-xl font-semibold text-primary-foreground">
               Get in touch
             </h2>
-            <p className="mt-5 text-sm text-primary-foreground/75">
+            <p className="mt-4 text-sm text-primary-foreground/75">
               {trustInfo.contactPerson}
             </p>
             <a
@@ -503,7 +503,7 @@ export function SiteFooter() {
               href={trustInfo.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full border border-primary-foreground/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground transition-colors hover:border-primary-foreground/60 hover:bg-primary-foreground/10"
+              className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-primary-foreground/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground transition-colors hover:border-primary-foreground/60 hover:bg-primary-foreground/10"
             >
               WhatsApp Enquiry <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </a>
@@ -516,7 +516,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 pt-6 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 pt-5 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} {trustInfo.name} · Indapur, Maharashtra</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link to="/privacy-policy" className="transition-colors hover:text-primary-foreground">
