@@ -65,6 +65,17 @@ const groupMedia: Record<
   },
 };
 
+const areaNarratives: Record<ProgrammeGroupId, string> = {
+  education:
+    "Seasonal migration for work and financial hardship can interrupt a child's learning. SPCT's education records describe support intended to help children stay connected to study and help students continue their education.",
+  skills:
+    "Practical skills can widen a person's options for employment and self-employment. SPCT's course and programme records include digital, office, vocational and personal-care learning areas.",
+  healthcare:
+    "Access to basic healthcare can be difficult for people living and working in rural areas. SPCT's historical programme descriptions include a primary health centre and outreach for sugarcane workers and rural families.",
+  community:
+    "Rural development also depends on awareness, participation and access to useful knowledge. SPCT's programme material records farmer outreach, agricultural awareness and community activities.",
+};
+
 const initiativeSummaries: Record<string, string> = {
   "kopivarchi-shala":
     "Learning support described for children in the temporary settlements of seasonal sugarcane-harvesting families.",
@@ -240,7 +251,7 @@ function ProgramsPage() {
                           What this work involves
                         </p>
                         <p className="mt-3 text-base leading-7 text-foreground">
-                          {group.summary}
+                          {areaNarratives[group.id]}
                         </p>
 
                         <h4 className="mt-6 text-sm font-bold text-brand-navy">
