@@ -103,10 +103,7 @@ function ProgramsPage() {
     programmeGroups.find((group) => group.id === activeArea) ?? programmeGroups[0];
   const SelectedIcon = groupIcons[selectedGroup.id];
   const selectedVisual = groupVisuals[selectedGroup.id];
-  const selectedDetails = selectedGroup.links.map((item) => ({
-    ...item,
-    summary: initiativeSummaries[item.slug] ?? "Read the programme information recorded by SPCT.",
-  }));
+  const selectedDetails = selectedGroup.links;
 
   return (
     <PageLayout>
