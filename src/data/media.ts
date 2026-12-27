@@ -215,6 +215,47 @@ export const newsItems: NewsItem[] = [
       "https://www.linkedin.com/posts/tushar-ranjankar-9582872a8_communityservice-volunteermeet-socialimpact-activity-7275946567071653888-gJrG",
   },
   {
+    id: "mobile-health-outreach-5100-2022",
+    title: "Mobile health checks for sugarcane workers in the fields",
+    source: "TV9 Marathi",
+    date: "14 February 2022",
+    summary:
+      "TV9 reported that approximately 5,100 sugarcane workers received health examinations and free medicines through SPCT's mobile health initiative during the 2021–22 season, across the Karmayogi and Nira-Bhima factory areas.",
+    sourceUrl:
+      "https://www.tv9marathi.com/agriculture/health-check-up-of-sugarcane-labourers-5000-labourers-benefited-638090.html/amp",
+    image: "https://images.tv9marathi.com/wp-content/uploads/2022/02/14174959/Sugarcane-Labour-01-compressed.jpg?q=75&w=600",
+    imageAlt: "Sugarcane workers and medical staff gathered at a field-based mobile health camp.",
+    imageCredit: "Photo published by TV9 Marathi",
+  },
+  {
+    id: "mobile-health-outreach-3545-2025",
+    title: "Mobile health examinations across 51 villages",
+    source: "Dainik Prabhat",
+    date: "23 December 2024 – 23 January 2025",
+    summary:
+      "Dainik Prabhat reported that 3,545 sugarcane workers received free health examinations and treatment during a 32-day mobile-clinic initiative in the Karmayogi factory area.",
+    sourceUrl:
+      "https://archive.dainikprabhat.com/pune-district-free-health-checkup-of-3545-sugarcane-labourers/",
+  },
+  {
+    id: "health-awareness-volunteers-2025",
+    title: "Health-awareness workshop involves more than 150 volunteers",
+    source: "Times45 News",
+    date: "13 June 2025",
+    summary:
+      "A workshop organised by SPCT and Arogya Sandesh Pratishthan at the Trust hall brought more than 150 volunteers into the Aarogyadoot / Aarogyatai health-awareness initiative.",
+    sourceUrl: "https://www.times45news.in/2025/06/blog-post_42.html",
+  },
+  {
+    id: "volunteer-meet-local-press-2024",
+    title: "Local volunteers express interest in SPCT's community work",
+    source: "Hindhvi Swarajya News",
+    date: "11 December 2024",
+    summary:
+      "A local report describes the 9 December 2024 volunteer meet, including discussion of Kopivarchi Shala, the Primary Health Centre and the Trust's education, health, women’s empowerment and skills work.",
+    sourceUrl: "https://hindhviswarajay.blogspot.com/2024/12/blog-post.html",
+  },
+  {
     id: "bawada-health-checks-2024",
     title: "Health examinations for sugarcane workers in Bawada",
     source: "iMirror",
