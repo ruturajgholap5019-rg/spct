@@ -94,7 +94,6 @@ function ProgrammeDetailPage() {
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-11">
           <Link
             to="/programs"
-            hash="programme-explorer"
             className="inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to Our Work
@@ -222,6 +221,54 @@ function ProgrammeDetailPage() {
         </div>
       </section>
 
+      {programme.sources && programme.sources.length > 0 ? (
+        <section className="border-t border-border bg-mist" aria-labelledby="programme-sources-title">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+            <div className="max-w-3xl">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
+                References and activity records
+              </p>
+              <h2 id="programme-sources-title" className="mt-2 font-serif text-2xl font-semibold text-brand-navy sm:text-3xl">
+                Read more about this work.
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-foreground">
+                These dated public records provide additional context. Historical reports do not
+                confirm current programme availability.
+              </p>
+            </div>
+            <div className="mt-6 divide-y divide-border border-y border-border">
+              {programme.sources.map((source) => (
+                <article key={source.url} className="grid gap-3 py-5 sm:grid-cols-[190px_1fr] sm:gap-7">
+                  <div>
+                    <p className="text-sm font-bold text-brand-navy">{source.publisher}</p>
+                    <p className="mt-1 text-xs leading-5 text-foreground">
+                      {source.eventDate ? `Activity: ${source.eventDate}` : null}
+                    </p>
+                    <p className="text-xs leading-5 text-foreground">
+                      Published: {source.publishedDate}
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-lg font-semibold text-brand-navy">
+                      {source.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-foreground">{source.summary}</p>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4"
+                    >
+                      Open original source <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {relatedProgrammes.length > 0 ? (
         <section className="border-t border-border bg-mist">
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -236,7 +283,6 @@ function ProgrammeDetailPage() {
               </div>
               <Link
                 to="/programs"
-                hash="programme-explorer"
                 className="inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4"
               >
                 All programme areas <ArrowRight aria-hidden="true" className="h-4 w-4" />
