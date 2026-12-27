@@ -271,11 +271,8 @@ function CsrPage() {
               Let's discuss a project together.
             </h2>
             <p className="mt-4 max-w-md text-sm leading-7 text-foreground sm:text-base">
-              Every partnership starts with a local need — helping a student continue learning,
-              bringing care closer to a family, or supporting a village's future.
-            </p>
-            <p className="mt-3 max-w-md border-l-2 border-brand-crimson pl-4 font-serif text-lg leading-7 text-brand-navy">
-              Together, we can turn local needs into lasting possibilities.
+              Tell us what your organisation hopes to support. Let's explore what is possible
+              together.
             </p>
             <div className="mt-5 border-t border-border pt-4">
               <a
