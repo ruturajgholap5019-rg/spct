@@ -67,7 +67,6 @@ function handleCsrSubmit(event: FormEvent<HTMLFormElement>) {
     "Phone: " + String(form.get("phone") ?? ""),
     "Project of interest: " + String(form.get("project") ?? ""),
     "Indicative budget: " + String(form.get("budget") ?? ""),
-    "Expected timeline: " + String(form.get("timeline") ?? ""),
     "",
     "Message:",
     String(form.get("message") ?? ""),
@@ -121,13 +120,16 @@ function CsrPage() {
             </div>
           </div>
 
-          <figure className="overflow-hidden border border-border bg-mist p-2">
-            <img
-              src="/spct-media/csr/shikshan/pic4.webp"
-              alt="Students taking part in an education activity from SPCT's archive"
-              className="h-[230px] w-full bg-background object-contain sm:h-[300px] lg:h-[340px]"
-              fetchPriority="high"
-            />
+          <figure className="grid grid-cols-[1.15fr_0.85fr] grid-rows-2 gap-2 sm:gap-3" aria-label="Photographs from SPCT's education, healthcare and rural community work">
+            <div className="row-span-2 overflow-hidden bg-mist">
+              <img src="/spct-media/csr/shikshan/pic4.webp" alt="Education initiative photograph from SPCT's archive" className="h-full min-h-[260px] w-full object-cover sm:min-h-[340px] lg:min-h-[390px]" fetchPriority="high" />
+            </div>
+            <div className="overflow-hidden bg-mist">
+              <img src="/spct-media/csr/arogya/pic3.webp" alt="Healthcare initiative photograph from SPCT's archive" className="h-full min-h-[126px] w-full object-cover sm:min-h-[165px] lg:min-h-[190px]" loading="lazy" />
+            </div>
+            <div className="overflow-hidden bg-mist">
+              <img src="/spct-media/csr/women/pic4-rural.webp" alt="Rural community initiative photograph from SPCT's archive" className="h-full min-h-[126px] w-full object-cover sm:min-h-[165px] lg:min-h-[190px]" loading="lazy" />
+            </div>
           </figure>
         </div>
       </section>
@@ -257,8 +259,8 @@ function CsrPage() {
       </section>
 
       <section id="csr-enquiry" className="bg-background" aria-labelledby="csr-enquiry-title">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14 lg:px-8 lg:py-14">
-          <div>
+        <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12 lg:px-8 lg:py-10">
+          <div className="flex h-full flex-col justify-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
               Get in touch
             </p>
@@ -269,10 +271,18 @@ function CsrPage() {
               Let's discuss a project together.
             </h2>
             <p className="mt-4 max-w-md text-sm leading-7 text-foreground sm:text-base">
-              Tell us about your organisation and the initiative you would like to discuss. SPCT
-              can then connect with you to understand the proposed scope and next steps.
+              Behind every project is a person looking for an opportunity — a student hoping to
+              continue learning, a family seeking care closer to home, or a village working towards
+              a stronger future.
             </p>
-            <div className="mt-6 border-t border-border pt-5">
+            <p className="mt-3 max-w-md border-l-2 border-brand-crimson pl-4 font-serif text-lg leading-7 text-brand-navy">
+              A thoughtful partnership can help turn local needs into lasting possibilities.
+            </p>
+            <p className="mt-3 max-w-md text-sm leading-6 text-foreground">
+              Tell us what your organisation hopes to support. We would be glad to begin a
+              conversation.
+            </p>
+            <div className="mt-5 border-t border-border pt-4">
               <a
                 href={"mailto:" + trustInfo.email}
                 className="block text-sm font-semibold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 hover:text-brand-crimson"
@@ -288,7 +298,7 @@ function CsrPage() {
             </div>
           </div>
 
-          <form onSubmit={handleCsrSubmit} className="border-y border-border py-5 sm:py-6">
+          <form onSubmit={handleCsrSubmit} className="border-y border-border py-4 sm:py-5">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-semibold text-brand-navy">
                 Company / organisation *
@@ -353,15 +363,6 @@ function CsrPage() {
                 />
               </label>
               <label className="text-sm font-semibold text-brand-navy sm:col-span-2">
-                Expected timeline (optional)
-                <input
-                  name="timeline"
-                  type="text"
-                  placeholder="e.g. next quarter or financial year"
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-surface px-3.5 text-sm font-normal"
-                />
-              </label>
-              <label className="text-sm font-semibold text-brand-navy sm:col-span-2">
                 Message *
                 <textarea
                   name="message"
@@ -377,7 +378,7 @@ function CsrPage() {
               className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-crimson px-6 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-brand-crimson/90"
             >
               <Mail aria-hidden="true" className="h-4 w-4" />
-              Open email enquiry
+              Prepare email enquiry
             </button>
           </form>
         </div>
