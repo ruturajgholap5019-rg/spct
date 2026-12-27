@@ -98,6 +98,9 @@ export const programmeGroups: ProgrammeGroup[] = [
       "Eco-conscious cultural and educational activities",
       "Farmer and agricultural awareness described in programme records",
     ],
-    links: [{ label: "Community Initiatives", slug: "community" }],
+    links: [
+      { label: "Community Initiatives", slug: "community" },
+      { label: "Rural Village Projects", slug: "rural-village-projects" },
+    ],
   },
 ];
