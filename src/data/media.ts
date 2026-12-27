@@ -118,8 +118,9 @@ export const galleryItems: GalleryItem[] = [
 export const videoItems: VideoItem[] = [
   {
     id: "spct-video-01",
-    title: "SPCT video · 01",
-    description: "A recording from the Trust’s official YouTube archive.",
+    title: "Mobile-phone awareness street play",
+    description:
+      "A street play about mobile-phone addiction presented at Indapur Municipal Council for Maharashtra Day. The available video metadata does not confirm the event year.",
     embedUrl: "https://www.youtube-nocookie.com/embed/Fa8Awokjq58",
   },
   {
@@ -130,8 +131,9 @@ export const videoItems: VideoItem[] = [
   },
   {
     id: "spct-video-03",
-    title: "SPCT video · 03",
-    description: "A recording from the Trust’s official YouTube archive.",
+    title: "Kopivarchi Shala study class · 2024",
+    description:
+      "A recording of a Kopivarchi Shala study class published on 22 November 2024.",
     embedUrl: "https://www.youtube-nocookie.com/embed/_1JeYLjE4Pw",
   },
   {
@@ -139,12 +141,6 @@ export const videoItems: VideoItem[] = [
     title: "SPCT video · 04",
     description: "A recording from the Trust’s official YouTube archive.",
     embedUrl: "https://www.youtube-nocookie.com/embed/j8CoycjP4Tg",
-  },
-  {
-    id: "spct-video-archive",
-    title: "SPCT video archive",
-    description: "A video from the Trust’s existing website media archive.",
-    embedUrl: "https://www.youtube-nocookie.com/embed/2qTGvaalesY",
   },
 ];
 
