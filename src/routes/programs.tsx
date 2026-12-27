@@ -118,7 +118,7 @@ function ProgramsPage() {
                   <a
                     key={group.id}
                     href={`#${group.id}`}
-                    className="group grid min-h-[76px] grid-cols-[32px_1fr_20px] items-center gap-3 border-b border-brand-navy/15 py-4 transition-colors duration-200 last:border-b-0 sm:min-h-[86px] sm:gap-4 sm:px-4 sm:odd:border-r sm:odd:pr-7 sm:even:pl-7"
+                    className="group grid min-h-[76px] grid-cols-[32px_1fr_20px] items-center gap-3 border-b border-brand-navy/15 py-4 transition-colors duration-200 last:border-b-0 sm:min-h-[86px] sm:gap-4 sm:px-4 sm:odd:border-r sm:odd:pr-7 sm:even:pl-7 sm:[&:nth-child(n+3)]:border-b-0"
                   >
                     <span className="font-serif text-sm tabular-nums text-brand-crimson/80">
                       0{index + 1}
