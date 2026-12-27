@@ -123,8 +123,8 @@ function CsrPage() {
 
           <figure className="overflow-hidden border border-border bg-mist p-2">
             <img
-              src="/spct-media/csr/shikshan/pic3.webp"
-              alt="Education activity and student recognition moments from SPCT's archive"
+              src="/spct-media/csr/shikshan/pic4.webp"
+              alt="Students taking part in an education activity from SPCT's archive"
               className="h-[230px] w-full bg-background object-contain sm:h-[300px] lg:h-[340px]"
               fetchPriority="high"
             />
