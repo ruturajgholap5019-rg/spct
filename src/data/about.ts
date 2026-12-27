@@ -129,4 +129,3 @@ export const trusteeSummaries: Record<string, string> = {
     "Retired educator and former school principal in Indapur, as described in SPCT's profile records.",
 };
 
-export const shankarraoPatilDates = "1924 — 2006";
