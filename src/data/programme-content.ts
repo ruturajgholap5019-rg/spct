@@ -327,6 +327,23 @@ export const programmeDetails: ProgrammeDetail[] = [
         url: "https://archive.dainikprabhat.com/pune-district-free-health-checkup-of-3545-sugarcane-labourers/",
       },
       {
+        title: "Separate field-health reports from March 2022",
+        publisher: "Shivsrushti News",
+        publishedDate: "4–17 March 2022",
+        summary:
+          "The archive contains separate local reports of free health examinations for sugarcane workers in several settlements. Figures in the separate reports are not combined into one total.",
+        url: "https://shivsrusthi.blogspot.com/2022/03/",
+      },
+      {
+        title: "Medical support for Warkaris during the 2022 Ashadhi Wari",
+        publisher: "Navarashtra",
+        eventDate: "July 2022",
+        publishedDate: "3 July 2022",
+        summary:
+          "A report describes free medical check-ups through the SPCT-operated primary health centre during the Ashadhi Wari.",
+        url: "https://www.navarashtra.com/maharashtra/sant-tukaram-maharaj-palkhi-ceremony-reached-in-indapur-nrka-300192.html",
+      },
+      {
         title: "101 sugarcane workers receive health examinations in Bawada",
         publisher: "iMirror",
         eventDate: "8 January 2024",
