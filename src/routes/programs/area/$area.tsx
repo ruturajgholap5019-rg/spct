@@ -40,23 +40,23 @@ const areaNarratives: Record<ProgrammeGroupId, { headline: string; story: string
   skills: {
     headline: "Practical learning for work and livelihood opportunities.",
     story:
-      "SPCT's course and training records include vocational learning as well as digital and workplace skills. Areas listed include sewing and garment operations, fashion, personal care, computer literacy, accounting, hardware and communication.",
+      "SPCT's recorded skills activity is broader than a single course catalogue. Public records and the Trust's media archive refer to sewing and garment trades, fashion and beauty learning, Jawed Habib hair and mehendi guidance, the Unmesh Skill Festival 2024, digital skills and robotics / STEM education.",
     context:
-      "Public records provide historical evidence of training activity at the Indapur location, including an NSDC Sewing Machine Operator batch in 2019 and DDU-GKY training data. These records are historical references, not confirmation of current admissions or placement services.",
+      "Public records provide historical evidence of training activity, including an NSDC Sewing Machine Operator batch in 2019, Maharashtra vocational-provider listings and DDU-GKY batch data. The Trust's channel screenshot also shows robotics / AI / coding and Unmesh Skill Festival videos. These are historical references, not confirmation of current admissions or placement services.",
   },
   healthcare: {
     headline: "Taking healthcare outreach closer to rural workers and families.",
     story:
-      "SPCT's public records describe the Shankarrao Patil Prathamik Arogya Kendra and outreach activities for sugarcane workers and rural families. A dated local report documents health examinations carried out in Bawada village in January 2024.",
+      "SPCT's public record describes the Shankarrao Patil Prathamik Arogya Kendra and mobile health outreach to sugarcane-worker communities. Reports document 5,100 workers examined in the 2021–22 season, 101 workers in Bawada in January 2024 and 3,545 workers across 51 villages during a 32-day outreach period in 2024–25.",
     context:
-      "The reported activity offers a specific example of the Trust's healthcare work. It does not establish the centre's current operating hours, medical team or available services. Visitors should confirm these details before travelling.",
+      "These are dated, source-attributed historical reports from different periods and should not be combined into a current annual total. They do not establish the centre's present operating hours, medical team or available services. Visitors should confirm current details before travelling.",
   },
   community: {
     headline: "Community development grows through participation.",
     story:
-      "SPCT's activity record includes volunteer engagement, educational and parenting workshops, and community-focused initiatives. Programme material also refers to farmer awareness and agricultural outreach.",
+      "SPCT's community record includes volunteer engagement, a health-awareness workshop with more than 150 volunteers, a student-led eco-conscious Ganeshotsav, a children's literature gathering announcement and a one-time parenting and technology workshop.",
     context:
-      "The public records include dated events such as the December 2024 volunteer meet and the February 2026 parenting and technology workshop. These should be understood as specific activities, not assumed to be recurring programmes or ongoing partnerships.",
+      "The public sources describe specific dated events. The children's literature gathering source is an announcement, and the parenting workshop was a one-time joint event with Vidyarthi Sahayyak Samiti. Neither should be presented as evidence of a recurring programme or ongoing partnership.",
   },
 };
 
