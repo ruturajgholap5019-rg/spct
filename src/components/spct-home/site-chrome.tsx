@@ -347,7 +347,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 pb-7 pt-11 sm:px-6 lg:px-8 lg:pt-14">
         <div className="grid gap-x-10 gap-y-11 border-b border-primary-foreground/20 pb-10 md:grid-cols-2 lg:grid-cols-[1.22fr_0.7fr_1.15fr_0.95fr] lg:gap-9 lg:pb-12">
           <div>
-            <div className="inline-flex aspect-[2.25] w-[220px] max-w-full overflow-hidden rounded-xl bg-white p-2 shadow-sm ring-1 ring-primary-foreground/15">
+            <div className="inline-flex aspect-[2.1] w-[220px] max-w-full overflow-hidden rounded-xl bg-[#f5f0e6] p-2 shadow-sm ring-1 ring-primary-foreground/15">
               <img
                 src={logoSrc}
                 alt="Shankarrao Patil Charitable Trust"
