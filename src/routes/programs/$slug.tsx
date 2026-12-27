@@ -1,7 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Mail, Phone } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  BriefcaseBusiness,
+  HeartPulse,
+  Sprout,
+  Mail,
+  Phone,
+} from "lucide-react";
 
-import { PageHero, PageLayout } from "@/components/spct/PageLayout";
+import { PageLayout } from "@/components/spct/PageLayout";
 import {
   getProgrammeDetail,
   programmeGroups,
@@ -15,6 +24,32 @@ export const Route = createFileRoute("/programs/$slug")({
   component: ProgrammeDetailPage,
 });
 
+const groupIcons = {
+  education: BookOpen,
+  skills: BriefcaseBusiness,
+  healthcare: HeartPulse,
+  community: Sprout,
+};
+
+const programmeMedia = {
+  education: {
+    image: "/spct-media/csr/shikshan/pic3.webp",
+    alt: "SPCT education archive collage showing a learning activity and student recognition",
+    caption: "Education and student-support archive",
+  },
+  skills: {
+    image: "/spct-media/csr/women/pic2.webp",
+    alt: "SPCT skills and training archive collage showing a group activity and recognition",
+    caption: "Skills and training archive; specific course and date require confirmation",
+  },
+  healthcare: {
+    image: "/spct-media/csr/arogya/pic3.webp",
+    alt: "SPCT healthcare outreach collage showing a field health check and medical outreach setting",
+    caption: "Healthcare activity archive",
+  },
+  community: undefined,
+};
+
 function ProgrammeDetailPage() {
   const { slug } = Route.useParams();
   const programme = getProgrammeDetail(slug);
@@ -25,80 +60,149 @@ function ProgrammeDetailPage() {
   if (!programme || !group) {
     return (
       <PageLayout>
-        <PageHero
-          eyebrow="Programme information"
-          title="This programme page is not available"
-          description="The requested programme could not be found. Browse the programme areas to see the available information."
-        >
-          <Link
-            to="/programs"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground"
-          >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to Our Work
-          </Link>
-        </PageHero>
+        <section className="bg-mist">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
+              Programme information
+            </p>
+            <h1 className="mt-3 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl">
+              This programme page is not available.
+            </h1>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-foreground">
+              The requested initiative could not be found. Return to Our Work to explore the
+              programme information currently available.
+            </p>
+            <Link
+              to="/programs"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground"
+            >
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to Our Work
+            </Link>
+          </div>
+        </section>
       </PageLayout>
     );
   }
 
+  const Icon = groupIcons[group.id];
+  const media = programmeMedia[group.id];
+  const relatedProgrammes = group.links.filter((item) => item.slug !== programme.slug);
+
   return (
     <PageLayout>
-      <PageHero
-        eyebrow={group.title}
-        title={programme.title}
-        description={programme.introduction}
-      >
-        <Link
-          to="/programs"
-          className="inline-flex items-center gap-2 rounded-full border border-brand-navy/20 bg-surface px-5 py-2.5 text-sm font-bold text-brand-navy"
-        >
-          <ArrowLeft aria-hidden="true" className="h-4 w-4" /> All programme areas
-        </Link>
-      </PageHero>
+      <section className="border-b border-border bg-mist">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-11">
+          <Link
+            to="/programs"
+            hash="programme-explorer"
+            className="inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4"
+          >
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to Our Work
+          </Link>
+
+          <div className="mt-7 grid items-center gap-7 lg:grid-cols-[1fr_0.82fr] lg:gap-12">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-bold text-brand-navy">
+                <Icon aria-hidden="true" className="h-4 w-4 text-brand-crimson" />
+                {group.title}
+              </div>
+              <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl lg:text-5xl">
+                {programme.title}
+              </h1>
+              <p className="mt-5 text-base leading-8 text-foreground sm:text-lg">
+                {programme.introduction}
+              </p>
+            </div>
+
+            <figure className="overflow-hidden rounded-2xl border border-border bg-surface p-2">
+              {media ? (
+                <img
+                  src={media.image}
+                  alt={media.alt}
+                  className="max-h-[300px] w-full rounded-xl bg-mist object-contain"
+                  fetchPriority="high"
+                />
+              ) : (
+                <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl bg-background px-7 py-8 text-center">
+                  <Icon aria-hidden="true" className="h-11 w-11 text-brand-crimson" />
+                  <p className="mt-4 max-w-xs font-serif text-xl font-semibold text-brand-navy">
+                    {group.title}
+                  </p>
+                  <p className="mt-2 max-w-sm text-sm leading-6 text-foreground">
+                    Explore the documented activities and programme information in this area.
+                  </p>
+                </div>
+              )}
+              {media ? (
+                <figcaption className="px-2 pb-1 pt-3 text-xs leading-5 text-foreground">
+                  {media.caption}
+                </figcaption>
+              ) : null}
+            </figure>
+          </div>
+        </div>
+      </section>
 
       <section className="bg-background">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:px-8">
-          <div className="space-y-8">
-            {programme.sections.map((section) => (
-              <article key={section.heading} className="border-b border-border pb-7 last:border-0">
-                <h2 className="font-serif text-2xl font-semibold text-brand-navy">
-                  {section.heading}
-                </h2>
-                <p className="mt-3 text-base leading-8 text-muted-foreground">
-                  {section.body}
-                </p>
-              </article>
-            ))}
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12 lg:px-8 lg:py-14">
+          <div>
+            <div className="max-w-3xl">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
+                About the initiative
+              </p>
+              <h2 className="mt-2 font-serif text-2xl font-semibold text-brand-navy sm:text-3xl">
+                Understanding the work in more detail
+              </h2>
+            </div>
+
+            <div className="mt-7">
+              {programme.sections.map((section, index) => (
+                <article
+                  key={section.heading}
+                  className={index > 0 ? "border-t border-border py-6" : "py-2 pb-6"}
+                >
+                  <h3 className="font-serif text-xl font-semibold text-brand-navy sm:text-2xl">
+                    {section.heading}
+                  </h3>
+                  <p className="mt-3 max-w-3xl text-base leading-8 text-foreground">
+                    {section.body}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
 
-          <aside className="space-y-5">
-            <div className="rounded-[1.5rem] border border-border bg-surface p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
-                Intended audience
+          <aside className="space-y-4">
+            <section className="rounded-2xl border border-border bg-mist p-5 sm:p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
+                Who this work is intended to support
               </p>
-              <p className="mt-3 text-sm leading-6 text-brand-navy">{programme.audience}</p>
-            </div>
+              <p className="mt-3 text-sm leading-7 text-brand-navy">
+                {programme.audience}
+              </p>
+            </section>
 
-            <div className="rounded-[1.5rem] border border-brand-crimson/20 bg-mist p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
-                Programme information
+            <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
+                Programme status and details
               </p>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              <p className="mt-3 text-sm leading-7 text-foreground">
                 {programme.verificationNote}
               </p>
-            </div>
+            </section>
 
-            <div className="rounded-[1.5rem] bg-brand-navy p-6 text-primary-foreground">
-              <h2 className="font-serif text-xl font-semibold">Ask the Trust</h2>
-              <p className="mt-2 text-sm leading-6 text-primary-foreground/75">
-                Contact SPCT to confirm current availability, schedules and eligibility.
+            <section className="rounded-2xl border border-border bg-brand-navy p-5 text-primary-foreground sm:p-6">
+              <h2 className="font-serif text-xl font-semibold">Ask SPCT</h2>
+              <p className="mt-2 text-sm leading-6 text-primary-foreground/80">
+                Contact the Trust to ask about the initiative and confirm current availability,
+                schedules and eligibility.
               </p>
               <a
                 href={`tel:${trustInfo.phone}`}
                 className="mt-4 flex items-center gap-2 text-sm font-bold"
               >
                 <Phone aria-hidden="true" className="h-4 w-4" />
-                {trustInfo.phone}
+                {trustInfo.phoneDisplay}
               </a>
               <a
                 href={`mailto:${trustInfo.email}`}
@@ -107,31 +211,75 @@ function ProgrammeDetailPage() {
                 <Mail aria-hidden="true" className="h-4 w-4" />
                 Email SPCT
               </a>
-            </div>
+              <Link
+                to="/contact"
+                className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-primary-foreground px-4 py-2 text-sm font-bold text-brand-navy"
+              >
+                Contact the Trust <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </section>
           </aside>
         </div>
       </section>
 
-      <section className="border-t border-border bg-mist">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      {relatedProgrammes.length > 0 ? (
+        <section className="border-t border-border bg-mist">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
+                  Related information
+                </p>
+                <h2 className="mt-2 font-serif text-2xl font-semibold text-brand-navy">
+                  More from {group.title}
+                </h2>
+              </div>
+              <Link
+                to="/programs"
+                hash="programme-explorer"
+                className="inline-flex items-center gap-2 text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4"
+              >
+                All programme areas <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {relatedProgrammes.map((item) => (
+                <Link
+                  key={item.slug}
+                  to="/programs/$slug"
+                  params={{ slug: item.slug }}
+                  className="flex min-h-[76px] items-center justify-between gap-3 rounded-xl border border-border bg-surface px-5 py-4"
+                >
+                  <span className="font-semibold text-brand-navy">{item.label}</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-crimson" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="border-t border-border bg-background">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-9 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-brand-navy">
-              Explore related work
+            <h2 className="font-serif text-xl font-semibold text-brand-navy">
+              Explore more of SPCT's work.
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Browse other programme areas and documented activities.
+            <p className="mt-1 text-sm leading-6 text-foreground">
+              Browse other programme areas or read documented activities and reports.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               to="/programs"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground"
             >
               Our Work <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <Link
               to="/media"
-              className="inline-flex items-center gap-2 rounded-full border border-brand-navy/20 bg-surface px-5 py-2.5 text-sm font-bold text-brand-navy"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-brand-navy/20 bg-surface px-5 py-2.5 text-sm font-bold text-brand-navy"
             >
               Stories &amp; Media
             </Link>
