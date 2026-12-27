@@ -39,19 +39,19 @@ const areaMedia: Record<ProgrammeGroupId, { src: string; alt: string; caption: s
     caption: "Learning and student support",
   },
   skills: {
-    src: "/spct-media/csr/women/pic2.webp",
-    alt: "Participants at an SPCT skills and training activity",
-    caption: "Skills and livelihood learning",
+    src: "/spct-media/home/img2.webp",
+    alt: "A group photographed outside the Jawed Habib Academy",
+    caption: "Vocational training and learner participation",
   },
   healthcare: {
-    src: "/spct-media/csr/arogya/pic3.webp",
-    alt: "Healthcare outreach activity from SPCT's archive",
-    caption: "Healthcare outreach",
+    src: "/spct-media/csr/arogya/pic5.webp",
+    alt: "A healthcare consultation at a setting displaying the SPCT banner",
+    caption: "Primary healthcare consultations",
   },
   community: {
-    src: "/spct-media/home/pic1.webp",
-    alt: "Group photograph from an SPCT community activity archive",
-    caption: "Community participation",
+    src: "/spct-media/csr/women/pic1.webp",
+    alt: "Student-created work displayed at a community exhibition",
+    caption: "Creative and cultural activity",
   },
 };
 
