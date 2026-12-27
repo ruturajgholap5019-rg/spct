@@ -271,21 +271,11 @@ function CsrPage() {
               Let's discuss a project together.
             </h2>
             <p className="mt-4 max-w-md text-sm leading-7 text-foreground sm:text-base">
-              Behind every project is a person looking for an opportunity — a student hoping to
-              continue learning, a family seeking care closer to home, or a village working towards
-              a stronger future.
+              Every partnership starts with a local need — helping a student continue learning,
+              bringing care closer to a family, or supporting a village's future.
             </p>
             <p className="mt-3 max-w-md border-l-2 border-brand-crimson pl-4 font-serif text-lg leading-7 text-brand-navy">
-              A thoughtful partnership can help turn local needs into lasting possibilities.
-            </p>
-            <p className="mt-3 max-w-md text-sm leading-6 text-foreground">
-              Tell us what your organisation hopes to support. We would be glad to begin a
-              conversation.
-            </p>
-            <p className="mt-3 max-w-md text-sm leading-6 text-foreground">
-              Whether you have a project in mind or are still exploring where support could make
-              a meaningful difference, we can start by understanding your priorities and the
-              needs of communities in and around Indapur.
+              Together, we can turn local needs into lasting possibilities.
             </p>
             <div className="mt-5 border-t border-border pt-4">
               <a
