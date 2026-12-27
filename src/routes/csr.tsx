@@ -34,8 +34,8 @@ const flagshipProjects = [
   {
     number: "02",
     title: "SPCT Arogya Kendra",
-    image: "/spct-media/csr/arogya/pic5.webp",
-    alt: "Healthcare outreach activity from SPCT's archive",
+    image: "/spct-media/csr/women/pic3.webp",
+    alt: "An SPCT archive collage showing a clinic gathering, a field health check and press coverage",
     description:
       "SPCT's earlier CSR material describes a primary health centre and mobile-clinic outreach intended to bring healthcare closer to sugarcane workers and their families. A dated health activity is documented below.",
     to: "/programs/$slug" as const,
