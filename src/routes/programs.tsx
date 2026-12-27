@@ -149,7 +149,7 @@ function ProgramsPage() {
               </span>
             </div>
             <div
-              className="max-h-[32rem] space-y-4 overflow-y-auto border-y border-brand-navy/20 py-3 pr-2"
+              className="space-y-4 border-y border-brand-navy/20 py-3 pr-2 lg:max-h-[32rem] lg:overflow-y-auto lg:overscroll-contain"
               aria-label="Individual programme links"
               role="region"
               tabIndex={0}
@@ -285,7 +285,7 @@ function ProgramsPage() {
             </div>
 
             <div
-              className="max-h-[36rem] divide-y divide-border overflow-y-auto overscroll-contain border-y border-border pr-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-navy lg:max-h-[38rem]"
+              className="divide-y divide-border border-y border-border lg:max-h-[32rem] lg:overflow-y-auto lg:overscroll-contain lg:pr-3 lg:focus-visible:outline-none lg:focus-visible:ring-2 lg:focus-visible:ring-inset lg:focus-visible:ring-brand-navy"
               aria-label="Scrollable notes and coverage"
               role="region"
               tabIndex={0}
