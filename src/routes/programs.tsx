@@ -12,7 +12,6 @@ import {
 
 import { PageLayout } from "@/components/spct/PageLayout";
 import {
-  programmeDetails,
   programmeGroups,
   type ProgrammeGroupId,
 } from "@/data/programme-content";
@@ -37,6 +36,19 @@ const groupIcons = {
   skills: BriefcaseBusiness,
   healthcare: HeartPulse,
   community: Sprout,
+};
+
+const initiativeSummaries: Record<string, string> = {
+  "kopivarchi-shala":
+    "Learning support described for children in seasonal sugarcane-worker settlements.",
+  "student-support":
+    "Educational assistance and Earn-and-Learn support recorded for students facing financial hardship.",
+  "women-skills":
+    "Vocational and practical learning recorded across tailoring, fashion, personal care and digital skills.",
+  healthcare:
+    "Primary healthcare and rural outreach described in SPCT's programme records.",
+  community:
+    "Farmer awareness and community initiatives included in the Trust's programme material.",
 };
 
 const groupVisuals: Record<
@@ -93,7 +105,7 @@ function ProgramsPage() {
   const selectedVisual = groupVisuals[selectedGroup.id];
   const selectedDetails = selectedGroup.links.map((item) => ({
     ...item,
-    detail: programmeDetails.find((programme) => programme.slug === item.slug),
+    summary: initiativeSummaries[item.slug] ?? "Read the programme information recorded by SPCT.",
   }));
 
   return (
@@ -124,7 +136,7 @@ function ProgramsPage() {
                 Explore programme areas <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
               <Link
-                to="/courses"
+                to="/courses/"
                 className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-navy/20 bg-background px-5 py-2.5 text-sm font-bold text-brand-navy"
               >
                 Explore courses
@@ -334,11 +346,9 @@ function ProgramsPage() {
                       <span className="mt-2 block font-serif text-xl font-semibold text-brand-navy">
                         {item.label}
                       </span>
-                      {detail ? (
-                        <span className="mt-2 block text-sm leading-6 text-foreground">
-                          {detail.introduction}
-                        </span>
-                      ) : null}
+                      <span className="mt-2 block text-sm leading-6 text-foreground">
+                        {initiativeSummaries[item.slug] ?? "Read the programme information recorded by SPCT."}
+                      </span>
                     </span>
                     <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-navy" />
                   </Link>
