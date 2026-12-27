@@ -239,7 +239,7 @@ function MediaPage() {
                 Videos
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                Watch SPCT videos here, then swipe across to explore more from the Trust’s channel.
+                The channel records student learning and scholarship support, Ojas Bal Sanskar Kendra, vocational courses, the Unmesh Skill Festival, healthcare activities, robotics education and community events. Swipe across to watch the videos.
               </p>
             </div>
             <a
