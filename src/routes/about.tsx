@@ -96,8 +96,8 @@ const areaMedia: Record<
     alt: "A group photographed outside the Jawed Habib Academy",
   },
   healthcare: {
-    image: "/spct-media/csr/arogya/pic5.webp",
-    alt: "A healthcare consultation at a setting displaying the SPCT banner",
+    image: "/spct-media/csr/arogya/pic3.webp",
+    alt: "A healthcare outreach collage from SPCT's archived activities",
   },
   community: {
     image: "/spct-media/csr/women/pic1.webp",
