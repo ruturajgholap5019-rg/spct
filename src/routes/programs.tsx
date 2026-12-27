@@ -13,7 +13,6 @@ import {
 
 import { PageLayout } from "@/components/spct/PageLayout";
 import {
-  programmeDetails,
   programmeGroups,
   type ProgrammeGroupId,
 } from "@/data/programme-content";
@@ -206,10 +205,7 @@ function ProgramsPage() {
               const isOpen = openArea === group.id;
               const panelId = `programme-panel-${group.id}`;
               const media = groupMedia[group.id];
-              const relatedDetails = group.links.map((item) => ({
-                ...item,
-                detail: programmeDetails.find((programme) => programme.slug === item.slug),
-              }));
+              const relatedDetails = group.links;
 
               return (
                 <article
