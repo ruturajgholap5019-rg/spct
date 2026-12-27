@@ -82,57 +82,69 @@ function ProgramsPage() {
   return (
     <PageLayout>
       <section
-        className="flex min-h-[calc(100svh-76px)] flex-col border-b border-border bg-surface"
+        className="flex min-h-[calc(100svh-76px)] items-center border-b border-border bg-surface"
         aria-labelledby="work-title"
       >
-        <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="w-full">
-            <div className="max-w-4xl">
-              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-crimson">
-                <span className="h-px w-9 bg-brand-crimson" />
-                Our Work
-              </p>
-              <h1
-                id="work-title"
-                className="mt-5 max-w-4xl font-serif text-[2.35rem] font-semibold leading-[1.1] tracking-tight text-brand-navy sm:text-5xl lg:text-[3.75rem]"
-              >
-                Creating opportunities for stronger communities.
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-foreground sm:text-lg sm:leading-8">
-                SPCT brings together learning, practical skills, healthcare support and community
-                initiatives. Each area responds to a different part of everyday rural life.
-              </p>
-            </div>
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:px-8 lg:py-16">
+          <div className="max-w-2xl">
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-crimson">
+              <span className="h-px w-9 bg-brand-crimson" />
+              Our Work
+              <span className="text-foreground/40">/</span>
+              <span className="font-semibold tracking-[0.14em] text-foreground/60">
+                Indapur, Maharashtra
+              </span>
+            </p>
+            <h1
+              id="work-title"
+              className="mt-7 max-w-2xl font-serif text-[2.65rem] font-semibold leading-[1.06] tracking-tight text-brand-navy sm:text-5xl lg:text-[4.15rem]"
+            >
+              Creating opportunities for stronger communities.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-7 text-foreground sm:text-lg sm:leading-8">
+              SPCT's work brings together education, practical skills, healthcare support and
+              rural community initiatives to respond to the needs of people and families.
+            </p>
+            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.15em] text-foreground/60">
+              Learning <span className="mx-2 text-brand-crimson">/</span>
+              Opportunity <span className="mx-2 text-brand-crimson">/</span>
+              Community
+            </p>
+          </div>
 
-            <div className="mt-9 max-w-5xl sm:mt-12">
-              <div className="mb-3 flex items-center justify-between gap-4">
-                <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-foreground/70">
+          <div className="lg:border-l lg:border-brand-navy/15 lg:pl-10 xl:pl-14">
+            <div className="mb-5 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.17em] text-brand-crimson">
                   Explore our work
                 </p>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground/50">
-                  Four areas
-                </span>
+                <h2 className="mt-2 font-serif text-2xl font-semibold text-brand-navy sm:text-[1.75rem]">
+                  Four areas of focus
+                </h2>
               </div>
-              <div className="grid border-y border-brand-navy/20 sm:grid-cols-2">
-                {programmeGroups.map((group, index) => (
-                  <a
-                    key={group.id}
-                    href={`#${group.id}`}
-                    className="group grid min-h-[76px] grid-cols-[32px_1fr_20px] items-center gap-3 border-b border-brand-navy/15 py-4 transition-colors duration-200 last:border-b-0 sm:min-h-[86px] sm:gap-4 sm:px-4 sm:odd:border-r sm:odd:pr-7 sm:even:pl-7 sm:[&:nth-child(n+3)]:border-b-0"
-                  >
-                    <span className="font-serif text-sm tabular-nums text-brand-crimson/80">
-                      0{index + 1}
-                    </span>
-                    <span className="font-serif text-lg font-semibold leading-snug text-brand-navy transition-colors duration-200 group-hover:text-brand-crimson sm:text-xl">
-                      {group.title}
-                    </span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="h-[18px] w-[18px] text-brand-navy/45 transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand-crimson"
-                    />
-                  </a>
-                ))}
-              </div>
+              <span className="pb-1 text-xs font-semibold tabular-nums tracking-[0.12em] text-foreground/50">
+                01 — 04
+              </span>
+            </div>
+            <div className="border-t border-brand-navy/20">
+              {programmeGroups.map((group, index) => (
+                <a
+                  key={group.id}
+                  href={`#${group.id}`}
+                  className="group grid min-h-[78px] grid-cols-[42px_1fr_22px] items-center gap-3 border-b border-brand-navy/15 py-4 transition-colors duration-200 sm:min-h-[86px] sm:grid-cols-[50px_1fr_24px] sm:gap-4"
+                >
+                  <span className="font-serif text-2xl tabular-nums text-brand-crimson/80 transition-colors duration-200 group-hover:text-brand-crimson sm:text-[1.7rem]">
+                    0{index + 1}
+                  </span>
+                  <span className="font-serif text-lg font-semibold leading-snug text-brand-navy transition-colors duration-200 group-hover:text-brand-crimson sm:text-xl">
+                    {group.title}
+                  </span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="h-[19px] w-[19px] text-brand-navy/45 transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand-crimson"
+                  />
+                </a>
+              ))}
             </div>
           </div>
         </div>
