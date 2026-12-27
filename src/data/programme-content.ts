@@ -48,7 +48,8 @@ export const programmeGroups: ProgrammeGroup[] = [
     links: [
       { label: "Kopivarchi Shala", slug: "kopivarchi-shala" },
       { label: "Ojas Bal Sanskar Kendra", slug: "ojas-bal-sanskar-kendra" },
-      { label: "Student Support", slug: "student-support" },
+      { label: "Akshay Shikshan Yojana", slug: "student-support" },
+      { label: "EXED Junior College", slug: "exed-junior-college" },
     ],
   },
   {
@@ -62,7 +63,11 @@ export const programmeGroups: ProgrammeGroup[] = [
       "Fashion, beauty and personal-care learning",
       "Government-linked skill batches documented in public records",
     ],
-    links: [{ label: "Women & Skill Development", slug: "women-skills" }],
+    links: [
+      { label: "Women & Skill Development", slug: "women-skills" },
+      { label: "Jawed Habib Academy Training", slug: "jawed-habib-training" },
+      { label: "Robotics & STEM Education", slug: "robotics-stem" },
+    ],
   },
   {
     id: "healthcare",
@@ -71,7 +76,8 @@ export const programmeGroups: ProgrammeGroup[] = [
       "SPCT's healthcare records describe a primary health centre and outreach activities for sugarcane workers and rural families.",
     focus: [
       "Shankarrao Patil Prathamik Arogya Kendra",
-      "Health examinations for sugarcane workers",
+      "Mobile health outreach in sugarcane fields",
+      "Health examinations across 51 villages (2024–25)",
       "Rural and community health outreach",
       "Patient assistance and treatment guidance, subject to current criteria",
     ],
@@ -84,8 +90,9 @@ export const programmeGroups: ProgrammeGroup[] = [
       "SPCT's public activity record includes volunteer engagement, educational and parenting workshops, and community-focused initiatives.",
     focus: [
       "Volunteer participation and community engagement",
+      "Health-awareness workshops and volunteer training",
       "Parent and student guidance workshops",
-      "Cultural and educational activities",
+      "Eco-conscious cultural and educational activities",
       "Farmer and agricultural awareness described in programme records",
     ],
     links: [{ label: "Community Initiatives", slug: "community" }],
@@ -261,9 +268,19 @@ export const programmeDetails: ProgrammeDetail[] = [
           "Local reporting documents health examinations carried out by the Trust-operated primary health centre for sugarcane workers. The reports show how the centre's work has included outreach beyond a fixed facility and into workers' settlements and fields.",
       },
       {
+        heading: "Field-based healthcare for sugarcane workers",
+        body:
+          "TV9 Marathi reported in February 2022 that the Trust's mobile health initiative had examined approximately 5,100 sugarcane workers during that season across the Karmayogi Shankarrao Patil and Nira-Bhima sugar factory areas. The report describes primary checks and free medicines being provided directly in the sugarcane fields, with more serious cases referred to nearby hospitals. These are historical figures reported for that season, not a current annual total.",
+      },
+      {
+        heading: "51 villages reached during the 2024–25 season",
+        body:
+          "Dainik Prabhat reported that 3,545 sugarcane workers in 51 villages received free health examinations and treatment during a 32-day outreach effort from 23 December 2024 to 23 January 2025. The report describes the mobile clinic visiting the fields where harvesting work was taking place.",
+      },
+      {
         heading: "A documented health examination in Bawada",
         body:
-          "On 8 January 2024, iMirror reported that 101 sugarcane workers in Bawada village received health examinations through the Shankarrao Patil Primary Health Centre. The article names the centre's lead and members of its medical and support team. This is a dated activity report, not a statement of current clinic hours or available services.",
+          "On 8 January 2024, iMirror reported that 101 sugarcane workers in Bawada village received health examinations through the Shankarrao Patil Primary Health Centre. This is a separate dated activity report, not a statement of current clinic hours or available services.",
       },
       {
         heading: "Before visiting the centre",
@@ -275,6 +292,24 @@ export const programmeDetails: ProgrammeDetail[] = [
     verificationNote:
       "The dated public report documents a 2024 outreach activity. Current operating status, hours and available medical services have not been confirmed in this website draft.",
     sources: [
+      {
+        title: "Mobile health checks for 5,100 sugarcane workers",
+        publisher: "TV9 Marathi",
+        eventDate: "2021–22 sugarcane season",
+        publishedDate: "14 February 2022",
+        summary:
+          "TV9 reported that around 5,100 workers received field-based health examinations and free medicines through SPCT's mobile health initiative during the season.",
+        url: "https://www.tv9marathi.com/agriculture/health-check-up-of-sugarcane-labourers-5000-labourers-benefited-638090.html/amp",
+      },
+      {
+        title: "3,545 sugarcane workers receive free health examinations across 51 villages",
+        publisher: "Dainik Prabhat",
+        eventDate: "23 December 2024 – 23 January 2025",
+        publishedDate: "January 2025",
+        summary:
+          "The report documents a 32-day mobile health outreach effort across 51 villages in the Karmayogi factory area.",
+        url: "https://archive.dainikprabhat.com/pune-district-free-health-checkup-of-3545-sugarcane-labourers/",
+      },
       {
         title: "101 sugarcane workers receive health examinations in Bawada",
         publisher: "iMirror",
@@ -304,6 +339,16 @@ export const programmeDetails: ProgrammeDetail[] = [
           "On 15 February 2026, SPCT and Vidyarthi Sahayyak Samiti, Pune, jointly organised a one-time workshop on successful parenting and tomorrow's technology. Sakal's report describes discussions on adolescent psychology, exam stress, mobile and gadget overuse, and communication between parents and children. This was a specific joint event and does not establish an ongoing institutional partnership.",
       },
       {
+        heading: "Health awareness and volunteer learning",
+        body:
+          "A Times45 News report dated 13 June 2025 describes a health-awareness workshop organised at the SPCT hall with Arogya Sandesh Pratishthan. The report says more than 150 volunteers took part in the 'Aarogyadoot / Aarogyatai' initiative. This is a dated workshop record; it does not by itself establish a permanent volunteer service or current volunteer enrolment.",
+      },
+      {
+        heading: "Culture, creativity and social messages",
+        body:
+          "A local report dated 28 August 2025 describes an SPCT Ganeshotsav activity in which students from the Jawed Habib department made an idol from old newspapers, used paper materials for decoration and fashion-design students created the idol's clothing. The reported theme was awareness about excessive mobile-phone use. A separate January 2025 article announced a rural Marathi children's literature gathering planned for 1–2 February, including student competitions. The announcement should not be treated as independent confirmation of the event's completion.",
+      },
+      {
         heading: "Other rural and community work",
         body:
           "SPCT's programme material also refers to farmer awareness, agricultural technology and community activities. Specific villages, dates, organisers and outcomes should be documented individually before they are described as continuing programmes. Future proposals should remain separate from completed or operating activities.",
@@ -323,6 +368,33 @@ export const programmeDetails: ProgrammeDetail[] = [
         url: "https://www.linkedin.com/posts/tushar-ranjankar-9582872a8_communityservice-volunteermeet-socialimpact-activity-7275946567071653888-gJrG",
       },
       {
+        title: "Health-awareness workshop with Arogya Sandesh Pratishthan",
+        publisher: "Times45 News",
+        eventDate: "June 2025",
+        publishedDate: "13 June 2025",
+        summary:
+          "The report describes a health-awareness workshop at SPCT's hall and says more than 150 volunteers took part in the Aarogyadoot / Aarogyatai initiative.",
+        url: "https://www.times45news.in/2025/06/blog-post_42.html",
+      },
+      {
+        title: "SPCT's eco-conscious Ganeshotsav",
+        publisher: "Shivsrushti News",
+        eventDate: "August 2025",
+        publishedDate: "28 August 2025",
+        summary:
+          "The report describes students using recycled paper for the idol and decoration, with a social message about excessive mobile-phone use.",
+        url: "https://shivsrusthi.blogspot.com/2025/08/blog-post_28.html",
+      },
+      {
+        title: "Rural Marathi children's literature gathering announced",
+        publisher: "Shivsrushti News",
+        eventDate: "Planned for 1–2 February 2025",
+        publishedDate: "29 January 2025",
+        summary:
+          "An announcement describes a proposed student literature gathering with literary guests and student activities.",
+        url: "https://shivsrusthi.blogspot.com/2025/01/blog-post_47.html",
+      },
+      {
         title: "Successful Parenting and Tomorrow's Technology Workshop",
         publisher: "Sakal",
         eventDate: "15 February 2026",
@@ -332,7 +404,7 @@ export const programmeDetails: ProgrammeDetail[] = [
         url: "https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
       },
     ],
-  },,
+  },
   {
     slug: "rural-village-projects",
     title: "Rural Village Projects",
@@ -361,6 +433,135 @@ export const programmeDetails: ProgrammeDetail[] = [
     verificationNote:
       "This page reflects the historical description from SPCT's former website. Current activities, village coverage and outcomes should be confirmed before they are included in a new CSR proposal.",
   }
+
+  {
+    slug: "exed-junior-college",
+    title: "SPCT's EXED Junior College of Science & Commerce",
+    group: "education",
+    introduction:
+      "SPCT's EXED Junior College in Baramati appears in government institute listings and in historical college announcements for 11th and 12th Science and Commerce admissions.",
+    sections: [
+      {
+        heading: "A college initiative in Baramati",
+        body:
+          "Historical announcements from 2021 describe admission activity for 11th and 12th Science and Commerce at SPCT's EXED Junior College, located at Prathamesh Complex opposite T.C. College, Baramati. The announcements mention collaboration with Latur Science Academy and subjects including Crop Science and Information Technology.",
+      },
+      {
+        heading: "Student recognition",
+        body:
+          "A college post dated 10 September 2023 describes a student felicitation programme organised by EXED Junior College and Latur Science Academy. This provides a dated record of academic recognition activity associated with the college.",
+      },
+      {
+        heading: "Current information",
+        body:
+          "The available public sources are historical announcements and listings. Current affiliation, course availability, admission status, campus details and operation of the college should be confirmed before publishing a current admissions message.",
+      },
+    ],
+    audience: "Students and families exploring junior college education in Science and Commerce.",
+    verificationNote:
+      "Historical admissions and student recognition are documented. Current academic operation, affiliation, admission intake and contact details require direct confirmation.",
+    sources: [
+      {
+        title: "SPCT's EXED Junior College — archived announcements",
+        publisher: "EXED Junior College public page mirror",
+        publishedDate: "2021–2023",
+        summary:
+          "The page reproduces admission announcements for 11th and 12th Science and Commerce and a September 2023 student recognition event.",
+        url: "https://www.schoolandcollegelistings.com/IN/Baramati/244764656256580/SPCT%27s-EXED-Jr.-College-of-Science-%26-Commerce",
+      },
+      {
+        title: "SPCT's EXED Junior College of Science and Commerce",
+        publisher: "Maharashtra DVET institute listing",
+        publishedDate: "Listing accessed December 2026",
+        summary:
+          "The state vocational education institute directory includes the named EXED Junior College in Baramati.",
+        url: "https://vti.dvet.gov.in/Admin/SearchInstitute/Index/4",
+      },
+    ],
+  },
+  {
+    slug: "jawed-habib-training",
+    title: "Jawed Habib Academy Training",
+    group: "skills",
+    introduction:
+      "SPCT's public media and 2025 community reporting identify a Jawed Habib department within its training activities, including hair and mehendi guidance and student participation in cultural projects.",
+    sections: [
+      {
+        heading: "Beauty, hair and mehendi learning",
+        body:
+          "SPCT's YouTube channel archive includes a guidance-session video relating to Jawed Habib Academy hair and mehendi courses. The title and thumbnail are visible in the channel screenshot supplied by SPCT. Exact batch details, course duration, certification and current admission status are not established by that screenshot.",
+      },
+      {
+        heading: "Students contributing beyond the classroom",
+        body:
+          "A report dated 28 August 2025 describes students from the Jawed Habib department making a Ganesh idol from old newspapers for SPCT's eco-conscious Ganeshotsav. The activity also involved fashion-design students preparing the idol's clothing and decorations made from paper materials.",
+      },
+      {
+        heading: "Current course information",
+        body:
+          "Course schedules, authorised course names, trainer details, fees, certification and current availability should be confirmed with SPCT before prospective learners are invited to apply.",
+      },
+    ],
+    audience: "Learners interested in hair, mehendi, beauty and related vocational skills.",
+    verificationNote:
+      "The available evidence documents historical course-related media and a 2025 student activity. It does not confirm current admissions or a current franchise / licensing arrangement.",
+    sources: [
+      {
+        title: "SPCT YouTube video archive",
+        publisher: "SPCT official YouTube channel",
+        publishedDate: "Channel archive",
+        summary:
+          "The channel screenshot includes a video titled as a guidance session on Jawed Habib Academy hair and mehendi courses.",
+        url: "https://www.youtube.com/@spctngo/videos",
+      },
+      {
+        title: "SPCT's eco-conscious Ganeshotsav",
+        publisher: "Shivsrushti News",
+        eventDate: "August 2025",
+        publishedDate: "28 August 2025",
+        summary:
+          "The report identifies students from the Jawed Habib department as makers of a recycled-paper Ganesh idol.",
+        url: "https://shivsrusthi.blogspot.com/2025/08/blog-post_28.html",
+      },
+    ],
+  },
+  {
+    slug: "robotics-stem",
+    title: "Robotics, AI & STEM Education",
+    group: "skills",
+    introduction:
+      "SPCT's media archive includes robotics and STEM education material associated with LSCL Robotics, including videos about robotics education, AI and coding.",
+    sections: [
+      {
+        heading: "Robotics and coding in the media archive",
+        body:
+          "The Trust's YouTube channel screenshot includes videos titled around Robotics Education (AI and Coding), with references to LSCL Robotics and SJCIP, Japan. The website media archive also contains an SPCT and LSCL Robotics flyer describing Robotics and STEM Lab set-up in schools.",
+      },
+      {
+        heading: "What the available sources establish",
+        body:
+          "These materials establish that robotics and STEM education were presented in SPCT's public media. They do not establish the number of schools currently participating, the number of students reached by SPCT, a continuing delivery schedule or an ongoing partnership.",
+      },
+      {
+        heading: "Current programme details",
+        body:
+          "SPCT should confirm the schools, project dates, curriculum, delivery partner, student participation and current status before presenting this as an active programme or making claims about reach.",
+      },
+    ],
+    audience: "School students and young people interested in robotics, AI and coding.",
+    verificationNote:
+      "The sources below are historical media and promotional material. Current school participation and programme availability require confirmation.",
+    sources: [
+      {
+        title: "SPCT YouTube video archive",
+        publisher: "SPCT official YouTube channel",
+        publishedDate: "Channel archive",
+        summary:
+          "The channel screenshot includes robotics education videos relating to AI, coding and LSCL Robotics.",
+        url: "https://www.youtube.com/@spctngo/videos",
+      },
+    ],
+  },
 ];
 
 export function getProgrammeDetail(slug: string): ProgrammeDetail | undefined {
