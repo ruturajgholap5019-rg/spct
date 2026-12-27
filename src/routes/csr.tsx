@@ -352,7 +352,21 @@ function CsrPage() {
             </div>
           </div>
 
-          <form onSubmit={handleCsrSubmit} className="border-y border-border py-5 sm:py-6">
+          <form
+            onSubmit={handleCsrSubmit}
+            className="rounded-2xl border border-brand-navy/10 bg-mist p-5 sm:p-7"
+          >
+            <div className="mb-5 border-b border-brand-navy/10 pb-4">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
+                Partnership enquiry
+              </p>
+              <h3 className="mt-2 font-serif text-2xl font-semibold leading-tight text-brand-navy">
+                Share your project idea.
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-foreground">
+                Tell us a little about your organisation and what you are looking to support.
+              </p>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-semibold text-brand-navy">
                 Company / organisation *
@@ -361,7 +375,7 @@ function CsrPage() {
                   type="text"
                   required
                   placeholder="Organisation name"
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-surface px-3.5 text-sm font-normal"
+                  className="mt-2 min-h-12 w-full rounded-lg border border-brand-navy/15 bg-surface px-3.5 text-sm font-normal text-brand-navy placeholder:text-foreground/55 transition focus:border-brand-crimson focus:outline-none focus:ring-2 focus:ring-brand-crimson/15"
                 />
               </label>
               <label className="text-sm font-semibold text-brand-navy">
@@ -371,7 +385,7 @@ function CsrPage() {
                   type="text"
                   required
                   placeholder="Full name"
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-surface px-3.5 text-sm font-normal"
+                  className="mt-2 min-h-12 w-full rounded-lg border border-brand-navy/15 bg-surface px-3.5 text-sm font-normal text-brand-navy placeholder:text-foreground/55 transition focus:border-brand-crimson focus:outline-none focus:ring-2 focus:ring-brand-crimson/15"
                 />
               </label>
               <label className="text-sm font-semibold text-brand-navy">
@@ -381,7 +395,7 @@ function CsrPage() {
                   type="email"
                   required
                   placeholder="name@company.com"
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-surface px-3.5 text-sm font-normal"
+                  className="mt-2 min-h-12 w-full rounded-lg border border-brand-navy/15 bg-surface px-3.5 text-sm font-normal text-brand-navy placeholder:text-foreground/55 transition focus:border-brand-crimson focus:outline-none focus:ring-2 focus:ring-brand-crimson/15"
                 />
               </label>
               <label className="text-sm font-semibold text-brand-navy">
@@ -390,7 +404,7 @@ function CsrPage() {
                   name="phone"
                   type="tel"
                   placeholder="Contact number"
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-surface px-3.5 text-sm font-normal"
+                  className="mt-2 min-h-12 w-full rounded-lg border border-brand-navy/15 bg-surface px-3.5 text-sm font-normal text-brand-navy placeholder:text-foreground/55 transition focus:border-brand-crimson focus:outline-none focus:ring-2 focus:ring-brand-crimson/15"
                 />
               </label>
               <label className="text-sm font-semibold text-brand-navy">
@@ -398,7 +412,7 @@ function CsrPage() {
                 <select
                   name="project"
                   defaultValue=""
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-surface px-3.5 text-sm font-normal"
+                  className="mt-2 min-h-12 w-full rounded-lg border border-brand-navy/15 bg-surface px-3.5 text-sm font-normal text-brand-navy transition focus:border-brand-crimson focus:outline-none focus:ring-2 focus:ring-brand-crimson/15"
                 >
                   <option value="">Select a project</option>
                   <option>Akshay Shikshan Yojana</option>
@@ -413,7 +427,7 @@ function CsrPage() {
                   name="budget"
                   type="text"
                   placeholder="Approximate range"
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-input bg-surface px-3.5 text-sm font-normal"
+                  className="mt-2 min-h-12 w-full rounded-lg border border-brand-navy/15 bg-surface px-3.5 text-sm font-normal text-brand-navy placeholder:text-foreground/55 transition focus:border-brand-crimson focus:outline-none focus:ring-2 focus:ring-brand-crimson/15"
                 />
               </label>
               <label className="text-sm font-semibold text-brand-navy sm:col-span-2">
@@ -423,7 +437,7 @@ function CsrPage() {
                   rows={3}
                   required
                   placeholder="Tell us briefly about your CSR priorities or project idea."
-                  className="mt-1.5 w-full rounded-lg border border-input bg-surface p-3.5 text-sm font-normal"
+                  className="mt-2 w-full resize-y rounded-lg border border-brand-navy/15 bg-surface p-3.5 text-sm font-normal text-brand-navy placeholder:text-foreground/55 transition focus:border-brand-crimson focus:outline-none focus:ring-2 focus:ring-brand-crimson/15"
                 />
               </label>
             </div>
