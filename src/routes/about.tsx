@@ -88,20 +88,20 @@ const areaMedia: Record<
   { image: string; alt: string }
 > = {
   education: {
-    image: "/spct-media/csr/shikshan/pic2.webp",
-    alt: "Photographs from SPCT's education and student-support archive",
+    image: "/spct-media/csr/shikshan/pic1.webp",
+    alt: "Classroom teaching and a student receiving a certificate in SPCT's education archive",
   },
   skills: {
-    image: "/spct-media/csr/women/pic2.webp",
-    alt: "Photographs from SPCT's vocational and skills-development archive",
+    image: "/spct-media/home/img2.webp",
+    alt: "A group photographed outside the Jawed Habib Academy",
   },
   healthcare: {
-    image: "/spct-media/csr/arogya/pic3.webp",
-    alt: "Photographs from SPCT's healthcare and medical-support archive",
+    image: "/spct-media/csr/arogya/pic5.webp",
+    alt: "A healthcare consultation at a setting displaying the SPCT banner",
   },
   community: {
-    image: "/spct-media/home/pic1.webp",
-    alt: "Group photograph from an SPCT community activity archive",
+    image: "/spct-media/csr/women/pic1.webp",
+    alt: "Student-created work displayed at a community exhibition",
   },
 };
 
