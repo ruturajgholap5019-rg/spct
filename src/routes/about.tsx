@@ -8,7 +8,6 @@ import {
 
 import { PageLayout } from "@/components/spct/PageLayout";
 import {
-  arvindCoverageUrl,
   historyItems,
   missionGroups,
   programmeAreas,
