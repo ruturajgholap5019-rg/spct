@@ -256,9 +256,9 @@ function CsrPage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-mist" aria-labelledby="partnership-title">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-9 sm:px-6 sm:py-11 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 lg:px-8 lg:py-12">
-          <div className="flex flex-col justify-center">
+      <section className="border-b border-border bg-background" aria-labelledby="partnership-title">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-9 sm:px-6 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8 lg:py-12">
+          <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
               Accountability &amp; partnership approach
             </p>
@@ -266,63 +266,57 @@ function CsrPage() {
               id="partnership-title"
               className="mt-2 max-w-xl font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl"
             >
-              Start with a real need. Build a project that can be measured.
+              A clear plan, shared from the start.
             </h2>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-foreground sm:text-base">
-              A meaningful CSR partnership should be rooted in the needs of a specific community,
-              not a pre-set promise. SPCT's published activity records offer a starting point for
-              discussion; the present need, delivery plan and expected results must be established
-              before a new proposal is made.
+            <p className="mt-3 max-w-xl text-sm leading-7 text-foreground sm:text-base">
+              Each proposed collaboration can be shaped with the partner around the needs of a
+              specific community and the outcomes the project is intended to achieve.
             </p>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-foreground">
-              Past activities are evidence of work that was reported at the time. They should not
-              be treated as proof of current programme capacity, beneficiary numbers or available
-              services.
-            </p>
-          </div>
 
-          <div className="border border-border bg-surface p-5 sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
-              Before a CSR proposal takes shape
-            </p>
-            <h3 className="mt-2 font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl">
-              The details need to be clear.
-            </h3>
-            <div className="mt-5 divide-y divide-border border-y border-border">
-              <div className="grid gap-1 py-4 sm:grid-cols-[minmax(130px,0.7fr)_1.3fr] sm:gap-5">
-                <h4 className="font-semibold text-brand-navy">Community need</h4>
-                <p className="text-sm leading-6 text-foreground">
-                  Which community, village or group is the project intended to serve — and what
-                  need has been identified there?
+            <div className="mt-6 grid gap-5 sm:grid-cols-3 sm:gap-6">
+              <div>
+                <p className="font-serif text-2xl text-brand-crimson">01</p>
+                <h3 className="mt-2 font-semibold text-brand-navy">Scope together</h3>
+                <p className="mt-2 text-sm leading-6 text-foreground">
+                  Identify the location, community, need and activities.
                 </p>
               </div>
-              <div className="grid gap-1 py-4 sm:grid-cols-[minmax(130px,0.7fr)_1.3fr] sm:gap-5">
-                <h4 className="font-semibold text-brand-navy">Project scope</h4>
-                <p className="text-sm leading-6 text-foreground">
-                  What activities are proposed, who would be responsible, and what is realistic
-                  within the available time and resources?
+              <div>
+                <p className="font-serif text-2xl text-brand-crimson">02</p>
+                <h3 className="mt-2 font-semibold text-brand-navy">Agree the plan</h3>
+                <p className="mt-2 text-sm leading-6 text-foreground">
+                  Define the budget, duration, responsibilities and intended outcomes.
                 </p>
               </div>
-              <div className="grid gap-1 py-4 sm:grid-cols-[minmax(130px,0.7fr)_1.3fr] sm:gap-5">
-                <h4 className="font-semibold text-brand-navy">Budget &amp; duration</h4>
-                <p className="text-sm leading-6 text-foreground">
-                  What will the project cost, how long will it run, and what assumptions support
-                  those estimates?
-                </p>
-              </div>
-              <div className="grid gap-1 py-4 sm:grid-cols-[minmax(130px,0.7fr)_1.3fr] sm:gap-5">
-                <h4 className="font-semibold text-brand-navy">Evidence of progress</h4>
-                <p className="text-sm leading-6 text-foreground">
-                  Which records will show the activities completed, people reached and outcomes
-                  actually achieved?
+              <div>
+                <p className="font-serif text-2xl text-brand-crimson">03</p>
+                <h3 className="mt-2 font-semibold text-brand-navy">Record progress</h3>
+                <p className="mt-2 text-sm leading-6 text-foreground">
+                  Set how activities, beneficiaries, expenditure and results will be documented.
                 </p>
               </div>
             </div>
-            <p className="mt-4 text-xs leading-5 text-foreground">
-              These details should be confirmed for each proposed project before targets,
-              commitments or outcomes are published.
-            </p>
           </div>
+
+          <aside className="border border-border bg-mist p-5 sm:p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
+              A project plan can include
+            </p>
+            <h3 className="mt-2 font-serif text-2xl font-semibold leading-tight text-brand-navy">
+              Clarity for every partner.
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm leading-6 text-foreground">
+              <li className="border-b border-border pb-3">Community, location and intended beneficiaries</li>
+              <li className="border-b border-border pb-3">Activities, deliverables and project duration</li>
+              <li className="border-b border-border pb-3">Proposed budget and responsibilities</li>
+              <li className="border-b border-border pb-3">Progress measures and supporting records</li>
+              <li>Completion review and utilisation reporting</li>
+            </ul>
+            <p className="mt-4 text-xs leading-5 text-foreground">
+              Relevant trust, statutory and financial records can be discussed as part of partner
+              due diligence.
+            </p>
+          </aside>
         </div>
       </section>
 
