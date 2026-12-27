@@ -206,36 +206,11 @@ function CsrPage() {
               Work with a public record.
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-foreground sm:text-base">
-              A few dated examples from SPCT's activity history, with links to the original reports.
+              Dated public reports offer a view of specific activities in SPCT's history.
             </p>
           </div>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <article className="flex flex-col border border-border bg-surface p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
-                8 January 2024 · Bawada
-              </p>
-              <div className="mt-3 flex items-end gap-3">
-                <span className="font-serif text-5xl font-semibold leading-none text-brand-crimson">101</span>
-                <span className="max-w-[170px] pb-1 text-sm font-semibold leading-5 text-brand-navy">
-                  sugarcane workers received health examinations
-                </span>
-              </div>
-              <p className="mt-3 flex-1 text-sm leading-6 text-foreground">
-                iMirror reported that the examinations were carried out through SPCT's primary
-                health centre. This is a dated activity record, not confirmation of current clinic
-                hours or services.
-              </p>
-              <a
-                href="https://imirror.digital/Shankarao-Patil-Primary-Health-Centre"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 transition-colors hover:text-brand-crimson"
-              >
-                Read the iMirror report <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
-              </a>
-            </article>
-
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             <article className="flex flex-col border border-border bg-surface p-5">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
                 29 January 2025 · Local report
@@ -281,67 +256,76 @@ function CsrPage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-background" aria-labelledby="partnership-title">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-9 sm:px-6 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8 lg:py-12">
+      <section className="border-b border-border bg-mist" aria-labelledby="partnership-title">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-9 sm:px-6 sm:py-11 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12 lg:px-8 lg:py-12">
+          <div className="border-b border-brand-navy/15 pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
+              A documented activity
+            </p>
+            <div className="mt-3 flex items-end gap-3">
+              <span className="font-serif text-5xl font-semibold leading-none text-brand-crimson sm:text-6xl">
+                101
+              </span>
+              <span className="max-w-[180px] pb-1 text-sm font-semibold leading-5 text-brand-navy">
+                sugarcane workers received health examinations
+              </span>
+            </div>
+            <p className="mt-3 max-w-sm text-sm leading-6 text-foreground">
+              The activity was reported in Bawada village on 8 January 2024 through SPCT's
+              primary health centre.
+            </p>
+            <a
+              href="https://imirror.digital/Shankarao-Patil-Primary-Health-Centre"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4 hover:text-brand-crimson"
+            >
+              Read the published report <ExternalLink aria-hidden="true" className="h-3 w-3" />
+            </a>
+          </div>
+
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">
               Accountability &amp; partnership approach
             </p>
             <h2
               id="partnership-title"
-              className="mt-2 max-w-xl font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl"
+              className="mt-2 max-w-2xl font-serif text-2xl font-semibold leading-tight text-brand-navy sm:text-3xl"
             >
-              A clear plan, shared from the start.
+              Build partnerships on evidence, not assumptions.
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-foreground sm:text-base">
-              Each proposed collaboration can be shaped with the partner around the needs of a
-              specific community and the outcomes the project is intended to achieve.
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-foreground sm:text-base">
+              The examples on this page are records of specific past activities — not ready-made
+              funding proposals or proof of current project capacity. A new CSR project should
+              begin by confirming a present-day community need with SPCT, then agreeing what can
+              realistically be delivered and documented.
             </p>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-3 sm:gap-6">
+            <div className="mt-5 grid gap-5 sm:grid-cols-3 sm:gap-6">
               <div>
-                <p className="font-serif text-2xl text-brand-crimson">01</p>
-                <h3 className="mt-2 font-semibold text-brand-navy">Scope together</h3>
+                <h3 className="font-semibold text-brand-navy">Confirm the need</h3>
                 <p className="mt-2 text-sm leading-6 text-foreground">
-                  Identify the location, community, need and activities.
+                  Who is the project for, where will it take place, and what need is being addressed?
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl text-brand-crimson">02</p>
-                <h3 className="mt-2 font-semibold text-brand-navy">Agree the plan</h3>
+                <h3 className="font-semibold text-brand-navy">Define the project</h3>
                 <p className="mt-2 text-sm leading-6 text-foreground">
-                  Define the budget, duration, responsibilities and intended outcomes.
+                  What activities, duration, resources and responsibilities are realistic?
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl text-brand-crimson">03</p>
-                <h3 className="mt-2 font-semibold text-brand-navy">Record progress</h3>
+                <h3 className="font-semibold text-brand-navy">Agree on evidence</h3>
                 <p className="mt-2 text-sm leading-6 text-foreground">
-                  Set how activities, beneficiaries, expenditure and results will be documented.
+                  What records will show progress, outcomes and the use of funds?
                 </p>
               </div>
             </div>
+            <p className="mt-4 border-l-2 border-brand-crimson pl-4 text-sm font-medium leading-6 text-brand-navy">
+              Budgets, beneficiary targets and outcomes should follow verified project information —
+              not be guessed in advance.
+            </p>
           </div>
-
-          <aside className="border border-border bg-mist p-5 sm:p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-crimson">
-              A project plan can include
-            </p>
-            <h3 className="mt-2 font-serif text-2xl font-semibold leading-tight text-brand-navy">
-              Clarity for every partner.
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm leading-6 text-foreground">
-              <li className="border-b border-border pb-3">Community, location and intended beneficiaries</li>
-              <li className="border-b border-border pb-3">Activities, deliverables and project duration</li>
-              <li className="border-b border-border pb-3">Proposed budget and responsibilities</li>
-              <li className="border-b border-border pb-3">Progress measures and supporting records</li>
-              <li>Completion review and utilisation reporting</li>
-            </ul>
-            <p className="mt-4 text-xs leading-5 text-foreground">
-              Relevant trust, statutory and financial records can be discussed as part of partner
-              due diligence.
-            </p>
-          </aside>
         </div>
       </section>
 
