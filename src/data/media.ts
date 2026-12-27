@@ -76,6 +76,13 @@ export const galleryItems: GalleryItem[] = [
     image: "/spct-media/csr/women/pic2.webp",
   },
   {
+    id: "programme-and-press-collage",
+    title: "Programme moments and press archive",
+    category: "community",
+    caption: "A multi-image archive collage bringing together health outreach, newspaper coverage and student-related moments.",
+    image: "/spct-media/csr/women/pic3.webp",
+  },
+  {
     id: "community-support-children",
     title: "Community support for children",
     category: "community",
