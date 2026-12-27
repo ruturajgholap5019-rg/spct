@@ -125,13 +125,13 @@ function AboutPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/programs"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-bold text-primary-foreground hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 Explore Our Work <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <a
                 href="#trustees"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-navy/20 bg-background px-5 py-2.5 text-sm font-bold text-brand-navy transition-colors hover:border-brand-navy/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-navy/20 bg-background px-5 py-2.5 text-sm font-bold text-brand-navy hover:border-brand-navy/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 Meet the Trustees
               </a>
@@ -365,7 +365,7 @@ function AboutPage() {
                     <img
                       src={media.image}
                       alt={media.alt}
-                      className={`aspect-[16/9] w-full object-cover ${media.imagePosition} transition-transform duration-300 group-hover:scale-[1.02]`}
+                      className={`aspect-[16/9] w-full object-cover ${media.imagePosition}`}
                       loading="lazy"
                     />
                   </div>
@@ -380,7 +380,7 @@ function AboutPage() {
                       Explore this area
                       <ArrowRight
                         aria-hidden="true"
-                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                        className="h-4 w-4"
                       />
                     </span>
                   </div>
@@ -474,7 +474,7 @@ function AboutPage() {
             </div>
             <Link
               to="/contact"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-brand-navy/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Contact SPCT <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
