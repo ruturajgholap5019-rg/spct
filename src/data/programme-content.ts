@@ -43,6 +43,7 @@ export const programmeGroups: ProgrammeGroup[] = [
       "Learning support for children in seasonal-worker settlements",
       "Kopivarchi Shala and Ojas Bal Sanskar Kendra",
       "Akshay Shikshan Yojana and student assistance",
+      "EXED Junior College of Science & Commerce (historical college records)",
       "Earn-and-Learn residential support, subject to current status",
     ],
     links: [
@@ -60,12 +61,14 @@ export const programmeGroups: ProgrammeGroup[] = [
     focus: [
       "Tailoring, sewing and garment-related training",
       "Computer literacy, accounting and hardware",
-      "Fashion, beauty and personal-care learning",
+      "Jawed Habib hair and mehendi course records",
+      "Unmesh Skill Festival 2024 and robotics / STEM education",
       "Government-linked skill batches documented in public records",
     ],
     links: [
       { label: "Women & Skill Development", slug: "women-skills" },
       { label: "Jawed Habib Academy Training", slug: "jawed-habib-training" },
+      { label: "Unmesh Skill Festival 2024", slug: "unmesh-skill-festival" },
       { label: "Robotics & STEM Education", slug: "robotics-stem" },
     ],
   },
@@ -220,7 +223,12 @@ export const programmeDetails: ProgrammeDetail[] = [
       {
         heading: "Digital and workplace learning",
         body:
-          "The wider course catalogue includes computer literacy, accounting and Tally Prime, computer hardware and networking, spoken English and soft skills. Visitors can explore the separate course directory and contact SPCT to verify current batch information.",
+          "The wider course catalogue includes computer literacy, accounting and Tally Prime, computer hardware and networking, spoken English and soft skills. Historical Maharashtra vocational-training listings include SPCT among providers for computer hardware, networking, tailoring, beauty and fashion-related trades. Visitors can explore the separate course directory and contact SPCT to verify current batch information.",
+      },
+      {
+        heading: "Jawed Habib training and Unmesh Skill Festival",
+        body:
+          "SPCT's YouTube channel archive includes a guidance-session video about Jawed Habib Academy hair and mehendi courses. A 2025 local report also describes students from the Trust's Jawed Habib department contributing to the eco-conscious Ganeshotsav. The channel screenshot supplied by SPCT includes a video titled Unmesh Skill Festival 2024. These are historical programme records; current course and festival schedules are not confirmed.",
       },
       {
         heading: "What historical records show",
@@ -237,6 +245,14 @@ export const programmeDetails: ProgrammeDetail[] = [
     verificationNote:
       "Current batches, eligibility, duration, fees or subsidy, delivery mode, certification and placement support must be confirmed with SPCT. The historical government records linked below are not current admission information.",
     sources: [
+      {
+        title: "Historical Maharashtra vocational training provider list",
+        publisher: "Maharashtra State Skill Development Society",
+        publishedDate: "2019",
+        summary:
+          "The state list includes SPCT's Baramati training provider and trades including ICT, fashion design, garment making, beauty culture and hair dressing.",
+        url: "https://s3.ap-south-1.amazonaws.com/kaushalya.mahaswayam.in/mssds/tendersnotices/notices_1573046633_annx4.pdf",
+      },
       {
         title: "Sewing Machine Operator batch record",
         publisher: "National Skill Development Corporation",
@@ -402,6 +418,38 @@ export const programmeDetails: ProgrammeDetail[] = [
         summary:
           "A dated report on the one-time workshop jointly organised by SPCT and Vidyarthi Sahayyak Samiti, Pune.",
         url: "https://www.esakal.com/amp/pune/todays-latest-district-marathi-news-ind26b03973-txt-pd-today-20260216095218",
+      },
+    ],
+  },
+  {
+    slug: "unmesh-skill-festival",
+    title: "Unmesh Skill Festival 2024",
+    group: "skills",
+    introduction:
+      "Unmesh Skill Festival 2024 appears in SPCT's official YouTube channel archive as a dedicated skills-festival video.",
+    sections: [
+      {
+        heading: "A named event in the channel archive",
+        body:
+          "The three-page SPCT YouTube screenshot supplied for this research shows a video titled Unmesh Skill Festival 2024. The screenshot identifies it as an event recording, but does not establish the complete festival schedule, participating institutions, number of learners or outcomes.",
+      },
+      {
+        heading: "What should be documented next",
+        body:
+          "The event programme, date and venue, participating students, course or trade categories, judges or trainers, awards and original event photographs should be added when SPCT's records are available.",
+      },
+    ],
+    audience: "Learners, trainers and community members interested in vocational skills and student achievement.",
+    verificationNote:
+      "The YouTube channel screenshot confirms that an event video is present in the SPCT archive. Detailed event information and outcomes have not yet been verified.",
+    sources: [
+      {
+        title: "SPCT official YouTube channel",
+        publisher: "Shankarrao Patil Charitable Trust",
+        publishedDate: "Channel archive",
+        summary:
+          "The channel screenshot supplied by SPCT includes the video title Unmesh Skill Festival 2024.",
+        url: "https://www.youtube.com/@spctngo/videos",
       },
     ],
   },
