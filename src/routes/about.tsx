@@ -79,8 +79,8 @@ const areaMedia: Record<
     imagePosition: "object-center",
   },
   community: {
-    image: "/spct-media/home/img2.webp",
-    alt: "Group photograph from an SPCT activity archive",
+    image: "/spct-media/home/pic1.webp",
+    alt: "Group photograph from SPCT’s community activity archive",
     imagePosition: "object-center",
   },
 };
@@ -151,7 +151,7 @@ function AboutPage() {
 
           <div className="relative">
             <img
-              src="/spct-media/home/pic1.webp"
+              src="/spct-media/home/img2.webp"
               alt="Group photograph from the Shankarrao Patil Charitable Trust activity archive"
               className="aspect-[2/1] w-full rounded-2xl border border-border bg-mist object-cover object-center shadow-sm"
               fetchPriority="high"
