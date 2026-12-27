@@ -34,7 +34,7 @@ const flagshipProjects = [
   {
     number: "02",
     title: "SPCT Arogya Kendra",
-    image: "/spct-media/csr/arogya/pic3.webp",
+    image: "/spct-media/csr/arogya/pic5.webp",
     alt: "Healthcare outreach activity from SPCT's archive",
     description:
       "SPCT's earlier CSR material describes a primary health centre and mobile-clinic outreach intended to bring healthcare closer to sugarcane workers and their families. A dated health activity is documented below.",
