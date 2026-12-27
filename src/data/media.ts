@@ -117,9 +117,33 @@ export const galleryItems: GalleryItem[] = [
 
 export const videoItems: VideoItem[] = [
   {
+    id: "spct-video-01",
+    title: "SPCT video · 01",
+    description: "A recording from the Trust’s official YouTube archive.",
+    embedUrl: "https://www.youtube-nocookie.com/embed/Fa8Awokjq58",
+  },
+  {
+    id: "spct-video-02",
+    title: "SPCT video · 02",
+    description: "A recording from the Trust’s official YouTube archive.",
+    embedUrl: "https://www.youtube-nocookie.com/embed/s2nTQpUH8p0",
+  },
+  {
+    id: "spct-video-03",
+    title: "SPCT video · 03",
+    description: "A recording from the Trust’s official YouTube archive.",
+    embedUrl: "https://www.youtube-nocookie.com/embed/_1JeYLjE4Pw",
+  },
+  {
+    id: "spct-video-04",
+    title: "SPCT video · 04",
+    description: "A recording from the Trust’s official YouTube archive.",
+    embedUrl: "https://www.youtube-nocookie.com/embed/j8CoycjP4Tg",
+  },
+  {
     id: "spct-video-archive",
     title: "SPCT video archive",
-    description: "A video from the Trust’s existing YouTube archive. More videos can be added as their direct links are confirmed.",
+    description: "A video from the Trust’s existing website media archive.",
     embedUrl: "https://www.youtube-nocookie.com/embed/2qTGvaalesY",
   },
 ];
