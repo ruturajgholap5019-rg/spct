@@ -92,16 +92,16 @@ const areaMedia: Record<
     alt: "Classroom teaching and a student receiving a certificate in SPCT's education archive",
   },
   skills: {
-    image: "/spct-media/home/img2.webp",
-    alt: "A group photographed outside the Jawed Habib Academy",
+    image: "/spct-media/csr/women/pic2.webp",
+    alt: "Archived photographs of a student receiving learning material and a course certificate",
   },
   healthcare: {
     image: "/spct-media/csr/arogya/pic3.webp",
     alt: "A healthcare outreach collage from SPCT's archived activities",
   },
   community: {
-    image: "/spct-media/csr/women/pic1.webp",
-    alt: "Student-created work displayed at a community exhibition",
+    image: "/spct-media/home/pic1.webp",
+    alt: "A group photograph from SPCT's website media archive",
   },
 };
 
