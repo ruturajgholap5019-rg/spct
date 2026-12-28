@@ -159,7 +159,7 @@ function ProgramsDropdown() {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((prev) => !prev)}
-        className="group relative inline-flex items-center gap-1 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="spct-nav-link group relative inline-flex items-center gap-1 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Our Work
         <ChevronDown
@@ -213,14 +213,14 @@ export function SiteHeader() {
           <Link
             to="/"
             activeProps={{ className: "text-brand-navy" }}
-            className="group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="spct-nav-link group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Home
           </Link>
           <Link
             to="/about"
             activeProps={{ className: "text-brand-navy" }}
-            className="group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="spct-nav-link group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             About SPCT
           </Link>
@@ -230,7 +230,7 @@ export function SiteHeader() {
               key={item.to}
               to={item.to}
               activeProps={{ className: "text-brand-navy" }}
-              className="group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="spct-nav-link group relative py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {item.label}
             </Link>
