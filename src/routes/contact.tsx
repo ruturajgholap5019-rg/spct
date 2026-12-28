@@ -45,7 +45,7 @@ function ContactPage() {
       />
 
       <section className="border-b border-border bg-background">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
           <form
             onSubmit={handleContactSubmit}
             className="space-y-4 rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm sm:p-8"
@@ -131,7 +131,7 @@ function ContactPage() {
               </a>
             </div>
 
-            <div className="rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm">
+            <div className="rounded-[1.25rem] border border-border bg-surface p-5 shadow-sm">
               <h3 className="flex items-center gap-2 font-serif text-lg font-semibold text-brand-navy">
                 <MapPin aria-hidden="true" className="h-4 w-4 text-brand-crimson" />
                 {trustInfo.offices.indapur.title}
@@ -156,8 +156,6 @@ function ContactPage() {
                 className="mt-4 h-44 w-full rounded-xl border border-border bg-mist"
               />
             </div>
-
-
           </div>
         </div>
       </section>
