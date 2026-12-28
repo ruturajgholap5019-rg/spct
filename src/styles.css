@@ -224,3 +224,116 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* SPCT interaction layer: restrained, responsive and reduced-motion aware. */
+.spct-page-enter {
+  animation: spct-page-enter 220ms ease-out both;
+}
+
+@keyframes spct-page-enter {
+  from {
+    opacity: 0.72;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spct-nav-link {
+  position: relative;
+  transition: color 180ms ease;
+}
+
+.spct-nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: var(--brand-crimson);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.spct-nav-link:hover::after,
+.spct-nav-link[data-status="active"]::after,
+.spct-nav-link[aria-current="page"]::after,
+.spct-nav-link[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+
+.spct-home-button,
+.spct-home-outline-button {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.spct-home-text-link {
+  transition: color 180ms ease;
+}
+
+.spct-home-text-link svg,
+.spct-course-arrow,
+.spct-work-arrow {
+  transition: transform 180ms ease;
+}
+
+.spct-photo-frame img,
+.spct-work-card img,
+.spct-archive-photo img {
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.spct-course-row {
+  transition: background-color 180ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spct-home-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -16px oklch(0.25 0.04 255 / 0.55);
+  }
+
+  .spct-home-outline-button:hover {
+    transform: translateY(-2px);
+    border-color: oklch(1 0 0 / 0.75);
+    background: oklch(1 0 0 / 0.08);
+  }
+
+  .spct-home-text-link:hover svg {
+    transform: translateX(3px);
+  }
+
+  .spct-photo-frame:hover img,
+  .spct-work-card:hover img,
+  .spct-archive-photo:hover img {
+    transform: scale(1.035);
+  }
+
+  .spct-work-card:hover .spct-work-arrow {
+    transform: translate(2px, -2px);
+    background: oklch(1 0 0 / 0.2);
+  }
+
+  .spct-course-row:hover {
+    background-color: oklch(1 0 0 / 0.55);
+  }
+
+  .spct-course-row:hover .spct-course-arrow {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spct-page-enter {
+    animation: none;
+  }
+}
