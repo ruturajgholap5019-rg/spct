@@ -41,7 +41,7 @@ export function ProgramExplorer() {
 
   return (
     <section id="programs" className="bg-background" aria-labelledby="programs-title">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-crimson">
@@ -66,7 +66,7 @@ export function ProgramExplorer() {
           </Link>
         </div>
 
-        <div className="mt-9 grid gap-5 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-8">
+        <div className="mt-7 grid gap-4 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-7">
           <div
             role="tablist"
             aria-label="SPCT programme areas"
@@ -84,7 +84,7 @@ export function ProgramExplorer() {
                   aria-selected={selected}
                   aria-controls="programme-panel"
                   onClick={() => setActiveId(group.id)}
-                  className={`group relative flex min-h-[72px] items-center gap-3.5 overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`group relative flex min-h-[64px] items-center gap-3.5 overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     selected
                       ? "border-brand-navy/20 bg-surface shadow-sm"
                       : "border-border bg-background hover:bg-surface"
@@ -134,7 +134,7 @@ export function ProgramExplorer() {
             role="tabpanel"
             aria-labelledby={`programme-tab-${activeId}`}
             tabIndex={0}
-            className="min-w-0 rounded-[1.7rem] border border-border bg-surface p-6 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-8 lg:p-9"
+            className="min-w-0 rounded-[1.7rem] border border-border bg-surface p-5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-7 lg:p-8"
           >
             <div key={activeGroup.id} className="animate-panel-in">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">

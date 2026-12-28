@@ -45,7 +45,7 @@ function ContactPage() {
       />
 
       <section className="border-b border-border bg-background">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
           <form
             onSubmit={handleContactSubmit}
             className="space-y-4 rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm sm:p-8"
@@ -97,24 +97,12 @@ function ContactPage() {
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-crimson px-6 py-2.5 text-sm font-bold text-primary-foreground"
             >
               <Mail aria-hidden="true" className="h-4 w-4" />
-              Prepare Email Enquiry
+              Open Email Draft
             </button>
-            <p className="text-xs leading-5 text-muted-foreground">
-              This opens your default email application with the details filled in. Your enquiry is
-              not sent or stored by this website; you must review and send the email yourself.
-            </p>
           </form>
 
-          <div className="space-y-5">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-crimson">Find SPCT</p>
-              <h2 className="mt-2 font-serif text-2xl font-semibold text-brand-navy">Visit our offices.</h2>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                The Indapur address is the Trust's working office. The Pune address is the registered office.
-                Open either map for directions before visiting.
-              </p>
-            </div>
-            <div className="rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm">
+          <div className="space-y-4">
+            <div className="rounded-[1.25rem] border border-border bg-surface p-5 shadow-sm">
               <h2 className="font-serif text-xl font-semibold text-brand-navy">Direct Contact</h2>
               <p className="mt-2 text-sm text-muted-foreground">{trustInfo.contactPerson}</p>
               <div className="mt-4 space-y-2.5 text-sm">
@@ -143,7 +131,7 @@ function ContactPage() {
               </a>
             </div>
 
-            <div className="rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm">
+            <div className="rounded-[1.25rem] border border-border bg-surface p-5 shadow-sm">
               <h3 className="flex items-center gap-2 font-serif text-lg font-semibold text-brand-navy">
                 <MapPin aria-hidden="true" className="h-4 w-4 text-brand-crimson" />
                 {trustInfo.offices.indapur.title}
@@ -165,33 +153,7 @@ function ContactPage() {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
-                className="mt-5 h-56 w-full rounded-xl border border-border bg-mist"
-              />
-            </div>
-
-            <div className="rounded-[1.5rem] border border-border bg-surface p-6 shadow-sm">
-              <h3 className="flex items-center gap-2 font-serif text-lg font-semibold text-brand-navy">
-                <MapPin aria-hidden="true" className="h-4 w-4 text-brand-crimson" />
-                {trustInfo.offices.pune.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {trustInfo.offices.pune.address}
-              </p>
-              <a
-                href={trustInfo.offices.pune.mapsQuery}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-block text-sm font-bold text-brand-navy underline decoration-brand-crimson/60 underline-offset-4"
-              >
-                Open in Google Maps
-              </a>
-              <iframe
-                title="Map to SPCT's Pune registered office"
-                src={`${trustInfo.offices.pune.mapsQuery.replace("https://maps.google.com/?q=", "https://maps.google.com/maps?q=")}&z=13&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="mt-5 h-56 w-full rounded-xl border border-border bg-mist"
+                className="mt-4 h-44 w-full rounded-xl border border-border bg-mist"
               />
             </div>
           </div>
