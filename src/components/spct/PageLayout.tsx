@@ -9,7 +9,7 @@ export function PageLayout({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main-content">{children}</main>
+      <main id="main-content" className="spct-page-enter">{children}</main>
       <SiteFooter />
     </>
   );
