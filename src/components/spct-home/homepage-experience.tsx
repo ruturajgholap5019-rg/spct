@@ -39,7 +39,7 @@ export function HomepageExperience() {
               <MapPin aria-hidden="true" className="h-4 w-4 text-brand-crimson" />
               Shankarrao Patil Charitable Trust <span className="text-muted-foreground">·</span> Indapur, Maharashtra
             </p>
-            <h1 id="home-title" className="mt-5 max-w-[820px] font-serif text-[2.55rem] font-semibold leading-[1.08] tracking-[-0.035em] text-brand-navy sm:text-5xl lg:text-[4.1rem]">
+            <h1 id="home-title" className="mt-5 max-w-[820px] font-serif text-[2.55rem] font-semibold leading-[1.08] tracking-[-0.035em] text-brand-navy sm:text-5xl lg:text-[3.75rem]">
               Education, skills and care for every family in Indapur.
             </h1>
             <p className="mt-5 max-w-[620px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
@@ -116,9 +116,6 @@ export function HomepageExperience() {
                 <div className="flex aspect-[5/3] items-center justify-center overflow-hidden bg-white">
                   <img src={photo.image} alt={photo.alt} loading="lazy" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.025]" />
                 </div>
-                <span className="absolute bottom-3 left-3 rounded-full bg-surface/95 px-3 py-1 text-[11px] font-semibold text-brand-navy shadow-sm">
-                  SPCT archive · 0{index + 1}
-                </span>
               </Link>
             ))}
           </div>
